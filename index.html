@@ -3593,59 +3593,60 @@ let cemPhotoBase64 = null;
 
 // --- TAB SWITCHING LOGIC ---
 function switchTab(tab) {
+  try {
     activeTab = tab;
     const viewExplore = document.getElementById('view-explore');
     const viewCollection = document.getElementById('view-collection');
     const viewChain = document.getElementById('view-chain');
-
     const btnExplore = document.getElementById('tab-btn-explore');
     const btnCollection = document.getElementById('tab-btn-collection');
     const btnChain = document.getElementById('tab-btn-chain');
-
     const inspector = document.getElementById('inspector-panel');
 
-    const activeExploreClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center gap-2 cursor-pointer';
-    const activeCollectionClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#F15A24] text-white border border-[#F15A24] shadow-md flex items-center gap-2 cursor-pointer';
-    const activeChainClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#00A8CC] text-white border border-[#00A8CC] shadow-md flex items-center gap-2 cursor-pointer';
-    const inactiveClass = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center gap-2 cursor-pointer';
+    const inactiveTabClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-2 cursor-pointer h-full text-center";
+    const activeExploreClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center";
+    const activeCollectionClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#F15A24] text-white border border-[#F15A24] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center";
+    const activeChainClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#00A8CC] text-white border border-[#00A8CC] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center";
 
     if (viewExplore) viewExplore.classList.add('hidden');
     if (viewCollection) viewCollection.classList.add('hidden');
     if (viewChain) viewChain.classList.add('hidden');
-
-    if (btnExplore) btnExplore.className = inactiveClass;
-    if (btnCollection) btnCollection.className = inactiveClass;
-    if (btnChain) btnChain.className = inactiveClass;
+    if (btnExplore) btnExplore.className = inactiveTabClass;
+    if (btnCollection) btnCollection.className = inactiveTabClass;
+    if (btnChain) btnChain.className = inactiveTabClass;
 
     if (tab === 'explore') {
-        if (viewExplore) viewExplore.classList.remove('hidden');
-        if (btnExplore) btnExplore.className = activeExploreClass;
-        if (inspector) inspector.style.borderColor = '#8B5CF6';
-        renderDashboardStats();
+      if (viewExplore) viewExplore.classList.remove('hidden');
+      if (btnExplore) btnExplore.className = activeExploreClass;
+      if (inspector) inspector.style.borderColor = '#8B5CF6';
+      if (typeof renderDashboardStats === 'function') renderDashboardStats();
     } else if (tab === 'collection' || tab === 'catalog') {
-        if (viewCollection) viewCollection.classList.remove('hidden');
-        if (btnCollection) btnCollection.className = activeCollectionClass;
-        if (inspector) inspector.style.borderColor = '#F15A24';
-        renderCollectionPedals();
-        renderCollectionPower();
-        renderCollectionWishlist();
-        renderCollectionForSale();
-        renderBrandFilters();
-        renderCategoryFilters();
+      if (viewCollection) viewCollection.classList.remove('hidden');
+      if (btnCollection) btnCollection.className = activeCollectionClass;
+      if (inspector) inspector.style.borderColor = '#F15A24';
+      if (typeof renderCollectionPedals === 'function') renderCollectionPedals();
+      if (typeof renderCollectionPower === 'function') renderCollectionPower();
+      if (typeof renderCollectionWishlist === 'function') renderCollectionWishlist();
+      if (typeof renderCollectionForSale === 'function') renderCollectionForSale();
+      if (typeof renderBrandFilters === 'function') renderBrandFilters();
+      if (typeof renderCategoryFilters === 'function') renderCategoryFilters();
     } else if (tab === 'chain') {
-        if (viewChain) viewChain.classList.remove('hidden');
-        if (btnChain) btnChain.className = activeChainClass;
-        if (inspector) inspector.style.borderColor = '#00A8CC';
-        renderChainPowerSupplies();
-        renderSignalChain();
-        if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
+      if (viewChain) viewChain.classList.remove('hidden');
+      if (btnChain) btnChain.className = activeChainClass;
+      if (inspector) inspector.style.borderColor = '#00A8CC';
+      if (typeof renderChainPowerSupplies === 'function') renderChainPowerSupplies();
+      if (typeof renderSignalChain === 'function') renderSignalChain();
+      if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+      if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
     }
 
     activeInspectorId = null;
-    renderTabEmptyInspector(tab);
-
+    if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector(tab);
     const wrapper = document.getElementById('main-layout-wrapper');
     if (wrapper) wrapper.scrollTop = 0;
+  } catch (tabErr) {
+    console.error('Error en switchTab:', tabErr);
+  }
 }
 
 // --- DYNAMIC SIDEBAR INSPECTOR (TEXTOS POR PESTAÑA) ---
@@ -4667,8 +4668,8 @@ function generateCemOutletRows() {
 }
 
 function copyCemOutlet1ToAll() {
-    const v1 = null /* #cem-outlet-volt-1 */?.value || '9V';
-    const ma1 = null /* #cem-outlet-ma-1 */?.value || '500';
+    const v1 = document.getElementById('cem-outlet-volt-1')?.value || '9V';
+    const ma1 = document.getElementById('cem-outlet-ma-1')?.value || '500';
     const count = parseInt(document.getElementById('cem-power-outlet-count')?.value) || 5;
 
     for (let i = 2; i <= count; i++) {
@@ -4705,7 +4706,7 @@ function executeSaveCustomEquipment() {
         const model = document.getElementById('cem-pedal-model').value.trim();
         const ma = parseInt(document.getElementById('cem-pedal-ma').value) || 20;
         const category = document.getElementById('cem-pedal-category').value;
-        const notes = null /* #cem-notes */ ? null /* #cem-notes */.value.trim() : '';
+        const notes = null /* #cem-notes */ ? document.getElementById('cem-notes')?.value.trim() : '';
         const manual = document.getElementById('cem-manual-url').value.trim();
 
         if (!brand || !model) {
@@ -4773,7 +4774,7 @@ function executeSaveCustomEquipment() {
         const brand = document.getElementById('cem-power-brand').value.trim();
         const model = document.getElementById('cem-power-model').value.trim();
         const count = parseInt(document.getElementById('cem-power-outlet-count').value) || 5;
-        const notes = null /* #cem-notes */ ? null /* #cem-notes */.value.trim() : '';
+        const notes = null /* #cem-notes */ ? document.getElementById('cem-notes')?.value.trim() : '';
         const manual = document.getElementById('cem-manual-url') ? document.getElementById('cem-manual-url').value.trim() : '';
 
         if (!brand || !model) {
@@ -15884,10 +15885,10 @@ function syncSavedItemsWithMasterCatalog() {
                         ps.outlets = JSON.parse(JSON.stringify(master.outlets));
                     } else {
                         ps.outlets.forEach(o => {
-            const masterOut = Array.isArray(master?.outlets) ? (master.outlets.find(mo => mo.id === o.id) || master.outlets[ps.outlets.indexOf(o)]) : null;
+            { const masterOut = Array.isArray(master?.outlets) ? (master.outlets.find(mo => mo.id === o.id) || master.outlets[ps.outlets.indexOf(o)]) : null;
             if (masterOut && typeof masterOut.maxMa === 'number' && ps.isFactory !== false) {
               o.maxMa = masterOut.maxMa;
-            }
+            } }
                             const masterOut = master.outlets.find(mo => mo.id === o.id || mo.label === o.label);
                             if (masterOut && masterOut.voltageOptions && !o.voltageOptions) {
                                 o.voltageOptions = masterOut.voltageOptions;
@@ -16181,7 +16182,7 @@ function renderCatalog(brandFilter = 'ALL') {
     }
 }
 function saveItemNotes(type, id) {
-    const textarea = null /* #item-notes-textarea */;
+    const textarea = document.getElementById('item-notes-textarea');
     if (!textarea) return;
     const notesVal = textarea.value;
     pushHistory();
@@ -17155,7 +17156,7 @@ function renderSignalChain() {
                 </div>
                 <div class="pt-2 border-t border-[#2A2D36] flex items-center justify-between gap-2 text-[10px] font-mono text-[#9CA3AF] mt-2">
                     <span class="shrink-0 font-bold text-[#9CA3AF]">0mA</span>
-                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer">
+                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer" onmousedown="event.stopPropagation()" onpointerdown="event.stopPropagation()" onfocus="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'false');" onblur="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'true');">
                         ${generateGroupedOptions(null)}
                     </select>
                 </div>
@@ -17231,7 +17232,7 @@ function renderSignalChain() {
                 </div>
                 <div class="pt-2 border-t border-[#2A2D36] flex items-center justify-between gap-2 text-[10px] font-mono text-[#9CA3AF] mt-2">
                     <span class="shrink-0 font-bold ${isDuplicated ? 'text-[#F15A24]' : 'text-[#9CA3AF]'}">${pedal.maWithMargin || pedal.maSafety || Math.round((pedal.maBase || pedal.maDraw || 20) * 1.3)}mA</span>
-                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer">
+                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer" onmousedown="event.stopPropagation()" onpointerdown="event.stopPropagation()" onfocus="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'false');" onblur="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'true');">
                         ${generateGroupedOptions(pedal.id)}
                     </select>
                 </div>
@@ -17307,107 +17308,109 @@ function renderSignalChain() {
     }
 
     // --- CABLES INTERPEDALES REQUERIDOS ---
-    let monoCablesCount = 0;
-    let stereoCablesCount = 0;
-    let splitterCablesCount = 0;
+            let monoCablesCount = 0;
+            let stereoCablesCount = 0;
+            let splitterCablesCount = 0;
+            const activeChainSlots = [];
+            currentChainIds.forEach((pedalId, index) => {
+                if (pedalId && pedalId !== 'EMPTY') {
+                    const pedal = pedalDatabase.find(p => p.id === pedalId);
+                    const isMonoOnly = !pedal || pedal.isStereo === false || pedal.io === 'Mono I/O';
+                    const slotMode = isMonoOnly ? 'MONO' : (chainSlotModes[index] || 'MONO');
+                    const route = (typeof chainSlotRoutes !== 'undefined' && chainSlotRoutes[index]) ? chainSlotRoutes[index] : 'ROUTE_A';
+                    activeChainSlots.push({ pedalId, pedal, slotMode, index, route, isMonoOnly });
+                }
+            });
 
-    const activeChainSlots = [];
-    currentChainIds.forEach((pedalId, index) => {
-        if (pedalId && pedalId !== 'EMPTY') {
-            const pedal = pedalDatabase.find(p => p.id === pedalId);
-            const slotMode = chainSlotModes[index] || 'MONO';
-            activeChainSlots.push({ pedalId, pedal, slotMode, index });
-        }
-    });
-
-    function normalizeIoConfig(cfg) {
-        if (!cfg) return 'MONO_TS';
-        const c = String(cfg).toUpperCase();
-        if (c.includes('TRS')) return 'STEREO_TRS';
-        if (c.includes('DUAL')) return 'DUAL_MONO_TS';
-        return 'MONO_TS';
-    }
-
-    function getPedalInputConfig(p) {
-        if (!p) return 'MONO_TS';
-        if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
-        if (p.inputConfig) return normalizeIoConfig(p.inputConfig);
-        return 'MONO_TS';
-    }
-
-    function getPedalOutputConfig(p) {
-        if (!p) return 'MONO_TS';
-        if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
-        if (p.outputConfig) return normalizeIoConfig(p.outputConfig);
-        return 'MONO_TS';
-    }
-
-    for (let i = 0; i < activeChainSlots.length - 1; i++) {
-        const slotA = activeChainSlots[i];
-        const slotB = activeChainSlots[i + 1];
-
-        const pA = slotA.pedal;
-        const pB = slotB.pedal;
-
-        const isMonoA = !pA || pA.isStereo === false || pA.io === 'Mono I/O' || slotA.slotMode === 'MONO';
-        const isMonoB = !pB || pB.isStereo === false || pB.io === 'Mono I/O' || slotB.slotMode === 'MONO';
-
-        if (isMonoA || isMonoB) {
-            monoCablesCount++;
-        } else {
-            const outA = getPedalOutputConfig(pA);
-            const inB = getPedalInputConfig(pB);
-
-            const isOutTrs = (outA === 'STEREO_TRS');
-            const isInTrs = (inB === 'STEREO_TRS');
-            const isOutDual = (outA === 'DUAL_MONO_TS' || outA === 'DUAL_TS');
-            const isInDual = (inB === 'DUAL_MONO_TS' || inB === 'DUAL_TS');
-
-            if (isOutTrs && isInTrs) {
-                stereoCablesCount++;
-            } else if (isOutDual && isInDual) {
-                monoCablesCount += 2;
-            } else if ((isOutTrs && isInDual) || (isOutDual && isInTrs)) {
-                splitterCablesCount++;
-            } else {
-                monoCablesCount++;
+            function normalizeIoConfig(cfg) {
+                if (!cfg) return 'MONO_TS';
+                const c = String(cfg).toUpperCase().trim();
+                if (c.includes('TRS')) return 'STEREO_TRS';
+                if (c.includes('DUAL')) return 'DUAL_MONO_TS';
+                return 'MONO_TS';
             }
-        }
-    }
 
-    const cablesSummaryEl = document.getElementById('interpedal-cables-summary');
-    if (cablesSummaryEl) {
-        if (activeChainSlots.length > 1) {
-            cablesSummaryEl.innerHTML = `
-                <div class="bg-[#121316] border border-[#2A2D36] p-4 rounded-xl space-y-2 mt-3 font-sans">
-                    <h4 class="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center justify-between">
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-plug text-[#00A8CC]"></i> ${currentLang === "en" ? "REQUIRED INTER-PEDAL CABLES" : "CABLES INTERPEDALES REQUERIDOS"}</span>
-                        <span class="text-[10px] font-mono text-[#9CA3AF] font-normal">${activeChainSlots.length - 1} ${currentLang === "en" ? "audio connections" : "conexiones de audio"}</span>
-                    </h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono pt-1">
-                        <div class="bg-[#1C1E24] p-2.5 rounded-lg border border-[#2A2D36] flex justify-between items-center">
-                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Mono Patch Cable (TS):" : "Cable Patch Mono (TS):"}</span>
-                            <span class="font-bold text-[#FFFFFF] bg-[#00A8CC]/20 text-[#00A8CC] px-2 py-0.5 rounded">${monoCablesCount}</span>
-                        </div>
-                        <div class="bg-[#1C1E24] p-2.5 rounded-lg border border-[#2A2D36] flex justify-between items-center">
-                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Stereo Patch Cable (TRS):" : "Cable Patch Stereo (TRS):"}</span>
-                            <span class="font-bold text-[#FFFFFF] bg-[#9E7BB5]/20 text-[#9E7BB5] px-2 py-0.5 rounded">${stereoCablesCount}</span>
-                        </div>
-                        <div class="bg-[#1C1E24] p-2.5 rounded-lg border border-[#2A2D36] flex justify-between items-center">
-                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Splitter Cable (Y):" : "Cable Splitter (Y):"}</span>
-                            <span class="font-bold text-[#FFFFFF] bg-[#F15A24]/20 text-[#F15A24] px-2 py-0.5 rounded">${splitterCablesCount}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-            cablesSummaryEl.classList.remove('hidden');
-        } else {
-            cablesSummaryEl.classList.add('hidden');
-            cablesSummaryEl.innerHTML = '';
-        }
-    }
+            function getPedalInputConfig(p) {
+                if (!p || p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
+                return normalizeIoConfig(p.inputConfig);
+            }
 
-    renderChainPowerSupplies();
+            function getPedalOutputConfig(p) {
+                if (!p || p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
+                return normalizeIoConfig(p.outputConfig);
+            }
+
+            function evaluateLinkCables(slotA, slotB) {
+                if (!slotA || !slotB) return;
+                if (slotA.isMonoOnly || slotB.isMonoOnly || slotA.slotMode === 'MONO' || slotB.slotMode === 'MONO') {
+                    monoCablesCount++;
+                    return;
+                }
+                const outA = getPedalOutputConfig(slotA.pedal);
+                const inB = getPedalInputConfig(slotB.pedal);
+                if (outA === 'STEREO_TRS' && inB === 'STEREO_TRS') {
+                    stereoCablesCount++;
+                } else if (outA === 'DUAL_MONO_TS' && inB === 'DUAL_MONO_TS') {
+                    monoCablesCount += 2;
+                } else if ((outA === 'STEREO_TRS' && inB === 'DUAL_MONO_TS') || (outA === 'DUAL_MONO_TS' && inB === 'STEREO_TRS')) {
+                    splitterCablesCount++;
+                } else {
+                    monoCablesCount++;
+                }
+            }
+
+            if (typeof currentChainArchitecture !== 'undefined' && currentChainArchitecture === 'PARALLEL') {
+                const routeGroups = { ROUTE_A: [], ROUTE_B: [], MAIN: [] };
+                activeChainSlots.forEach(s => {
+                    const key = routeGroups[s.route] ? s.route : 'ROUTE_A';
+                    routeGroups[key].push(s);
+                });
+                Object.values(routeGroups).forEach(group => {
+                    for (let i = 0; i < group.length - 1; i++) {
+                        evaluateLinkCables(group[i], group[i + 1]);
+                    }
+                });
+                if (routeGroups.ROUTE_A.length > 0 && routeGroups.ROUTE_B.length > 0) {
+                    splitterCablesCount += 2;
+                }
+            } else {
+                for (let i = 0; i < activeChainSlots.length - 1; i++) {
+                    evaluateLinkCables(activeChainSlots[i], activeChainSlots[i + 1]);
+                }
+            }
+
+            const cablesSummaryEl = document.getElementById('interpedal-cables-summary');
+            const totalConnections = monoCablesCount + stereoCablesCount + splitterCablesCount;
+            if (cablesSummaryEl) {
+                if (activeChainSlots.length < 2) {
+                    cablesSummaryEl.classList.add('hidden');
+                    cablesSummaryEl.innerHTML = '';
+                } else {
+                    const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+                    const titleTxt = isEn ? 'REQUIRED INTER-PEDAL CABLES' : 'CABLES INTERPEDALES REQUERIDOS';
+                    const connTxt = isEn
+                        ? totalConnections + ' ' + (totalConnections === 1 ? 'AUDIO CONNECTION' : 'AUDIO CONNECTIONS')
+                        : totalConnections + ' ' + (totalConnections === 1 ? 'CONEXIÓN DE AUDIO' : 'CONEXIONES DE AUDIO');
+                    const tsLabel = isEn ? 'Mono Patch Cable (TS):' : 'Cable Patch Mono (TS):';
+                    const trsLabel = isEn ? 'Stereo Patch Cable (TRS):' : 'Cable Patch Stereo (TRS):';
+                    const yLabel = isEn ? 'Splitter Cable (Y):' : 'Cable Splitter (Y):';
+                    cablesSummaryEl.className = 'mt-3 bg-[#121316] border border-[#2A2D36] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono';
+                    cablesSummaryEl.innerHTML = [
+                        '<div class="flex items-center gap-2 text-[#9CA3AF]">',
+                            '<i class="fa-solid fa-plug-circle-bolt text-[#00A8CC]"></i>',
+                            '<span class="font-bold text-white">' + titleTxt + '</span>',
+                            '<span class="text-[11px] text-[#00A8CC]">(' + connTxt + ')</span>',
+                        '</div>',
+                        '<div class="flex flex-wrap items-center gap-3 text-[11px]">',
+                            '<span class="text-[#E5E7EB]">' + tsLabel + ' <strong class="text-white">' + monoCablesCount + '</strong></span>',
+                            '<span class="text-[#E5E7EB]">' + trsLabel + ' <strong class="text-[#00A8CC]">' + stereoCablesCount + '</strong></span>',
+                            '<span class="text-[#E5E7EB]">' + yLabel + ' <strong class="text-[#8B5CF6]">' + splitterCablesCount + '</strong></span>',
+                        '</div>'
+                    ].join('');
+                    cablesSummaryEl.classList.remove('hidden');
+                }
+            }
+            renderChainPowerSupplies();
 }function changeSlotMode(slotIndex, newMode) {
     const pedalId = currentChainIds[slotIndex];
     const pedal = pedalDatabase.find(p => p.id === pedalId);
@@ -19087,7 +19090,7 @@ function importFullBackup(event) {
             currentBrandFilter = 'ALL';
             currentCategoryFilter = 'ALL';
             collectionSearchQuery = '';
-            const searchInput = document.getElementById('collection-search-input') || null /* #search-collection-input */;
+            const searchInput = document.getElementById('collection-search-input') || document.getElementById('search-collection-input');
             if (searchInput) searchInput.value = '';
 
             // 2. Full State Reset in memory before reading backup data
@@ -19268,7 +19271,7 @@ let masterWishlistBrandFilter = 'ALL';
 let masterWishlistCategoryFilter = 'ALL';
 let masterWishlistSearchQuery = '';
 function renderMasterWishlistBrandFilters() {
-    const container = null /* #mw-brand-filters */;
+    const container = document.getElementById('mw-brand-filters');
     if (!container) return;
     const sourceDb = (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' && DEFAULT_PEDALS_FALLBACK.length > 0) ? DEFAULT_PEDALS_FALLBACK : pedalDatabase;
     const brands = ['ALL', ...new Set(sourceDb.map(p => p.brand))].sort();
@@ -19290,7 +19293,7 @@ function filterMasterWishlistByBrand(brand) {
 }
 
 function renderMasterWishlistCategoryFilters() {
-    const container = null /* #mw-category-filters */;
+    const container = document.getElementById('mw-category-filters');
     if (!container) return;
     const categories = ['ALL', 'Dinámica & modelado', 'Saturación & ganancia', 'Pitch & sintetizador', 'Modulación', 'Delay & eco', 'Reverberación & espacio', 'Lo-Fi, glitch & texturas', 'Loopers de frase', 'Utilidad & ruteo'];
     container.innerHTML = categories.map(c => `
