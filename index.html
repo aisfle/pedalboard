@@ -953,59 +953,14 @@
 
 // --- BILINGUAL LOOKUP HELPERS FOR CATALOG & LOCALSTORAGE ---
 function getPedalDescription(pedal) {
-  if (!pedal) return '';
-  const pid = pedal.id || '';
-  if (currentLang === 'en') {
-    if (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined') {
-      const fb = DEFAULT_PEDALS_FALLBACK.find(f => f.id === pid);
-      if (fb && (fb.descriptionEn || fb.descEn)) return fb.descriptionEn || fb.descEn;
+    if (!pedal) return '';
+    if (currentLang === 'en') {
+        if (pedal.descriptionEn || pedal.descEn) return pedal.descriptionEn || pedal.descEn;
+        const fb = typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' ? DEFAULT_PEDALS_FALLBACK.find(f => f.id === pedal.id) : null;
+        if (fb && (fb.descriptionEn || fb.descEn)) return fb.descriptionEn || fb.descEn;
+        if (fb && (fb.description || fb.desc)) return fb.description || fb.desc;
     }
-    if (pedal.descriptionEn) return pedal.descriptionEn;
-    if (pedal.descEn) return pedal.descEn;
-  }
-  return pedal.description || pedal.desc || '';
-}
-
-function getPedalCategoryDisplayName(pedal) {
-  if (!pedal) return '';
-  const pid = pedal.id || '';
-  if (currentLang === 'en') {
-    if (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined') {
-      const fb = DEFAULT_PEDALS_FALLBACK.find(f => f.id === pid);
-      if (fb && fb.categoryEn) return fb.categoryEn;
-    }
-    if (pedal.categoryEn) return pedal.categoryEn;
-    return typeof getCategoryDisplayName === 'function' ? getCategoryDisplayName(getEffectCategory(pedal)) : (pedal.category || '');
-  }
-  return typeof getEffectCategory === 'function' ? getEffectCategory(pedal) : (pedal.category || '');
-}
-
-function getPowerSupplyDetails(ps) {
-  if (!ps) return '';
-  const rawId = (ps.id || '').replace(/^ps-/, '').replace(/-factory$/, '');
-  const key = ps.presetType || rawId || ps.id || '';
-  if (currentLang === 'en') {
-    if (typeof DEFAULT_POWER_SUPPLIES_FALLBACK !== 'undefined') {
-      const fb = DEFAULT_POWER_SUPPLIES_FALLBACK.find(f => f.id === ps.id || f.presetType === key);
-      if (fb && fb.detailsEn) return fb.detailsEn;
-    }
-    if (ps.detailsEn) return ps.detailsEn;
-  }
-  return ps.details || ps.desc || '';
-}
-
-function getPowerSupplySpecOut(ps) {
-  if (!ps) return '';
-  const rawId = (ps.id || '').replace(/^ps-/, '').replace(/-factory$/, '');
-  const key = ps.presetType || rawId || ps.id || '';
-  if (currentLang === 'en') {
-    if (typeof DEFAULT_POWER_SUPPLIES_FALLBACK !== 'undefined') {
-      const fb = DEFAULT_POWER_SUPPLIES_FALLBACK.find(f => f.id === ps.id || f.presetType === key);
-      if (fb && fb.specOutEn) return fb.specOutEn;
-    }
-    if (ps.specOutEn) return ps.specOutEn;
-  }
-  return ps.specOut || '';
+    return pedal.description || pedal.desc || '';
 }
 
 function getPedalCategoryDisplayName(pedal) {
@@ -5111,6 +5066,7 @@ function addMasterPedalToWishlist(id) {
 }
 
 
+
  // default view 1
 
 
@@ -5130,6 +5086,7 @@ let currentChainPowerSupplyIds = [];
 let chainHistory = [];
 let redoStack = [];
 let selectedPedalIds = new Set();
+
 
 
 let catalogSearchQuery = '';
@@ -5400,6 +5357,8 @@ function getEffectCategory(p) {
 
     return 'Saturación & ganancia';
 }
+
+
 
 
 const ALL_GENRE_TAGS = [
@@ -17604,6 +17563,8 @@ function renderEnergySummaryTable() {
 }
 
 
+
+
 function inspectPedal(pedalId, currentSlotMode = null) {
     powerAssignmentError = null;
     activeInspectorId = pedalId;
@@ -17738,6 +17699,7 @@ function isFactoryPedal(p) {
 }
 
 
+
 function closeInspector() {
     activeInspectorId = null;
     selectedWishlistPedalId = null;
@@ -17748,6 +17710,7 @@ function closeInspector() {
         renderInspector(null);
     }
 }
+
 
 
 function getDefaultCatalogPrice(item, itemType = 'PEDAL') {
@@ -17844,6 +17807,7 @@ function resetInspectorPrice(itemType, id) {
     if (typeof renderDashboardStats === "function") renderDashboardStats();
     renderInspector(id);
 }
+
 
 
 function getCleanItemDisplayName(item) {
@@ -18338,7 +18302,7 @@ const maBase = pedal.maBase || pedal.maDraw || 20;
                         const locStr = existingOut ? existingOut.label : 'otra salida';
                         addPedalOptionsHtml += `<option value="${p.id}" disabled class="text-[#9CA3AF] opacity-50 bg-[#121316]">${p.brand} - ${p.name} - (Ya asignado a ${locStr})</option>`;
                     } else if (isExceedingMa) {
-                        addPedalOptionsHtml += `<option value="${p.id}" class="text-[#F15A24] bg-[#121316]">${p.brand} - ${p.name} (${p.maWithMargin} mA) - ⚠️ Excede máx (${totalMaIfAdded}/${out.maxMa} mA)</option>`;
+                        addPedalOptionsHtml += `<option value="${p.id}" class="text-[#F15A24] bg-[#121316]">${p.brand} - ${p.name} (${p.maWithMargin} mA) - ⚠️ ${currentLang === 'en' ? 'Exceeds max' : 'Excede máx'} (${totalMaIfAdded}/${out.maxMa} mA)</option>`;
                     } else {
                         addPedalOptionsHtml += `<option value="${p.id}">${p.brand} - ${p.name} (${p.maWithMargin} mA)</option>`;
                     }
@@ -19328,6 +19292,7 @@ function renderMasterWishlistCatalog() {
 // Duplicate loadSavedState removed
 
 
+
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeMasterCatalogModal();
@@ -19390,6 +19355,7 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+
 
 
 function toggleExportChainDropdown(e) {
