@@ -18991,12 +18991,12 @@ function renderFavoriteBadges() {
 
         if (presetToDeleteIndex === i) {
             return `
-                <div onclick="event.stopPropagation()" class="bg-[#121316] border border-[#B84A2A] p-3 rounded-xl text-xs font-mono flex flex-col justify-between gap-2.5 shrink-0 group min-w-[210px] shadow-lg">
+                <div onclick="event.stopPropagation()" class="bg-[#121316] border border-[#F15A24] p-3 rounded-xl text-xs font-mono flex flex-col justify-between gap-2.5 shrink-0 group min-w-[210px] shadow-lg">
                     <div class="text-[11px] font-bold text-white leading-tight font-mono">
                         ${currentLang === 'en' ? `Delete "${fav.name}"?` : `¿Borrar "${fav.name}"?`}
                     </div>
                     <div class="flex items-center gap-2 pt-0.5">
-                        <button onclick="executeDeleteFavorite(${i}, event)" class="flex-1 bg-[#893d24] hover:bg-[#a1482b] text-white font-mono font-bold py-1.5 px-3 rounded-lg text-[11px] transition-all shadow-sm cursor-pointer whitespace-nowrap">
+                        <button onclick="executeDeleteFavorite(${i}, event)" class="flex-1 bg-[#F15A24] hover:bg-[#d44d1b] text-white font-mono font-bold py-1.5 px-3 rounded-lg text-[11px] transition-all shadow-sm cursor-pointer whitespace-nowrap">
                             ${currentLang === 'en' ? 'Yes, delete' : 'Sí, borrar'}
                         </button>
                         <button onclick="cancelDeleteFavorite(event)" class="flex-1 bg-[#1c1e24] hover:bg-[#282a32] text-[#9CA3AF] hover:text-white border border-[#2A2D36] font-mono font-bold py-1.5 px-3 rounded-lg text-[11px] transition-all cursor-pointer whitespace-nowrap">
