@@ -17309,29 +17309,37 @@ function renderSignalChain() {
         }
     });
 
+    function normalizeIoConfig(cfg) {
+        if (!cfg) return 'MONO_TS';
+        const c = String(cfg).toUpperCase();
+        if (c.includes('TRS')) return 'STEREO_TRS';
+        if (c.includes('DUAL')) return 'DUAL_MONO_TS';
+        return 'MONO_TS';
+    }
+
     function getPedalInputConfig(p) {
         if (!p) return 'MONO_TS';
-        if (p.inputConfig) return p.inputConfig;
+        if (p.inputConfig) return normalizeIoConfig(p.inputConfig);
         if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
         const b = (p.brand || '').toLowerCase();
         const id = (p.id || '').toLowerCase();
         if (b.includes('chase bliss') || b.includes('kinotone') || id.startsWith('cb-') || id.startsWith('obne-') || id === 'rp-radius' || id === 'strymon-cloudburst' || id === 'kino-ghosts') {
             return 'STEREO_TRS';
         }
-        return 'DUAL_TS';
+        return 'DUAL_MONO_TS';
     }
 
     function getPedalOutputConfig(p) {
         if (!p) return 'MONO_TS';
-        if (p.outputConfig) return p.outputConfig;
+        if (p.outputConfig) return normalizeIoConfig(p.outputConfig);
         if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
         const b = (p.brand || '').toLowerCase();
         const id = (p.id || '').toLowerCase();
         if (b.includes('chase bliss') || b.includes('kinotone') || id.startsWith('cb-') || id.startsWith('obne-') || id === 'rp-radius' || id === 'strymon-cloudburst' || id === 'kino-ghosts') {
-            if (id === 'cb-cxm-1978' || id === 'cb-big-time') return 'DUAL_TS';
+            if (id === 'cb-cxm-1978' || id === 'cb-big-time') return 'DUAL_MONO_TS';
             return 'STEREO_TRS';
         }
-        return 'DUAL_TS';
+        return 'DUAL_MONO_TS';
     }
 
     for (let i = 0; i < activeChainSlots.length - 1; i++) {
@@ -17343,11 +17351,17 @@ function renderSignalChain() {
         } else if (slotA.slotMode === 'STEREO' && slotB.slotMode === 'STEREO') {
             const outA = getPedalOutputConfig(slotA.pedal);
             const inB = getPedalInputConfig(slotB.pedal);
-            if (outA === 'STEREO_TRS' && inB === 'STEREO_TRS') {
+
+            const isOutDual = (outA === 'DUAL_MONO_TS' || outA === 'DUAL_TS');
+            const isInDual = (inB === 'DUAL_MONO_TS' || inB === 'DUAL_TS');
+            const isOutTrs = (outA === 'STEREO_TRS');
+            const isInTrs = (inB === 'STEREO_TRS');
+
+            if (isOutTrs && isInTrs) {
                 stereoCablesCount++;
-            } else if ((outA === 'STEREO_TRS' && inB === 'DUAL_TS') || (outA === 'DUAL_TS' && inB === 'STEREO_TRS')) {
+            } else if ((isOutTrs && isInDual) || (isOutDual && isInTrs)) {
                 splitterCablesCount++;
-            } else if (outA === 'DUAL_TS' && inB === 'DUAL_TS') {
+            } else if (isOutDual && isInDual) {
                 monoCablesCount += 2;
             } else {
                 monoCablesCount++;
