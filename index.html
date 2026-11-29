@@ -6,7 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Pedal Rig</title>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com">
+    function closeAddPsToChainModal() {
+      if (typeof closeAddPowerToChainModal === 'function') { closeAddPowerToChainModal(); return; }
+      const m = document.getElementById('add-ps-to-chain-modal') || null /* #add-power-to-chain-modal */;
+      if (m) m.classList.add('hidden');
+    }
+</script>
     <!-- FontAwesome for Pedal & UI Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -834,7 +840,7 @@
                 <span data-i18n="btn_cancel">Cancel</span>
             </button>
             <button onclick="executeSaveFavorite()" class="px-4 py-2 rounded-xl text-xs font-bold text-[#FFFFFF] bg-[#F15A24] hover:bg-[#d44d1b] transition-all shadow-md flex items-center gap-2 cursor-pointer active:scale-95">
-                <i class="fa-solid fa-bookmark"></i> Guardar Preset
+                <i class="fa-solid fa-bookmark"></i> <span data-i18n="btn_save_preset">Save Preset</span>
             </button>
         </div>
     </div>
@@ -1509,49 +1515,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "carl-martin-pro-power-v2-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 150
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 150
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 150
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 150
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 150
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 150
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 500
       },
       {
         "id": "carl-martin-pro-power-v2-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 500
       }
     ],
     "capTotal": 1650,
@@ -1559,11 +1565,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente europea con transformador toroidal y 8 salidas aisladas conmutables individualmente entre 9V y 12V.",
     "manualUrl": "https://drive.google.com/file/d/1IFY8BZpCEueGRRKja2IzXnyR5lm85UiT/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/carl-martin-pro-power-v2.jpg",
-    "priceUsd": 165,
+    "priceUsd": 165.0,
     "isFactory": true,
     "specOutEn": "8 isolated outputs (6x 9V/12V DC @ 150mA + 2x 9V/12V DC @ 350mA)",
-    "detailsEn": "European toroidal-transformer power supply featuring 8 isolated outputs individually switchable between 9V and 12V.",
-    "totalMaxMa": 1650
+    "detailsEn": "European toroidal-transformer power supply featuring 8 isolated outputs individually switchable between 9V and 12V."
   },
   {
     "id": "ps-cioks-4-factory",
@@ -1576,25 +1581,25 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-4-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 150
       },
       {
         "id": "cioks-4-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 150
       },
       {
         "id": "cioks-4-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 150
       },
       {
         "id": "cioks-4-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 150
       }
     ],
     "capTotal": 2640,
@@ -1602,11 +1607,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Expansor modular ultra-delgado con 4 salidas aisladas de 660mA configurables y alimentación vía DC o USB-C.",
     "manualUrl": "https://drive.google.com/file/d/1HqH4BCfFGW3Ys03Jg7tnou7_ZHaVFER4/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-4.jpg",
-    "priceUsd": 159,
+    "priceUsd": 159.0,
     "isFactory": true,
     "specOutEn": "4 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
-    "detailsEn": "Ultra-slim modular expander with 4 configurable 660mA isolated outputs powered via DC or USB-C.",
-    "totalMaxMa": 2640
+    "detailsEn": "Ultra-slim modular expander with 4 configurable 660mA isolated outputs powered via DC or USB-C."
   },
   {
     "id": "ps-cioks-7-factory",
@@ -1619,43 +1623,43 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-7-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 150
       },
       {
         "id": "cioks-7-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 150
       },
       {
         "id": "cioks-7-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 350
       },
       {
         "id": "cioks-7-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 350
       },
       {
         "id": "cioks-7-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-7-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-7-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       }
     ],
     "capTotal": 4620,
@@ -1663,11 +1667,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente ultra-delgada de perfil bajo con 7 salidas aisladas de 660mA conmutables en 9V, 12V, 15V y 18V.",
     "manualUrl": "https://drive.google.com/file/d/1bNQdb0uVlinNduIwsSNwwIpqTlxQ8YmM/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-7.jpg",
-    "priceUsd": 289,
+    "priceUsd": 289.0,
     "isFactory": true,
     "specOutEn": "7 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
-    "detailsEn": "Ultra-low-profile power supply with 7 isolated 660mA outputs switchable between 9V, 12V, 15V, and 18V.",
-    "totalMaxMa": 4620
+    "detailsEn": "Ultra-low-profile power supply with 7 isolated 660mA outputs switchable between 9V, 12V, 15V, and 18V."
   },
   {
     "id": "ps-cioks-8-factory",
@@ -1680,49 +1683,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-8-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-8-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       }
     ],
     "capTotal": 5280,
@@ -1730,11 +1733,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Expansión de 8 salidas aisladas de 660mA multi-voltaje diseñada para conectarse al puerto de 24V del CIOKS 7.",
     "manualUrl": "https://drive.google.com/file/d/1pA0oTyP3xv2oJvXFU0yRhWDuduQxtCw3/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-8.jpg",
-    "priceUsd": 199,
+    "priceUsd": 199.0,
     "isFactory": true,
     "specOutEn": "8 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each, requires 24V DC)",
-    "detailsEn": "8-outlet multi-voltage 660mA isolated expansion unit designed to connect to the 24V port of the CIOKS 7.",
-    "totalMaxMa": 5280
+    "detailsEn": "8-outlet multi-voltage 660mA isolated expansion unit designed to connect to the 24V port of the CIOKS 7."
   },
   {
     "id": "ps-cioks-sol-factory",
@@ -1747,31 +1749,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-sol-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-sol-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-sol-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-sol-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "cioks-sol-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       }
     ],
     "capTotal": 3300,
@@ -1779,11 +1781,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente compacta de perfil bajo con conexión directa a red y 5 salidas aisladas de 660mA multi-voltaje.",
     "manualUrl": "https://drive.google.com/file/d/1M-EzU2dYU0tkhbEdbnzieLxrdXJdnCm8/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-sol.jpg",
-    "priceUsd": 219,
+    "priceUsd": 219.0,
     "isFactory": true,
     "specOutEn": "5 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
-    "detailsEn": "Compact low-profile mains-powered unit featuring 5 multi-voltage 660mA isolated outputs.",
-    "totalMaxMa": 3300
+    "detailsEn": "Compact low-profile mains-powered unit featuring 5 multi-voltage 660mA isolated outputs."
   },
   {
     "id": "ps-eventide-powermax-factory",
@@ -1796,43 +1797,43 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "eventide-powermax-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "eventide-powermax-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "eventide-powermax-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "eventide-powermax-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "eventide-powermax-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "eventide-powermax-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       },
       {
         "id": "eventide-powermax-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 660
+        "maxMa": 100
       }
     ],
     "capTotal": 4620,
@@ -1840,11 +1841,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente ultra-delgada de alto rendimiento con 7 salidas aisladas de 660mA multi-voltaje fabricada por CIOKS.",
     "manualUrl": "https://drive.google.com/file/d/1fBu-WUEEPyeuNhLoOVoB_fiuskHUh6Wx/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/eventide-powermax.jpg",
-    "priceUsd": 289,
+    "priceUsd": 289.0,
     "isFactory": true,
     "specOutEn": "7 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
-    "detailsEn": "High-performance ultra-slim power supply with 7 multi-voltage 660mA isolated outputs engineered by CIOKS.",
-    "totalMaxMa": 4620
+    "detailsEn": "High-performance ultra-slim power supply with 7 multi-voltage 660mA isolated outputs engineered by CIOKS."
   },
   {
     "id": "ps-fender-lvl12-factory",
@@ -1857,73 +1857,73 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "fender-lvl12-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl12-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 6000,
@@ -1931,11 +1931,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente profesional de gran capacidad con 12 salidas aisladas de 500mA, puertos USB de carga y salida IEC Thru.",
     "manualUrl": "https://drive.google.com/file/d/1COwcBLcbBz8Onh5DHESmO2B_qtUguYOS/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/fender-lvl12.jpg",
-    "priceUsd": 330,
+    "priceUsd": 330.0,
     "isFactory": true,
     "specOutEn": "12 isolated outputs (10x 9V DC @ 500mA + 2x switchable 9V/12V/18V DC @ 500mA)",
-    "detailsEn": "High-capacity professional power supply with 12 isolated 500mA outputs, USB charging ports, and IEC Thru.",
-    "totalMaxMa": 6000
+    "detailsEn": "High-capacity professional power supply with 12 isolated 500mA outputs, USB charging ports, and IEC Thru."
   },
   {
     "id": "ps-fender-lvl5-factory",
@@ -1948,31 +1947,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "fender-lvl5-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl5-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl5-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl5-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl5-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2500,
@@ -1980,11 +1979,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente compacta aislada de 5 salidas de 500mA con chasis de aluminio anodizado de bajo ruido.",
     "manualUrl": "https://drive.google.com/file/d/1bQawLoCBfby0FfYH2AfzjVubQWD6kvjc/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/fender-lvl5.jpg",
-    "priceUsd": 160,
+    "priceUsd": 160.0,
     "isFactory": true,
     "specOutEn": "5 isolated 9V DC outputs @ 500mA each",
-    "detailsEn": "Compact 5-outlet 500mA isolated power supply housed in a low-noise anodized aluminum chassis.",
-    "totalMaxMa": 2500
+    "detailsEn": "Compact 5-outlet 500mA isolated power supply housed in a low-noise anodized aluminum chassis."
   },
   {
     "id": "ps-fender-lvl8-factory",
@@ -1997,49 +1995,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "fender-lvl8-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "fender-lvl8-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 4000,
@@ -2047,11 +2045,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente profesional aislada de 8 salidas con chasis de aluminio anodizado y puerto USB-A/C de carga.",
     "manualUrl": "https://drive.google.com/file/d/1asCSOZf_IcTGCTXnLOkK3XZkl7SAAX48/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/fender-lvl8.jpg",
-    "priceUsd": 260,
+    "priceUsd": 260.0,
     "isFactory": true,
     "specOutEn": "8 isolated outputs (6x 9V DC @ 500mA + 2x switchable 9V/12V/18V DC @ 500mA)",
-    "detailsEn": "Professional 8-outlet isolated power supply with anodized aluminum chassis and USB-A/C charging ports.",
-    "totalMaxMa": 4000
+    "detailsEn": "Professional 8-outlet isolated power supply with anodized aluminum chassis and USB-A/C charging ports."
   },
   {
     "id": "ps-friedman-power-grid-10-factory",
@@ -2064,61 +2061,61 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "friedman-power-grid-10-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       },
       {
         "id": "friedman-power-grid-10-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 350
+        "maxMa": 100
       }
     ],
     "capTotal": 3500,
@@ -2126,11 +2123,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada de 10 salidas de 350mA con filtrado avanzado libre de zumbidos e interferencia electromagnética.",
     "manualUrl": "https://drive.google.com/file/d/1LVcK3w80RRXQing1LP0yuEU4i1dN0MVJ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/friedman-power-grid-10.jpg",
-    "priceUsd": 230,
+    "priceUsd": 230.0,
     "isFactory": true,
     "specOutEn": "10 isolated 9V DC outputs @ 350mA each",
-    "detailsEn": "10-outlet 350mA isolated power supply with advanced filtering free of hum and electromagnetic interference.",
-    "totalMaxMa": 3500
+    "detailsEn": "10-outlet 350mA isolated power supply with advanced filtering free of hum and electromagnetic interference."
   },
   {
     "id": "ps-harley-benton-iso12-factory",
@@ -2143,73 +2139,73 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "harley-benton-iso12-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "harley-benton-iso12-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 3600,
@@ -2217,11 +2213,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente modular aislada de 12 salidas silenciosas con 3 canales conmutables de alto voltaje y corriente.",
     "manualUrl": "https://drive.google.com/file/d/1ybldVfYgYGom4qHcg77T3yf54zavMl5w/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/harley-benton-iso12.jpg",
-    "priceUsd": 98,
+    "priceUsd": 98.0,
     "isFactory": true,
     "specOutEn": "12 isolated outputs (9x 9V DC @ 300mA + 3x switchable 9V/12V/18V DC @ 500mA)",
-    "detailsEn": "Modular 12-outlet quiet isolated power supply featuring 3 high-current switchable multi-voltage channels.",
-    "totalMaxMa": 3600
+    "detailsEn": "Modular 12-outlet quiet isolated power supply featuring 3 high-current switchable multi-voltage channels."
   },
   {
     "id": "ps-joyo-jp05-factory",
@@ -2258,19 +2253,19 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "joyo-jp05-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-8",
@@ -2284,11 +2279,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente portátil con batería interna recargable de litio, 8 salidas DC reguladas y puerto USB de carga.",
     "manualUrl": "https://drive.google.com/file/d/1w0VfpIzL8B8Fz9kpzP7XPBUn72_Ck1ks/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/joyo-jp05.jpg",
-    "priceUsd": 79,
+    "priceUsd": 79.0,
     "isFactory": true,
     "specOutEn": "8 outputs (4x 9V @ 100mA, 3x 9V @ 500mA, 1x selectable 9V/12V/18V @ 100mA)",
-    "detailsEn": "Portable power supply with built-in rechargeable lithium battery, 8 regulated DC outputs, and USB charging port.",
-    "totalMaxMa": 2300
+    "detailsEn": "Portable power supply with built-in rechargeable lithium battery, 8 regulated DC outputs, and USB charging port."
   },
   {
     "id": "ps-mxr-brick-m237-factory",
@@ -2313,49 +2307,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "mxr-brick-m237-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 450
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 450
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 250
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 250
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 250
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 250
+        "maxMa": 100
       }
     ],
     "capTotal": 2700,
@@ -2363,11 +2357,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente compacta y liviana con 10 salidas aisladas independientes y diales de voltaje SAG variable.",
     "manualUrl": "https://drive.google.com/file/d/1VU_C4favW_M5Bt-31DMLl8n-rTp2f2Nj/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/mxr-brick-m237.jpg",
-    "priceUsd": 106,
+    "priceUsd": 106.0,
     "isFactory": true,
     "specOutEn": "10 isolated outputs (2x 9V @ 100mA, 2x 9V @ 300mA, 2x 9V @ 450mA, 2x 18V @ 250mA, 2x SAG 6V–15V @ 250mA)",
-    "detailsEn": "Compact, lightweight power supply with 10 independent isolated outputs and variable SAG voltage dials.",
-    "totalMaxMa": 2700
+    "detailsEn": "Compact, lightweight power supply with 10 independent isolated outputs and variable SAG voltage dials."
   },
   {
     "id": "ps-mxr-isobrick-mini-factory",
@@ -2380,31 +2373,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "mxr-isobrick-mini-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "mxr-isobrick-mini-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "mxr-isobrick-mini-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "mxr-isobrick-mini-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 300
+        "maxMa": 100
       },
       {
         "id": "mxr-isobrick-mini-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 800
+        "maxMa": 100
       }
     ],
     "capTotal": 2000,
@@ -2412,11 +2405,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada ultra-compacta de 5 salidas silenciosas con capacidad para alimentar pedales digitales de alto consumo.",
     "manualUrl": "https://drive.google.com/file/d/135i9a4ZXtWe_aTan04o_dIg7DiCF5H-K/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/mxr-isobrick-mini.jpg",
-    "priceUsd": 106,
+    "priceUsd": 106.0,
     "isFactory": true,
     "specOutEn": "5 isolated outputs (4x 9V DC @ 300mA + 1x switchable 9V/18V DC @ 800mA)",
-    "detailsEn": "Ultra-compact 5-outlet quiet isolated power supply capable of powering high-draw digital pedals.",
-    "totalMaxMa": 2000
+    "detailsEn": "Ultra-compact 5-outlet quiet isolated power supply capable of powering high-draw digital pedals."
   },
   {
     "id": "ps-strymon-ojai-factory",
@@ -2429,31 +2421,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "strymon-ojai-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2500,
@@ -2461,11 +2453,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente ligera de 5 salidas aisladas de 500mA con tecnología de conmutación multietapa y expandible vía 24V Thru.",
     "manualUrl": "https://drive.google.com/file/d/1JXOZwg2T_iapFLTY8KsKnUPwNpv-6CGx/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-ojai.jpg",
-    "priceUsd": 169,
+    "priceUsd": 169.0,
     "isFactory": true,
     "specOutEn": "5 ultra-high-current isolated outputs (5x 9V DC @ 500mA + 24V Thru port)",
-    "detailsEn": "Lightweight 5-outlet 500mA isolated power supply with multi-stage switching and 24V Thru expansion.",
-    "totalMaxMa": 2500
+    "detailsEn": "Lightweight 5-outlet 500mA isolated power supply with multi-stage switching and 24V Thru expansion."
   },
   {
     "id": "ps-strymon-ojai-r30-factory",
@@ -2478,31 +2469,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "strymon-ojai-r30-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-r30-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-r30-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-r30-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-ojai-r30-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2500,
@@ -2510,11 +2501,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Módulo ultra-plano de 5 salidas aisladas de 500mA con doble salida conmutable de alto voltaje y expansión 24V.",
     "manualUrl": "https://drive.google.com/file/d/1UdZv4l5yAENSgr9lwuKHhMLpUqwPDT5T/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-ojai-r30.jpg",
-    "priceUsd": 189,
+    "priceUsd": 189.0,
     "isFactory": true,
     "specOutEn": "5 ultra-low-profile isolated outputs (3x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA + 24V Thru)",
-    "detailsEn": "Ultra-flat 5-outlet 500mA isolated expansion module with dual switchable high-voltage outputs and 24V Thru.",
-    "totalMaxMa": 2500
+    "detailsEn": "Ultra-flat 5-outlet 500mA isolated expansion module with dual switchable high-voltage outputs and 24V Thru."
   },
   {
     "id": "ps-strymon-zuma-factory",
@@ -2527,55 +2517,55 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "strymon-zuma-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 4500,
@@ -2583,11 +2573,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "La fuente aislada de mayor potencia y bajo ruido para pedales digitales, expandible mediante módulos Ojai.",
     "manualUrl": "https://drive.google.com/file/d/1Xje78LJCpNbaLhIo5xi31_7iJezh0n-E/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-zuma.jpg",
-    "priceUsd": 279,
+    "priceUsd": 279.0,
     "isFactory": true,
     "specOutEn": "9 isolated outputs (7x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA)",
-    "detailsEn": "High-power, ultra-low-noise 9-outlet isolated supply for digital pedals, expandable via Ojai modules.",
-    "totalMaxMa": 4500
+    "detailsEn": "High-power, ultra-low-noise 9-outlet isolated supply for digital pedals, expandable via Ojai modules."
   },
   {
     "id": "ps-strymon-zuma-r300-factory",
@@ -2600,31 +2589,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "strymon-zuma-r300-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-r300-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-r300-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-r300-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "strymon-zuma-r300-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2500,
@@ -2632,11 +2621,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente de perfil ultra-plano con 5 salidas aisladas de 500mA ideal para pedalboards bajos y expandible vía 24V.",
     "manualUrl": "https://drive.google.com/file/d/1aa5WH_XKpR2Vb2tNURViDcBhx1Ckzyvx/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-zuma-r300.jpg",
-    "priceUsd": 199,
+    "priceUsd": 199.0,
     "isFactory": true,
     "specOutEn": "5 ultra-low-profile isolated outputs (4x 9V DC @ 500mA + 1x selectable 9V/12V/18V DC @ 500mA + 24V Thru)",
-    "detailsEn": "Ultra-low-profile 5-outlet 500mA isolated power supply ideal for flat pedalboards, expandable via 24V.",
-    "totalMaxMa": 2500
+    "detailsEn": "Ultra-low-profile 5-outlet 500mA isolated power supply ideal for flat pedalboards, expandable via 24V."
   },
   {
     "id": "ps-truetone-cs12-factory",
@@ -2661,31 +2649,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "truetone-cs12-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 800
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-8",
@@ -2723,11 +2711,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "La fuente más versátil con 12 salidas aisladas que incluyen voltajes DC, AC y potenciómetro SAG de simulación de batería gastada.",
     "manualUrl": "https://drive.google.com/file/d/1ncNqA8Q3AUUbLgH8LB1SXKbkubgYArWD/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/truetone-cs12.jpg",
-    "priceUsd": 230,
+    "priceUsd": 230.0,
     "isFactory": true,
     "specOutEn": "12 isolated outputs (2x 18V @ 100mA, 4x 9V/12V @ 200mA, 1x 9V/9VAC @ 800mA, 4x 9V @ 100mA, 1x variable SAG)",
-    "detailsEn": "Versatile 12-outlet isolated power supply featuring DC, AC outputs, and a variable SAG battery-drain control.",
-    "totalMaxMa": 3000
+    "detailsEn": "Versatile 12-outlet isolated power supply featuring DC, AC outputs, and a variable SAG battery-drain control."
   },
   {
     "id": "ps-truetone-cs6-factory",
@@ -2740,25 +2727,25 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "truetone-cs6-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs6-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs6-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs6-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs6-5",
@@ -2778,11 +2765,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada de chasis ultra-delgado con tecnología de conmutación silenciosa para pedalboards compactos.",
     "manualUrl": "https://drive.google.com/file/d/12PNV9oc-g4nEC8ZmFndcVp85zKJJLWoH/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/truetone-cs6.jpg",
-    "priceUsd": 150,
+    "priceUsd": 150.0,
     "isFactory": true,
     "specOutEn": "6 low-profile isolated outputs (2x 9V @ 500mA, 2x 9V/12V @ 200mA, 2x 9V/18V @ 100mA)",
-    "detailsEn": "Ultra-slim isolated power supply with quiet switching technology built for compact pedalboards.",
-    "totalMaxMa": 1600
+    "detailsEn": "Ultra-slim isolated power supply with quiet switching technology built for compact pedalboards."
   },
   {
     "id": "ps-truetone-cs7-factory",
@@ -2801,37 +2787,37 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "truetone-cs7-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 200
+        "maxMa": 100
       }
     ],
     "capTotal": 1900,
@@ -2839,11 +2825,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada de tecnología de conmutación 1 SPOT limpia, silenciosa y altamente eficiente de 7 salidas.",
     "manualUrl": "https://drive.google.com/file/d/1b4oTRJ-lywMNqxeeauXcoYl3EOqv5LKF/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/truetone-cs7.jpg",
-    "priceUsd": 170,
+    "priceUsd": 170.0,
     "isFactory": true,
     "specOutEn": "7 isolated outputs (1x 18V @ 100mA, 2x 9V/12V @ 200mA, 2x 9V DC @ 500mA, 2x 9V/12V @ 200mA)",
-    "detailsEn": "Clean, silent, and highly efficient 7-outlet isolated power supply powered by 1 SPOT switching technology.",
-    "totalMaxMa": 1900
+    "detailsEn": "Clean, silent, and highly efficient 7-outlet isolated power supply powered by 1 SPOT switching technology."
   },
   {
     "id": "ps-voodoo-mondo-factory",
@@ -2856,37 +2841,37 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-mondo-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 400
+        "maxMa": 100
       },
       {
         "id": "voodoo-mondo-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 400
+        "maxMa": 100
       },
       {
         "id": "voodoo-mondo-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 400
+        "maxMa": 100
       },
       {
         "id": "voodoo-mondo-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 400
+        "maxMa": 100
       },
       {
         "id": "voodoo-mondo-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 400
+        "maxMa": 100
       },
       {
         "id": "voodoo-mondo-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 400
+        "maxMa": 100
       },
       {
         "id": "voodoo-mondo-7",
@@ -2930,11 +2915,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente analógica de gran escala con doble transformador toroidal, salidas de alta corriente y controles SAG.",
     "manualUrl": "https://drive.google.com/file/d/113jaf04cvBFWM3aibB2qCLof2iXNvUQU/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-mondo.jpg",
-    "priceUsd": 300,
+    "priceUsd": 300.0,
     "isFactory": true,
-    "specOutEn": "12 isolated outputs with dual toroidal transformers (6x 9V @ 400mA, 4x 9V/12V @ 100mA, 2x 9V @ 100mA with SAG 4V–9V)",
-    "detailsEn": "Large-scale analog power supply with dual toroidal transformers, high-current outputs, and SAG controls.",
-    "totalMaxMa": 2750
+    "specOutEn": "12 isolated outputs with dual toroidal transformers (6x 9V @ 400mA, 4x 9V/12V @ 100mA, 2x 9V @ 100mA con SAG 4V–9V)",
+    "detailsEn": "Large-scale analog power supply with dual toroidal transformers, high-current outputs, and SAG controls."
   },
   {
     "id": "ps-voodoo-pp2plus-factory",
@@ -2971,13 +2955,13 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-pp2plus-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 250
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 250
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-7",
@@ -2997,11 +2981,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "El estándar de la industria con transformador toroidal y salidas aisladas puras de audiofilo sin interferencias.",
     "manualUrl": "https://drive.google.com/file/d/1ddOU0izoOoqTe40UEosqhKJO4RmVmzY4/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-pp2plus.jpg",
-    "priceUsd": 200,
+    "priceUsd": 200.0,
     "isFactory": true,
-    "specOutEn": "8 isolated outputs (4x 9V/12V @ 100mA, 2x 9V/12V @ 250mA, 2x 9V @ 100mA with SAG 4V–9V)",
-    "detailsEn": "Industry-standard toroidal-transformer power supply delivering pure audiophile isolated power free of hum.",
-    "totalMaxMa": 1100
+    "specOutEn": "8 isolated outputs (4x 9V/12V @ 100mA, 2x 9V/12V @ 250mA, 2x 9V @ 100mA con SAG 4V–9V)",
+    "detailsEn": "Industry-standard toroidal-transformer power supply delivering pure audiophile isolated power free of hum."
   },
   {
     "id": "ps-voodoo-pp3plus-factory",
@@ -3014,73 +2997,73 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-pp3plus-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp3plus-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 6000,
@@ -3088,11 +3071,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente analógica ultra-ligera de la serie 3 con 12 salidas aisladas de 500mA e integrador de expansión X-LINK.",
     "manualUrl": "https://drive.google.com/file/d/1iilVTdpm18qoDkhagp_tFjf_1z6M2PQp/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-pp3plus.jpg",
-    "priceUsd": 280,
+    "priceUsd": 280.0,
     "isFactory": true,
     "specOutEn": "12 high-current isolated outputs (10x 9V DC @ 500mA + 2x switchable 9V/12V DC @ 500mA)",
-    "detailsEn": "Ultra-lightweight Series 3 analog supply with 12 isolated 500mA outputs and X-LINK expansion ports.",
-    "totalMaxMa": 6000
+    "detailsEn": "Ultra-lightweight Series 3 analog supply with 12 isolated 500mA outputs and X-LINK expansion ports."
   },
   {
     "id": "ps-voodoo-x4-factory",
@@ -3105,25 +3087,25 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-x4-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x4-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x4-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x4-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2000,
@@ -3131,11 +3113,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Expansor aislado ultra-compacto de 4 salidas de 500mA libre de ruido para pedales digitales exigentes.",
     "manualUrl": "https://drive.google.com/file/d/1TxRDxx1ZqngZyEH1r12bPbEjS3W5Tfgb/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-x4.jpg",
-    "priceUsd": 130,
+    "priceUsd": 130.0,
     "isFactory": true,
     "specOutEn": "4 isolated 9V DC outputs @ 500mA each",
-    "detailsEn": "Ultra-compact, noise-free 4-outlet 500mA isolated expander engineered for demanding digital pedals.",
-    "totalMaxMa": 2000
+    "detailsEn": "Ultra-compact, noise-free 4-outlet 500mA isolated expander engineered for demanding digital pedals."
   },
   {
     "id": "ps-voodoo-x8-factory",
@@ -3148,49 +3129,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-x8-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-x8-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 4000,
@@ -3198,11 +3179,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada ultra-silenciosa de 8 salidas de 500mA utilizable de forma independiente o vía expansión X-LINK.",
     "manualUrl": "https://drive.google.com/file/d/1aeO5yl106EH048dBqMtrXRxMJ7voZ8D6/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-x8.jpg",
-    "priceUsd": 200,
+    "priceUsd": 200.0,
     "isFactory": true,
     "specOutEn": "8 isolated 9V DC outputs @ 500mA each",
-    "detailsEn": "Ultra-quiet 8-outlet 500mA isolated power supply usable standalone or via X-LINK expansion.",
-    "totalMaxMa": 4000
+    "detailsEn": "Ultra-quiet 8-outlet 500mA isolated power supply usable standalone or via X-LINK expansion."
   },
   {
     "id": "ps-walrus-canvas-15-factory",
@@ -3215,91 +3195,91 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "walrus-canvas-15-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-13",
         "label": "Salida 13",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-14",
         "label": "Salida 14",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-15-15",
         "label": "Salida 15",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 7500,
@@ -3307,11 +3287,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente modular delgada de 15 salidas aisladas de 500mA con doble salida de voltaje seleccionable y puerto de expansión.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-15.jpg",
-    "priceUsd": 330,
+    "priceUsd": 330.0,
     "isFactory": true,
     "specOutEn": "15 independent isolated outputs (13x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA)",
-    "detailsEn": "Slim modular 15-outlet 500mA isolated power supply with dual selectable voltage outputs and expansion port.",
-    "totalMaxMa": 7500
+    "detailsEn": "Slim modular 15-outlet 500mA isolated power supply with dual selectable voltage outputs and expansion port."
   },
   {
     "id": "ps-walrus-canvas-22-factory",
@@ -3324,133 +3303,133 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "walrus-canvas-22-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-13",
         "label": "Salida 13",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-14",
         "label": "Salida 14",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-15",
         "label": "Salida 15",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-16",
         "label": "Salida 16",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-17",
         "label": "Salida 17",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-18",
         "label": "Salida 18",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-19",
         "label": "Salida 19",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-20",
         "label": "Salida 20",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-21",
         "label": "Salida 21",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-22-22",
         "label": "Salida 22",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 11000,
@@ -3458,11 +3437,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "La solución definitiva para pedalboards masivos con 22 salidas aisladas de 500mA y doble puerto de expansión de 24V.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-22.jpg",
-    "priceUsd": 400,
+    "priceUsd": 400.0,
     "isFactory": true,
     "specOutEn": "22 independent isolated outputs (20x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA)",
-    "detailsEn": "Ultimate solution for massive pedalboards with 22 isolated 500mA outputs and dual 24V expansion ports.",
-    "totalMaxMa": 11000
+    "detailsEn": "Ultimate solution for massive pedalboards with 22 isolated 500mA outputs and dual 24V expansion ports."
   },
   {
     "id": "ps-walrus-canvas-5-factory",
@@ -3475,31 +3453,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "walrus-canvas-5-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-5-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-5-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-5-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-5-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2500,
@@ -3507,11 +3485,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente moderna ultra-delgada de 5 salidas aisladas de 500mA con arquitectura modular expandible.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-5.jpg",
-    "priceUsd": 190,
+    "priceUsd": 190.0,
     "isFactory": true,
     "specOutEn": "5 isolated 9V DC outputs @ 500mA each (switchable to 12V/18V)",
-    "detailsEn": "Modern ultra-slim 5-outlet 500mA isolated power supply with expandable modular architecture.",
-    "totalMaxMa": 2500
+    "detailsEn": "Modern ultra-slim 5-outlet 500mA isolated power supply with expandable modular architecture."
   },
   {
     "id": "ps-walrus-canvas-8-factory",
@@ -3524,49 +3501,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "walrus-canvas-8-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "walrus-canvas-8-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 4000,
@@ -3574,11 +3551,10 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente modular de 8 salidas aisladas de 500mA de diseño delgado para montaje bajo cualquier pedalboard.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-8.jpg",
-    "priceUsd": 250,
+    "priceUsd": 250.0,
     "isFactory": true,
     "specOutEn": "8 isolated 9V DC outputs @ 500mA each (2x switchable 9V/12V/18V)",
-    "detailsEn": "Slim modular 8-outlet 500mA isolated power supply designed to mount cleanly under any pedalboard.",
-    "totalMaxMa": 4000
+    "detailsEn": "Slim modular 8-outlet 500mA isolated power supply designed to mount cleanly under any pedalboard."
   }
 ];
 
@@ -3812,9 +3788,9 @@ function renderDashboardStats() {
     const elColVal = document.getElementById('stat-collection-val');
     const elWishVal = document.getElementById('stat-wishlist-val');
     const elSaleVal = document.getElementById('stat-forsale-val');
-    const elRigVal = document.getElementById('stat-rig-total-val');
+    const elRigVal = null /* #stat-rig-total-val */;
 
-    const elFinTotal = document.getElementById('fin-summary-total');
+    const elFinTotal = null /* #fin-summary-total */;
     const elFinPedals = document.getElementById('fin-summary-pedals');
     const elFinPowers = document.getElementById('fin-summary-powers');
     const elFinAvg = document.getElementById('fin-summary-avg');
@@ -4599,7 +4575,7 @@ function openCustomEquipmentModal() {
     generateCemOutletRows();
     const priceEl = document.getElementById('cem-price-usd');
     if (priceEl) priceEl.value = '';
-    const notesEl = document.getElementById('cem-notes');
+    const notesEl = null /* #cem-notes */;
     if (notesEl) notesEl.value = '';
     const manualEl = document.getElementById('cem-manual-url');
     if (manualEl) manualEl.value = '';
@@ -4726,7 +4702,7 @@ function executeSaveCustomEquipment() {
         const model = document.getElementById('cem-pedal-model').value.trim();
         const ma = parseInt(document.getElementById('cem-pedal-ma').value) || 20;
         const category = document.getElementById('cem-pedal-category').value;
-        const notes = document.getElementById('cem-notes') ? document.getElementById('cem-notes').value.trim() : '';
+        const notes = null /* #cem-notes */ ? document.getElementById('cem-notes')?.value.trim() : '';
         const manual = document.getElementById('cem-manual-url').value.trim();
 
         if (!brand || !model) {
@@ -4794,7 +4770,7 @@ function executeSaveCustomEquipment() {
         const brand = document.getElementById('cem-power-brand').value.trim();
         const model = document.getElementById('cem-power-model').value.trim();
         const count = parseInt(document.getElementById('cem-power-outlet-count').value) || 5;
-        const notes = document.getElementById('cem-notes') ? document.getElementById('cem-notes').value.trim() : '';
+        const notes = null /* #cem-notes */ ? document.getElementById('cem-notes')?.value.trim() : '';
         const manual = document.getElementById('cem-manual-url') ? document.getElementById('cem-manual-url').value.trim() : '';
 
         if (!brand || !model) {
@@ -5374,6 +5350,7 @@ let currentTagFilter = 'ALL';
 let favoriteChains = JSON.parse(localStorage.getItem('rig_favorites')) || [];
 let currentSaveMode = 'NEW';
 let pedalToDeleteId = null;
+let presetToDeleteIndex = null;
 let powerToDeleteId = null;
 let draggedIndex = null;
 let activeInspectorId = null;
@@ -15999,6 +15976,7 @@ function loadSavedState() {
         if (fChains) favoriteChains = JSON.parse(fChains);
         syncSavedItemsWithMasterCatalog();
         saveStateToLocalStorage();
+        if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
     } catch (e) {
         console.error("Error al cargar localStorage", e);
     }
@@ -16133,8 +16111,8 @@ function checkGlobalElectricalSafety() {
 }
 function renderCatalog(brandFilter = 'ALL') {
     currentBrandFilter = brandFilter;
-    const effectsGrid = document.getElementById('effects-catalog-grid');
-    const utilityGrid = document.getElementById('utility-catalog-grid');
+    const effectsGrid = null /* #effects-catalog-grid */;
+    const utilityGrid = null /* #utility-catalog-grid */;
     if (!effectsGrid || !utilityGrid) return;
     effectsGrid.innerHTML = '';
     utilityGrid.innerHTML = '';
@@ -18495,7 +18473,7 @@ function generateGroupedOptions(selectedPedalId) {
     if (!selectedPedalId) {
         emptyOptionText = currentLang === "en" ? "--- Empty Slot ---" : "--- Espacio Vacío ---";
     } else {
-        emptyOptionText = currentLang === "en" ? "--- Empty Slot ---" : "--- Espacio Vacío ---";
+        emptyOptionText = currentLang === 'en' ? '--- Empty Slot ---' : '--- Espacio Vacío ---';
     }
     let html = `<option value="EMPTY" ${!selectedPedalId ? 'selected' : ''}>${emptyOptionText}</option>`;
     sortedBrands.forEach(brand => {
@@ -18560,7 +18538,7 @@ function openEditPedalModal(id) {
         }
     }
     
-    const notesEl = document.getElementById('cem-notes');
+    const notesEl = null /* #cem-notes */;
     if (notesEl) notesEl.value = pedal.notes || '';
     
     const manualEl = document.getElementById('cem-manual-url');
@@ -18790,6 +18768,7 @@ function executeSaveFavorite() {
             favoriteChains[idx].tags = [...selectedSaveFavTags];
         }
     }
+    currentTagFilter = 'ALL';
     renderFavoriteBadges();
     saveStateToLocalStorage();
     closeSaveFavoriteModal();
@@ -18974,7 +18953,7 @@ function importFullBackup(event) {
             currentBrandFilter = 'ALL';
             currentCategoryFilter = 'ALL';
             collectionSearchQuery = '';
-            const searchInput = document.getElementById('collection-search-input') || document.getElementById('search-collection-input');
+            const searchInput = document.getElementById('collection-search-input') || null /* #search-collection-input */;
             if (searchInput) searchInput.value = '';
 
             // 2. Full State Reset in memory before reading backup data
@@ -19155,7 +19134,7 @@ let masterWishlistBrandFilter = 'ALL';
 let masterWishlistCategoryFilter = 'ALL';
 let masterWishlistSearchQuery = '';
 function renderMasterWishlistBrandFilters() {
-    const container = document.getElementById('mw-brand-filters');
+    const container = null /* #mw-brand-filters */;
     if (!container) return;
     const sourceDb = (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' && DEFAULT_PEDALS_FALLBACK.length > 0) ? DEFAULT_PEDALS_FALLBACK : pedalDatabase;
     const brands = ['ALL', ...new Set(sourceDb.map(p => p.brand))].sort();
@@ -19177,7 +19156,7 @@ function filterMasterWishlistByBrand(brand) {
 }
 
 function renderMasterWishlistCategoryFilters() {
-    const container = document.getElementById('mw-category-filters');
+    const container = null /* #mw-category-filters */;
     if (!container) return;
     const categories = ['ALL', 'Dinámica & modelado', 'Saturación & ganancia', 'Pitch & sintetizador', 'Modulación', 'Delay & eco', 'Reverberación & espacio', 'Lo-Fi, glitch & texturas', 'Loopers de frase', 'Utilidad & ruteo'];
     container.innerHTML = categories.map(c => `
@@ -19203,8 +19182,8 @@ function handleMasterWishlistSearch(query) {
 }
 
 function renderMasterWishlistCatalog() {
-    const grid = document.getElementById('mw-catalog-grid');
-    const counter = document.getElementById('mw-counter');
+    const grid = null /* #mw-catalog-grid */;
+    const counter = null /* #mw-counter */;
     if (!grid) return;
 
     const sourceDb = (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' && DEFAULT_PEDALS_FALLBACK.length > 0) ? DEFAULT_PEDALS_FALLBACK : pedalDatabase;
