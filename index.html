@@ -17295,6 +17295,98 @@ function renderSignalChain() {
         }
     }
 
+    // --- CABLES INTERPEDALES REQUERIDOS ---
+    let monoCablesCount = 0;
+    let stereoCablesCount = 0;
+    let splitterCablesCount = 0;
+
+    const activeChainSlots = [];
+    currentChainIds.forEach((pedalId, index) => {
+        if (pedalId && pedalId !== 'EMPTY') {
+            const pedal = pedalDatabase.find(p => p.id === pedalId);
+            const slotMode = chainSlotModes[index] || 'MONO';
+            activeChainSlots.push({ pedalId, pedal, slotMode, index });
+        }
+    });
+
+    function getPedalInputConfig(p) {
+        if (!p) return 'MONO_TS';
+        if (p.inputConfig) return p.inputConfig;
+        if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
+        const b = (p.brand || '').toLowerCase();
+        const id = (p.id || '').toLowerCase();
+        if (b.includes('chase bliss') || b.includes('kinotone') || id.startsWith('cb-') || id.startsWith('obne-') || id === 'rp-radius' || id === 'strymon-cloudburst' || id === 'kino-ghosts') {
+            return 'STEREO_TRS';
+        }
+        return 'DUAL_TS';
+    }
+
+    function getPedalOutputConfig(p) {
+        if (!p) return 'MONO_TS';
+        if (p.outputConfig) return p.outputConfig;
+        if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
+        const b = (p.brand || '').toLowerCase();
+        const id = (p.id || '').toLowerCase();
+        if (b.includes('chase bliss') || b.includes('kinotone') || id.startsWith('cb-') || id.startsWith('obne-') || id === 'rp-radius' || id === 'strymon-cloudburst' || id === 'kino-ghosts') {
+            if (id === 'cb-cxm-1978' || id === 'cb-big-time') return 'DUAL_TS';
+            return 'STEREO_TRS';
+        }
+        return 'DUAL_TS';
+    }
+
+    for (let i = 0; i < activeChainSlots.length - 1; i++) {
+        const slotA = activeChainSlots[i];
+        const slotB = activeChainSlots[i + 1];
+
+        if (slotA.slotMode === 'MONO' || slotB.slotMode === 'MONO') {
+            monoCablesCount++;
+        } else if (slotA.slotMode === 'STEREO' && slotB.slotMode === 'STEREO') {
+            const outA = getPedalOutputConfig(slotA.pedal);
+            const inB = getPedalInputConfig(slotB.pedal);
+            if (outA === 'STEREO_TRS' && inB === 'STEREO_TRS') {
+                stereoCablesCount++;
+            } else if ((outA === 'STEREO_TRS' && inB === 'DUAL_TS') || (outA === 'DUAL_TS' && inB === 'STEREO_TRS')) {
+                splitterCablesCount++;
+            } else if (outA === 'DUAL_TS' && inB === 'DUAL_TS') {
+                monoCablesCount += 2;
+            } else {
+                monoCablesCount++;
+            }
+        }
+    }
+
+    const cablesSummaryEl = document.getElementById('interpedal-cables-summary');
+    if (cablesSummaryEl) {
+        if (activeChainSlots.length > 1) {
+            cablesSummaryEl.innerHTML = `
+                <div class="bg-[#121316] border border-[#2A2D36] p-4 rounded-xl space-y-2 mt-3 font-sans">
+                    <h4 class="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-plug text-[#00A8CC]"></i> ${currentLang === "en" ? "REQUIRED INTER-PEDAL CABLES" : "CABLES INTERPEDALES REQUERIDOS"}</span>
+                        <span class="text-[10px] font-mono text-[#9CA3AF] font-normal">${activeChainSlots.length - 1} ${currentLang === "en" ? "audio connections" : "conexiones de audio"}</span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono pt-1">
+                        <div class="bg-[#1C1E24] p-2.5 rounded-lg border border-[#2A2D36] flex justify-between items-center">
+                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Mono Patch Cable (TS):" : "Cable Patch Mono (TS):"}</span>
+                            <span class="font-bold text-[#FFFFFF] bg-[#00A8CC]/20 text-[#00A8CC] px-2 py-0.5 rounded">${monoCablesCount}</span>
+                        </div>
+                        <div class="bg-[#1C1E24] p-2.5 rounded-lg border border-[#2A2D36] flex justify-between items-center">
+                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Stereo Patch Cable (TRS):" : "Cable Patch Stereo (TRS):"}</span>
+                            <span class="font-bold text-[#FFFFFF] bg-[#9E7BB5]/20 text-[#9E7BB5] px-2 py-0.5 rounded">${stereoCablesCount}</span>
+                        </div>
+                        <div class="bg-[#1C1E24] p-2.5 rounded-lg border border-[#2A2D36] flex justify-between items-center">
+                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Splitter Cable (Y):" : "Cable Splitter (Y):"}</span>
+                            <span class="font-bold text-[#FFFFFF] bg-[#F15A24]/20 text-[#F15A24] px-2 py-0.5 rounded">${splitterCablesCount}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            cablesSummaryEl.classList.remove('hidden');
+        } else {
+            cablesSummaryEl.classList.add('hidden');
+            cablesSummaryEl.innerHTML = '';
+        }
+    }
+
     renderChainPowerSupplies();
 }function changeSlotMode(slotIndex, newMode) {
     const pedalId = currentChainIds[slotIndex];
