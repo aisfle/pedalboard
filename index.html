@@ -1490,6 +1490,9 @@ function normalizePedalData(p) {
     if (p.isStereo === undefined) {
         p.isStereo = p.io ? (p.io === 'Stereo I/O') : false;
     }
+    if (!p.inputConfig) p.inputConfig = p.isStereo ? 'STEREO_TRS' : 'MONO_TS';
+    if (!p.outputConfig) p.outputConfig = p.isStereo ? 'DUAL_MONO_TS' : 'MONO_TS';
+    if (!p.io) p.io = p.isStereo ? 'Stereo I/O' : 'Mono I/O';
     if (p.category) {
         p.effectCategory = getEffectCategory(p);
     }
@@ -15797,6 +15800,10 @@ function syncSavedItemsWithMasterCatalog() {
             
             const master = pedalMap.get(kId) || pedalMap.get(kBn) || pedalMap.get(kBnShort) || pedalMap.get(kBnFirst) || pedalMap.get(kName);
             if (master) {
+                if (master.io) p.io = master.io;
+                if (master.inputConfig) p.inputConfig = master.inputConfig;
+                if (master.outputConfig) p.outputConfig = master.outputConfig;
+                if (master.isStereo !== undefined) p.isStereo = master.isStereo;
                 if (master.manualUrl && (!p.manualUrl || p.manualUrl !== master.manualUrl || p.manualUrl === 'Sin Manual' || p.manualUrl === 'null')) {
                     p.manualUrl = master.manualUrl;
                 }
@@ -17319,42 +17326,34 @@ function renderSignalChain() {
 
     function getPedalInputConfig(p) {
         if (!p) return 'MONO_TS';
-        if (p.inputConfig) return normalizeIoConfig(p.inputConfig);
         if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
-        const b = (p.brand || '').toLowerCase();
-        const id = (p.id || '').toLowerCase();
-        if (b.includes('chase bliss') || b.includes('kinotone') || id.startsWith('cb-') || id.startsWith('obne-') || id === 'rp-radius' || id === 'strymon-cloudburst' || id === 'kino-ghosts') {
-            return 'STEREO_TRS';
-        }
-        return 'DUAL_MONO_TS';
+        if (p.inputConfig) return normalizeIoConfig(p.inputConfig);
+        return 'MONO_TS';
     }
 
     function getPedalOutputConfig(p) {
         if (!p) return 'MONO_TS';
-        if (p.outputConfig) return normalizeIoConfig(p.outputConfig);
         if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
-        const b = (p.brand || '').toLowerCase();
-        const id = (p.id || '').toLowerCase();
-        if (b.includes('chase bliss') || b.includes('kinotone') || id.startsWith('cb-') || id.startsWith('obne-') || id === 'rp-radius' || id === 'strymon-cloudburst' || id === 'kino-ghosts') {
-            if (id === 'cb-cxm-1978' || id === 'cb-big-time') return 'DUAL_MONO_TS';
-            return 'STEREO_TRS';
-        }
-        return 'DUAL_MONO_TS';
+        if (p.outputConfig) return normalizeIoConfig(p.outputConfig);
+        return 'MONO_TS';
     }
 
     for (let i = 0; i < activeChainSlots.length - 1; i++) {
         const slotA = activeChainSlots[i];
         const slotB = activeChainSlots[i + 1];
 
-        const outA = getPedalOutputConfig(slotA.pedal);
-        const inB = getPedalInputConfig(slotB.pedal);
+        const pA = slotA.pedal;
+        const pB = slotB.pedal;
 
-        const isMonoA = (slotA.slotMode === 'MONO' || outA === 'MONO_TS' || slotA.pedal?.isStereo === false || slotA.pedal?.io === 'Mono I/O');
-        const isMonoB = (slotB.slotMode === 'MONO' || inB === 'MONO_TS' || slotB.pedal?.isStereo === false || slotB.pedal?.io === 'Mono I/O');
+        const isMonoA = !pA || pA.isStereo === false || pA.io === 'Mono I/O' || slotA.slotMode === 'MONO';
+        const isMonoB = !pB || pB.isStereo === false || pB.io === 'Mono I/O' || slotB.slotMode === 'MONO';
 
         if (isMonoA || isMonoB) {
             monoCablesCount++;
         } else {
+            const outA = getPedalOutputConfig(pA);
+            const inB = getPedalInputConfig(pB);
+
             const isOutTrs = (outA === 'STEREO_TRS');
             const isInTrs = (inB === 'STEREO_TRS');
             const isOutDual = (outA === 'DUAL_MONO_TS' || outA === 'DUAL_TS');
