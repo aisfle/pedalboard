@@ -17346,20 +17346,21 @@ function renderSignalChain() {
         const slotA = activeChainSlots[i];
         const slotB = activeChainSlots[i + 1];
 
-        if (slotA.slotMode === 'MONO' && slotB.slotMode === 'MONO') {
-            monoCablesCount++;
-        } else if (slotA.slotMode === 'MONO' && slotB.slotMode === 'STEREO') {
-            splitterCablesCount++;
-        } else if (slotA.slotMode === 'STEREO' && slotB.slotMode === 'MONO') {
-            monoCablesCount++;
-        } else if (slotA.slotMode === 'STEREO' && slotB.slotMode === 'STEREO') {
-            const outA = getPedalOutputConfig(slotA.pedal);
-            const inB = getPedalInputConfig(slotB.pedal);
+        const outA = getPedalOutputConfig(slotA.pedal);
+        const inB = getPedalInputConfig(slotB.pedal);
 
-            const isOutDual = (outA === 'DUAL_MONO_TS' || outA === 'DUAL_TS');
-            const isInDual = (inB === 'DUAL_MONO_TS' || inB === 'DUAL_TS');
+        const isSlotAMono = (slotA.slotMode === 'MONO' || outA === 'MONO_TS');
+        const isSlotBMono = (slotB.slotMode === 'MONO' || inB === 'MONO_TS');
+
+        if (isSlotAMono) {
+            monoCablesCount++;
+        } else if (isSlotBMono) {
+            monoCablesCount++;
+        } else {
             const isOutTrs = (outA === 'STEREO_TRS');
             const isInTrs = (inB === 'STEREO_TRS');
+            const isOutDual = (outA === 'DUAL_MONO_TS' || outA === 'DUAL_TS');
+            const isInDual = (inB === 'DUAL_MONO_TS' || inB === 'DUAL_TS');
 
             if (isOutTrs && isInTrs) {
                 stereoCablesCount++;
