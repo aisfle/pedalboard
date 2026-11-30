@@ -17681,21 +17681,28 @@ function getOutletVoltageOptions(ps, out) {
     if (out && out.voltageOptions && Array.isArray(out.voltageOptions)) {
         return out.voltageOptions;
     }
-    const psId = (ps.id || '').toLowerCase();
-    const lbl = (out.label || '').toLowerCase();
+    const fullText = (
+        (ps.id || '') + ' ' + 
+        (ps.brand || '') + ' ' + 
+        (ps.model || '') + ' ' + 
+        (ps.name || '') + ' ' + 
+        (ps.presetType || '')
+    ).toLowerCase();
 
-    if (psId.includes('zuma') || psId.includes('lvl8') || psId.includes('canvas')) {
+    const lbl = (out ? out.label || '' : '').toLowerCase();
+
+    if (fullText.includes('zuma') || fullText.includes('lvl8') || fullText.includes('canvas')) {
         if (lbl.includes('toggle') || lbl.includes('variable') || lbl.includes('salida 8') || lbl.includes('salida 9') || lbl.includes('salida 7')) {
             return ['9V', '12V', '18V'];
         }
     }
-    if (psId.includes('cioks')) {
+    if (fullText.includes('cioks')) {
         return ['9V', '12V', '15V', '18V'];
     }
-    if (psId.includes('mini')) {
+    if (fullText.includes('mini')) {
         if (lbl.includes('toggle') || lbl.includes('conmutable')) return ['9V', '18V'];
     }
-    if (psId.includes('m237')) {
+    if (fullText.includes('m237')) {
         if (lbl.includes('variable') || lbl.includes('sag')) return ['6V', '9V', '12V', '15V'];
     }
     if (lbl.includes('toggle') || lbl.includes('variable')) {
@@ -19757,47 +19764,6 @@ function toggleParallelPhase() {
 function closeAddPsToChainModal() {
   const m = document.getElementById('add-ps-to-chain-modal');
   if (m) m.classList.add('hidden');
-}
-
-function normalizeIoType(rawVal, fallbackMono = 'MONO_TS') {
-  if (!rawVal) return fallbackMono;
-  const v = String(rawVal).trim().toUpperCase();
-  if (v === 'STEREO_TRS' || v === 'TRS') return 'STEREO_TRS';
-  if (v === 'DUAL_MONO_TS' || v === 'DUAL_TS' || v === 'DUAL_MONO') return 'DUAL_MONO_TS';
-  if (v === 'MONO_TS' || v === 'MONO' || v === 'TS') return 'MONO_TS';
-  return fallbackMono;
-}
-function isPedalStrictlyMono(pedal) {
-  if (!pedal) return true;
-  const ioGeneral = String(pedal.io || pedal['E/S General'] || '').trim().toLowerCase();
-  const esEstereo = pedal.isStereo !== undefined ? pedal.isStereo : pedal['Es Estéreo'];
-  const inCfg = normalizeIoType(pedal.inputConfig || pedal['Entrada (Config)'], 'MONO_TS');
-  const outCfg = normalizeIoType(pedal.outputConfig || pedal['Salida (Config)'], 'MONO_TS');
-  const markedMono = ioGeneral === 'mono i/o' || esEstereo === false || String(esEstereo).trim().toLowerCase() === 'no';
-  return markedMono && inCfg === 'MONO_TS' && outCfg === 'MONO_TS';
-}
-function calculateInterpedalCables(slots) {
-  let monoCablesCount = 0, stereoCablesCount = 0, splitterCablesCount = 0;
-  if (!Array.isArray(slots) || slots.length < 2) {
-    return { monoCablesCount, stereoCablesCount, splitterCablesCount, totalConnections: 0 };
-  }
-  for (let i = 0; i < slots.length - 1; i++) {
-    const a = slots[i], b = slots[i + 1];
-    if (!a || !b || !a.pedal || !b.pedal) continue;
-    const modeA = String(a.slotMode || 'MONO').toUpperCase();
-    const modeB = String(b.slotMode || 'MONO').toUpperCase();
-    if (isPedalStrictlyMono(a.pedal) || isPedalStrictlyMono(b.pedal) || modeA === 'MONO' || modeB === 'MONO') {
-      monoCablesCount++;
-      continue;
-    }
-    const outA = normalizeIoType(a.pedal.outputConfig, 'DUAL_MONO_TS');
-    const inB = normalizeIoType(b.pedal.inputConfig, 'DUAL_MONO_TS');
-    if (outA === 'STEREO_TRS' && inB === 'STEREO_TRS') stereoCablesCount++;
-    else if (outA === 'DUAL_MONO_TS' && inB === 'DUAL_MONO_TS') monoCablesCount += 2;
-    else if ((outA === 'STEREO_TRS' && inB === 'DUAL_MONO_TS') || (outA === 'DUAL_MONO_TS' && inB === 'STEREO_TRS')) splitterCablesCount++;
-    else monoCablesCount++;
-  }
-  return { monoCablesCount, stereoCablesCount, splitterCablesCount, totalConnections: monoCablesCount + stereoCablesCount + splitterCablesCount };
 }
 </script>
 
