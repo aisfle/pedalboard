@@ -1454,7 +1454,9 @@ function updateLanguageUI() {
             if (typeof renderCollectionWishlist === 'function') renderCollectionWishlist();
         } else if (activeTab === 'chain') {
             if (typeof renderSignalChain === 'function') renderSignalChain();
+            if (typeof renderChainPowerSupplies === 'function') renderChainPowerSupplies();
             if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+            if (typeof checkGlobalElectricalSafety === 'function') checkGlobalElectricalSafety();
             if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
         }
     }
@@ -17553,7 +17555,7 @@ function renderChainPowerSupplies() {
         } else if (stats.isOverloaded || stats.hasConflict) {
             barColor = 'bg-[#F15A24] pulse-critical';
             textColor = 'text-[#F15A24]';
-            statusBadge = `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#F15A24]/20 text-[#F15A24] border border-[#F15A24]/30 pulse-critical">⚠️ CRÍTICO</span>`;
+            statusBadge = `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#F15A24]/20 text-[#F15A24] border border-[#F15A24]/30 pulse-critical">⚠️ ${currentLang === "en" ? "CRITICAL" : "CRÍTICO"}</span>`;
         }
         const photoTag = getPowerSupplyIconHTML(ps, 'w-10 h-10');
         const card = document.createElement('div');
@@ -17639,7 +17641,8 @@ function renderEnergySummaryTable() {
                     isError = true;
                     errorMsgs.push(currentLang === 'en' ? 'mA Overload' : 'Sobrecarga mA');
                 }
-                if (outlet.voltage !== '9V') {
+                const pedalRequiredVoltage = (p.voltage || '9V').trim();
+                if (outlet.voltage !== pedalRequiredVoltage) {
                     isError = true;
                     errorMsgs.push(currentLang === 'en' ? 'Voltage Error' : 'Error Voltaje');
                 }
@@ -17722,6 +17725,8 @@ function updateOutletVoltage(psId, outletId, newVoltage) {
             renderPowerSupplies();
             renderSignalChain();
             renderChainPowerSupplies();
+            if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+            if (typeof checkGlobalElectricalSafety === 'function') checkGlobalElectricalSafety();
             if (activeInspectorId === psId) renderInspector(psId);
             if (typeof renderDashboardStats === 'function') renderDashboardStats();
         }
@@ -17739,7 +17744,7 @@ function assignPedalToOutlet(psId, outletId, pedalId) {
     if (outletObj) {
         const pedalRequiredVoltage = (pedal.voltage || '9V').trim();
         if (pedalRequiredVoltage !== outletObj.voltage) {
-            powerAssignmentError = `⚠️ ¡Peligro! El pedal "${pedal.name}" requiere ${pedalRequiredVoltage}, pero la ${currentLang === 'en' ? outletObj.label.replace('Salida', 'Outlet') : outletObj.label} está configurada en ${outletObj.voltage}. Cambia el voltaje de la salida o asigna otra salida.`;
+            powerAssignmentError = currentLang === 'en' ? `⚠️ Danger! The pedal "${pedal.name}" requires ${pedalRequiredVoltage}, but ${outletObj.label.replace(/Salida\s*/i, 'Outlet ')} is set to ${outletObj.voltage}. Change outlet voltage or assign another outlet.` : `⚠️ ¡Peligro! El pedal "${pedal.name}" requiere ${pedalRequiredVoltage}, pero la ${outletObj.label} está configurada en ${outletObj.voltage}. Cambia el voltaje de la salida o asigna otra salida.`;
             renderInspector(psId);
             return;
         }
@@ -17751,7 +17756,7 @@ function assignPedalToOutlet(psId, outletId, pedalId) {
         const currentMaSum = existingOutletPedals.reduce((sum, p) => sum + p.maWithMargin, 0);
         const newTotalMa = currentMaSum + pedal.maWithMargin;
         if (newTotalMa > outletObj.maxMa) {
-            powerAssignmentError = `⚠️ ¡Atención! El pedal "${pedal.name}" (${pedal.maWithMargin} mA) se conectó en Split a la ${currentLang === 'en' ? outletObj.label.replace('Salida', 'Outlet') : outletObj.label}, pero la suma total (${newTotalMa} mA) supera el límite de ${outletObj.maxMa} mA.`;
+            powerAssignmentError = currentLang === 'en' ? `⚠️ Warning! The pedal "${pedal.name}" (${pedal.maWithMargin} mA) was split-connected to ${outletObj.label.replace(/Salida\s*/i, 'Outlet ')}, but total sum (${newTotalMa} mA) exceeds maximum capacity of ${outletObj.maxMa} mA.` : `⚠️ ¡Atención! El pedal "${pedal.name}" (${pedal.maWithMargin} mA) se conectó en Split a la ${outletObj.label}, pero la suma total (${newTotalMa} mA) supera el límite de ${outletObj.maxMa} mA.`;
         }
     }
     const currentAssign = getPedalPowerAssignment(pedalId);
@@ -17995,7 +18000,7 @@ function renderInspector(itemId, currentSlotMode = null) {
                     if (sumMa > outObj.maxMa) {
                         safetyWarning += `<div class="bg-[#F15A24]/20 border border-[#F15A24]/50 text-[#F15A24] p-2.5 rounded-lg text-[11px] font-mono mt-2">${currentLang === "en" ? "Outlet overloaded! (" + sumMa + " mA / Max " + outObj.maxMa + " mA). Reassigning pedal recommended." : "¡Salida sobrecargada! (" + sumMa + " mA / Máx " + outObj.maxMa + " mA). Se recomienda reasignar el pedal."}</div>`;
                     }
-                    if (outObj.voltage !== '9V') {
+                    if (outObj.voltage !== (pedal.voltage || '9V').trim()) {
                         safetyWarning += `<div class="bg-[#F15A24]/30 border border-[#F15A24] text-[#F15A24] p-2.5 rounded-lg text-[11px] font-mono font-bold pulse-critical mt-2">⚠️ ${currentLang === "en" ? "Critical Warning! Incompatible voltage. Outlet set to " + outObj.voltage : "¡Peligro Crítico! Voltaje incompatible. Salida configurada a " + outObj.voltage}.</div>`;
                     }
                 }
