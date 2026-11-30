@@ -3618,34 +3618,30 @@ function switchTab(tab) {
     if (tab === 'explore') {
       if (viewExplore) viewExplore.classList.remove('hidden');
       if (btnExplore) btnExplore.className = activeExploreClass;
-      if (inspector) inspector.style.borderColor = '#8B5CF6';
       if (typeof renderDashboardStats === 'function') renderDashboardStats();
-    } else if (tab === 'collection' || tab === 'catalog') {
+      if (inspector && !activeInspectorId) {
+        if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector('explore');
+      }
+    } else if (tab === 'collection') {
       if (viewCollection) viewCollection.classList.remove('hidden');
       if (btnCollection) btnCollection.className = activeCollectionClass;
-      if (inspector) inspector.style.borderColor = '#F15A24';
-      if (typeof renderCollectionPedals === 'function') renderCollectionPedals();
-      if (typeof renderCollectionPower === 'function') renderCollectionPower();
-      if (typeof renderCollectionWishlist === 'function') renderCollectionWishlist();
-      if (typeof renderCollectionForSale === 'function') renderCollectionForSale();
-      if (typeof renderBrandFilters === 'function') renderBrandFilters();
-      if (typeof renderCategoryFilters === 'function') renderCategoryFilters();
+      if (typeof refreshAllCollectionViews === 'function') refreshAllCollectionViews();
+      if (inspector && !activeInspectorId) {
+        if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector('collection');
+      }
     } else if (tab === 'chain') {
       if (viewChain) viewChain.classList.remove('hidden');
       if (btnChain) btnChain.className = activeChainClass;
-      if (inspector) inspector.style.borderColor = '#00A8CC';
-      if (typeof renderChainPowerSupplies === 'function') renderChainPowerSupplies();
       if (typeof renderSignalChain === 'function') renderSignalChain();
+      if (typeof renderChainPowerSupplies === 'function') renderChainPowerSupplies();
       if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
-      if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
+      if (typeof renderFavoritesBar === 'function') renderFavoritesBar();
+      if (inspector && !activeInspectorId) {
+        if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector('chain');
+      }
     }
-
-    activeInspectorId = null;
-    if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector(tab);
-    const wrapper = document.getElementById('main-layout-wrapper');
-    if (wrapper) wrapper.scrollTop = 0;
-  } catch (tabErr) {
-    console.error('Error en switchTab:', tabErr);
+  } catch (err) {
+    console.warn('switchTab fallback:', err);
   }
 }
 
