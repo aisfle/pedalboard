@@ -12,6 +12,12 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
         <script>
+function closeAddPsToChainModal() {
+  if (typeof closeAddPowerToChainModal === 'function') { closeAddPowerToChainModal(); return; }
+  const m = document.getElementById('add-ps-to-chain-modal');
+  if (m) m.classList.add('hidden');
+}
+
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -1512,49 +1518,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "carl-martin-pro-power-v2-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 150
       },
       {
         "id": "carl-martin-pro-power-v2-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 150
       },
       {
         "id": "carl-martin-pro-power-v2-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 150
       },
       {
         "id": "carl-martin-pro-power-v2-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 150
       },
       {
         "id": "carl-martin-pro-power-v2-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 150
       },
       {
         "id": "carl-martin-pro-power-v2-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 150
       },
       {
         "id": "carl-martin-pro-power-v2-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "carl-martin-pro-power-v2-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       }
     ],
     "capTotal": 1650,
@@ -1578,25 +1584,25 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-4-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-4-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-4-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-4-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       }
     ],
     "capTotal": 2640,
@@ -1620,43 +1626,43 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-7-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-7-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-7-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-7-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-7-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-7-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-7-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       }
     ],
     "capTotal": 4620,
@@ -1680,49 +1686,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-8-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-8-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       }
     ],
     "capTotal": 5280,
@@ -1746,31 +1752,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "cioks-sol-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-sol-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-sol-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-sol-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "cioks-sol-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       }
     ],
     "capTotal": 3300,
@@ -1794,43 +1800,43 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "eventide-powermax-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "eventide-powermax-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "eventide-powermax-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "eventide-powermax-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "eventide-powermax-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "eventide-powermax-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       },
       {
         "id": "eventide-powermax-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 660
       }
     ],
     "capTotal": 4620,
@@ -2058,61 +2064,61 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "friedman-power-grid-10-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       },
       {
         "id": "friedman-power-grid-10-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 350
       }
     ],
     "capTotal": 3500,
@@ -2136,55 +2142,55 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "harley-benton-iso12-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "harley-benton-iso12-10",
@@ -2226,49 +2232,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "joyo-jp05-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "joyo-jp05-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2300,
@@ -2292,61 +2298,61 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "mxr-brick-m237-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "mxr-brick-m237-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 2700,
@@ -2370,31 +2376,31 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "mxr-isobrick-mini-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "mxr-isobrick-mini-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "mxr-isobrick-mini-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "mxr-isobrick-mini-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 300
       },
       {
         "id": "mxr-isobrick-mini-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 800
       }
     ],
     "capTotal": 2000,
@@ -2634,73 +2640,73 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "truetone-cs12-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs12-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 3000,
@@ -2778,43 +2784,43 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "truetone-cs7-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "truetone-cs7-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 1900,
@@ -2838,73 +2844,73 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-mondo-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-9",
         "label": "Salida 9",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-10",
         "label": "Salida 10",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-11",
         "label": "Salida 11",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       },
       {
         "id": "voodoo-mondo-12",
         "label": "Salida 12",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 400
       }
     ],
     "capTotal": 2750,
@@ -2928,49 +2934,49 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
         "id": "voodoo-pp2plus-1",
         "label": "Salida 1",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-2",
         "label": "Salida 2",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-3",
         "label": "Salida 3",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-4",
         "label": "Salida 4",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-5",
         "label": "Salida 5",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-6",
         "label": "Salida 6",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-7",
         "label": "Salida 7",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       },
       {
         "id": "voodoo-pp2plus-8",
         "label": "Salida 8",
         "voltage": "9V",
-        "maxMa": 500
+        "maxMa": 100
       }
     ],
     "capTotal": 1100,
@@ -3587,68 +3593,56 @@ let cemPhotoBase64 = null;
 
 // --- TAB SWITCHING LOGIC ---
 function switchTab(tab) {
+  try {
     activeTab = tab;
     const viewExplore = document.getElementById('view-explore');
     const viewCollection = document.getElementById('view-collection');
     const viewChain = document.getElementById('view-chain');
-
     const btnExplore = document.getElementById('tab-btn-explore');
     const btnCollection = document.getElementById('tab-btn-collection');
     const btnChain = document.getElementById('tab-btn-chain');
-
     const inspector = document.getElementById('inspector-panel');
 
-    const activeExploreClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center gap-2 cursor-pointer';
-    const activeCollectionClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#F15A24] text-white border border-[#F15A24] shadow-md flex items-center gap-2 cursor-pointer';
-    const activeChainClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#00A8CC] text-white border border-[#00A8CC] shadow-md flex items-center gap-2 cursor-pointer';
-    const inactiveClass = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center gap-2 cursor-pointer';
+    const inactiveTabClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-2 cursor-pointer h-full text-center";
+    const activeExploreClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center";
+    const activeCollectionClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#F15A24] text-white border border-[#F15A24] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center";
+    const activeChainClass = "px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#00A8CC] text-white border border-[#00A8CC] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center";
 
     if (viewExplore) viewExplore.classList.add('hidden');
     if (viewCollection) viewCollection.classList.add('hidden');
     if (viewChain) viewChain.classList.add('hidden');
-
-    if (btnExplore) btnExplore.className = inactiveClass;
-    if (btnCollection) btnCollection.className = inactiveClass;
-    if (btnChain) btnChain.className = inactiveClass;
+    if (btnExplore) btnExplore.className = inactiveTabClass;
+    if (btnCollection) btnCollection.className = inactiveTabClass;
+    if (btnChain) btnChain.className = inactiveTabClass;
 
     if (tab === 'explore') {
-        if (viewExplore) viewExplore.classList.remove('hidden');
-        if (btnExplore) btnExplore.className = activeExploreClass;
-        if (inspector) {
-            inspector.className = 'w-full lg:w-96 bg-[#1C1E24] border-t lg:border-t-0 lg:border-l border-[#8B5CF6] p-6 pb-10 flex flex-col shrink-0 lg:overflow-y-auto';
-            inspector.style.borderColor = '#8B5CF6';
-        }
-        renderDashboardStats();
-    } else if (tab === 'collection' || tab === 'catalog') {
-        if (viewCollection) viewCollection.classList.remove('hidden');
-        if (btnCollection) btnCollection.className = activeCollectionClass;
-        if (inspector) {
-            inspector.className = 'w-full lg:w-96 bg-[#1C1E24] border-t lg:border-t-0 lg:border-l border-[#F15A24] p-6 pb-10 flex flex-col shrink-0 lg:overflow-y-auto';
-            inspector.style.borderColor = '#F15A24';
-        }
-        renderCollectionPedals();
-        renderCollectionPower();
-        renderCollectionWishlist();
-        renderCollectionForSale();
-        renderBrandFilters();
-        renderCategoryFilters();
+      if (viewExplore) viewExplore.classList.remove('hidden');
+      if (btnExplore) btnExplore.className = activeExploreClass;
+      if (typeof renderDashboardStats === 'function') renderDashboardStats();
+      if (inspector && !activeInspectorId) {
+        if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector('explore');
+      }
+    } else if (tab === 'collection') {
+      if (viewCollection) viewCollection.classList.remove('hidden');
+      if (btnCollection) btnCollection.className = activeCollectionClass;
+      if (typeof refreshAllCollectionViews === 'function') refreshAllCollectionViews();
+      if (inspector && !activeInspectorId) {
+        if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector('collection');
+      }
     } else if (tab === 'chain') {
-        if (viewChain) viewChain.classList.remove('hidden');
-        if (btnChain) btnChain.className = activeChainClass;
-        if (inspector) {
-            inspector.className = 'w-full lg:w-96 bg-[#1C1E24] border-t lg:border-t-0 lg:border-l border-[#00A8CC] p-6 pb-10 flex flex-col shrink-0 lg:overflow-y-auto';
-            inspector.style.borderColor = '#00A8CC';
-        }
-        renderChainPowerSupplies();
-        renderSignalChain();
-        if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
+      if (viewChain) viewChain.classList.remove('hidden');
+      if (btnChain) btnChain.className = activeChainClass;
+      if (typeof renderSignalChain === 'function') renderSignalChain();
+      if (typeof renderChainPowerSupplies === 'function') renderChainPowerSupplies();
+      if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+      if (typeof renderFavoritesBar === 'function') renderFavoritesBar();
+      if (inspector && !activeInspectorId) {
+        if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector('chain');
+      }
     }
-
-    activeInspectorId = null;
-    renderTabEmptyInspector(tab);
-
-    const wrapper = document.getElementById('main-layout-wrapper');
-    if (wrapper) wrapper.scrollTop = 0;
+  } catch (err) {
+    console.warn('switchTab fallback:', err);
+  }
 }
 
 // --- DYNAMIC SIDEBAR INSPECTOR (TEXTOS POR PESTAÑA) ---
@@ -3794,9 +3788,9 @@ function renderDashboardStats() {
     const elColVal = document.getElementById('stat-collection-val');
     const elWishVal = document.getElementById('stat-wishlist-val');
     const elSaleVal = document.getElementById('stat-forsale-val');
-    const elRigVal = document.getElementById('stat-rig-total-val');
+    const elRigVal = null /* #stat-rig-total-val */;
 
-    const elFinTotal = document.getElementById('fin-summary-total');
+    const elFinTotal = null /* #fin-summary-total */;
     const elFinPedals = document.getElementById('fin-summary-pedals');
     const elFinPowers = document.getElementById('fin-summary-powers');
     const elFinAvg = document.getElementById('fin-summary-avg');
@@ -4581,7 +4575,7 @@ function openCustomEquipmentModal() {
     generateCemOutletRows();
     const priceEl = document.getElementById('cem-price-usd');
     if (priceEl) priceEl.value = '';
-    const notesEl = document.getElementById('cem-notes');
+    const notesEl = null /* #cem-notes */;
     if (notesEl) notesEl.value = '';
     const manualEl = document.getElementById('cem-manual-url');
     if (manualEl) manualEl.value = '';
@@ -4708,7 +4702,7 @@ function executeSaveCustomEquipment() {
         const model = document.getElementById('cem-pedal-model').value.trim();
         const ma = parseInt(document.getElementById('cem-pedal-ma').value) || 20;
         const category = document.getElementById('cem-pedal-category').value;
-        const notes = document.getElementById('cem-notes') ? document.getElementById('cem-notes').value.trim() : '';
+        const notes = null /* #cem-notes */ ? document.getElementById('cem-notes')?.value.trim() : '';
         const manual = document.getElementById('cem-manual-url').value.trim();
 
         if (!brand || !model) {
@@ -4776,7 +4770,7 @@ function executeSaveCustomEquipment() {
         const brand = document.getElementById('cem-power-brand').value.trim();
         const model = document.getElementById('cem-power-model').value.trim();
         const count = parseInt(document.getElementById('cem-power-outlet-count').value) || 5;
-        const notes = document.getElementById('cem-notes') ? document.getElementById('cem-notes').value.trim() : '';
+        const notes = null /* #cem-notes */ ? document.getElementById('cem-notes')?.value.trim() : '';
         const manual = document.getElementById('cem-manual-url') ? document.getElementById('cem-manual-url').value.trim() : '';
 
         if (!brand || !model) {
@@ -15887,6 +15881,10 @@ function syncSavedItemsWithMasterCatalog() {
                         ps.outlets = JSON.parse(JSON.stringify(master.outlets));
                     } else {
                         ps.outlets.forEach(o => {
+            { const masterOut = Array.isArray(master?.outlets) ? (master.outlets.find(mo => mo.id === o.id) || master.outlets[ps.outlets.indexOf(o)]) : null;
+            if (masterOut && typeof masterOut.maxMa === 'number' && ps.isFactory !== false) {
+              o.maxMa = masterOut.maxMa;
+            } }
                             const masterOut = master.outlets.find(mo => mo.id === o.id || mo.label === o.label);
                             if (masterOut && masterOut.voltageOptions && !o.voltageOptions) {
                                 o.voltageOptions = masterOut.voltageOptions;
@@ -16121,8 +16119,8 @@ function checkGlobalElectricalSafety() {
 }
 function renderCatalog(brandFilter = 'ALL') {
     currentBrandFilter = brandFilter;
-    const effectsGrid = document.getElementById('effects-catalog-grid');
-    const utilityGrid = document.getElementById('utility-catalog-grid');
+    const effectsGrid = null /* #effects-catalog-grid */;
+    const utilityGrid = null /* #utility-catalog-grid */;
     if (!effectsGrid || !utilityGrid) return;
     effectsGrid.innerHTML = '';
     utilityGrid.innerHTML = '';
@@ -17154,7 +17152,7 @@ function renderSignalChain() {
                 </div>
                 <div class="pt-2 border-t border-[#2A2D36] flex items-center justify-between gap-2 text-[10px] font-mono text-[#9CA3AF] mt-2">
                     <span class="shrink-0 font-bold text-[#9CA3AF]">0mA</span>
-                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer">
+                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer" onmousedown="event.stopPropagation()" onpointerdown="event.stopPropagation()" onfocus="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'false');" onblur="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'true');">
                         ${generateGroupedOptions(null)}
                     </select>
                 </div>
@@ -17230,7 +17228,7 @@ function renderSignalChain() {
                 </div>
                 <div class="pt-2 border-t border-[#2A2D36] flex items-center justify-between gap-2 text-[10px] font-mono text-[#9CA3AF] mt-2">
                     <span class="shrink-0 font-bold ${isDuplicated ? 'text-[#F15A24]' : 'text-[#9CA3AF]'}">${pedal.maWithMargin || pedal.maSafety || Math.round((pedal.maBase || pedal.maDraw || 20) * 1.3)}mA</span>
-                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer">
+                    <select onchange="swapPedalViaSelect(${index}, this.value)" onclick="event.stopPropagation()" class="bg-[#121316] text-[#9CA3AF] rounded border border-[#2A2D36] px-1.5 py-0.5 text-[10px] font-mono focus:outline-none max-w-[135px] truncate cursor-pointer" onmousedown="event.stopPropagation()" onpointerdown="event.stopPropagation()" onfocus="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'false');" onblur="const d = this.closest('[draggable]'); if(d) d.setAttribute('draggable', 'true');">
                         ${generateGroupedOptions(pedal.id)}
                     </select>
                 </div>
@@ -17306,110 +17304,120 @@ function renderSignalChain() {
     }
 
     // --- CABLES INTERPEDALES REQUERIDOS ---
-    let monoCablesCount = 0;
-    let stereoCablesCount = 0;
-    let splitterCablesCount = 0;
+            let monoCablesCount = 0;
+            let stereoCablesCount = 0;
+            let splitterCablesCount = 0;
+            const activeChainSlots = [];
+            currentChainIds.forEach((pedalId, index) => {
+                if (pedalId && pedalId !== 'EMPTY') {
+                    const pedal = pedalDatabase.find(p => p.id === pedalId);
+                    const isMonoOnly = !pedal || pedal.isStereo === false || pedal.io === 'Mono I/O';
+                    const slotMode = isMonoOnly ? 'MONO' : (chainSlotModes[index] || 'MONO');
+                    const route = (typeof chainSlotRoutes !== 'undefined' && chainSlotRoutes[index]) ? chainSlotRoutes[index] : 'ROUTE_A';
+                    activeChainSlots.push({ pedalId, pedal, slotMode, index, route, isMonoOnly });
+                }
+            });
 
-    const activeChainSlots = [];
-    currentChainIds.forEach((pedalId, index) => {
-        if (pedalId && pedalId !== 'EMPTY') {
-            const pedal = pedalDatabase.find(p => p.id === pedalId);
-            const slotMode = chainSlotModes[index] || 'MONO';
-            activeChainSlots.push({ pedalId, pedal, slotMode, index });
-        }
-    });
-
-    function normalizeIoConfig(cfg) {
-        if (!cfg) return 'MONO_TS';
-        const c = String(cfg).toUpperCase();
-        if (c.includes('TRS')) return 'STEREO_TRS';
-        if (c.includes('DUAL')) return 'DUAL_MONO_TS';
-        return 'MONO_TS';
-    }
-
-    function getPedalInputConfig(p) {
-        if (!p) return 'MONO_TS';
-        if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
-        if (p.inputConfig) return normalizeIoConfig(p.inputConfig);
-        return 'MONO_TS';
-    }
-
-    function getPedalOutputConfig(p) {
-        if (!p) return 'MONO_TS';
-        if (p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
-        if (p.outputConfig) return normalizeIoConfig(p.outputConfig);
-        return 'MONO_TS';
-    }
-
-    for (let i = 0; i < activeChainSlots.length - 1; i++) {
-        const slotA = activeChainSlots[i];
-        const slotB = activeChainSlots[i + 1];
-
-        const pA = slotA.pedal;
-        const pB = slotB.pedal;
-
-        const isMonoA = !pA || pA.isStereo === false || pA.io === 'Mono I/O' || slotA.slotMode === 'MONO';
-        const isMonoB = !pB || pB.isStereo === false || pB.io === 'Mono I/O' || slotB.slotMode === 'MONO';
-
-        if (isMonoA || isMonoB) {
-            monoCablesCount++;
-        } else {
-            const outA = getPedalOutputConfig(pA);
-            const inB = getPedalInputConfig(pB);
-
-            const isOutTrs = (outA === 'STEREO_TRS');
-            const isInTrs = (inB === 'STEREO_TRS');
-            const isOutDual = (outA === 'DUAL_MONO_TS' || outA === 'DUAL_TS');
-            const isInDual = (inB === 'DUAL_MONO_TS' || inB === 'DUAL_TS');
-
-            if (isOutTrs && isInTrs) {
-                stereoCablesCount++;
-            } else if (isOutDual && isInDual) {
-                monoCablesCount += 2;
-            } else if ((isOutTrs && isInDual) || (isOutDual && isInTrs)) {
-                splitterCablesCount++;
-            } else {
-                monoCablesCount++;
+            function normalizeIoConfig(cfg) {
+                if (!cfg) return 'MONO_TS';
+                const c = String(cfg).toUpperCase().trim();
+                if (c.includes('TRS')) return 'STEREO_TRS';
+                if (c.includes('DUAL')) return 'DUAL_MONO_TS';
+                return 'MONO_TS';
             }
-        }
-    }
 
-    const cablesSummaryEl = document.getElementById('interpedal-cables-summary');
-    if (cablesSummaryEl) {
-        if (activeChainSlots.length > 1) {
-            const totalConn = activeChainSlots.length - 1;
-            cablesSummaryEl.innerHTML = `
-                <div class="bg-[#121316] border border-[#2A2D36] rounded-xl p-4 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                            <i class="fa-solid fa-plug-circle-bolt text-[#00A8CC]"></i> ${currentLang === "en" ? "REQUIRED INTER-PEDAL CABLES" : "CABLES INTERPEDALES REQUERIDOS"}
-                        </h4>
-                        <span class="text-xs font-mono font-bold text-[#9CA3AF] uppercase tracking-wider">${totalConn} ${currentLang === "en" ? (totalConn === 1 ? "AUDIO CONNECTION" : "AUDIO CONNECTIONS") : (totalConn === 1 ? "CONEXIÓN DE AUDIO" : "CONEXIONES DE AUDIO")}</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
-                        <div class="bg-[#16181D] border border-[#2A2D36] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
-                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Mono Patch Cable (TS):" : "Cable Patch Mono (TS):"}</span>
-                            <span class="bg-[#00A8CC]/15 text-[#00A8CC] border border-[#00A8CC]/30 px-2.5 py-1 rounded-md font-bold">${monoCablesCount}</span>
-                        </div>
-                        <div class="bg-[#16181D] border border-[#2A2D36] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
-                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Stereo Patch Cable (TRS):" : "Cable Patch Stereo (TRS):"}</span>
-                            <span class="bg-[#8B5CF6]/15 text-[#A78BFA] border border-[#8B5CF6]/30 px-2.5 py-1 rounded-md font-bold">${stereoCablesCount}</span>
-                        </div>
-                        <div class="bg-[#16181D] border border-[#2A2D36] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">
-                            <span class="text-[#9CA3AF]">${currentLang === "en" ? "Splitter Cable (Y):" : "Cable Splitter (Y):"}</span>
-                            <span class="bg-[#F15A24]/15 text-[#F15A24] border border-[#F15A24]/30 px-2.5 py-1 rounded-md font-bold">${splitterCablesCount}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-            cablesSummaryEl.classList.remove('hidden');
-        } else {
-            cablesSummaryEl.classList.add('hidden');
-            cablesSummaryEl.innerHTML = '';
-        }
-    }
+            function getPedalInputConfig(p) {
+                if (!p || p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
+                return normalizeIoConfig(p.inputConfig);
+            }
 
-    renderChainPowerSupplies();
+            function getPedalOutputConfig(p) {
+                if (!p || p.isStereo === false || p.io === 'Mono I/O') return 'MONO_TS';
+                return normalizeIoConfig(p.outputConfig);
+            }
+
+            function evaluateLinkCables(slotA, slotB) {
+                if (!slotA || !slotB) return;
+                if (slotA.isMonoOnly || slotB.isMonoOnly || slotA.slotMode === 'MONO' || slotB.slotMode === 'MONO') {
+                    monoCablesCount++;
+                    return;
+                }
+                const outA = getPedalOutputConfig(slotA.pedal);
+                const inB = getPedalInputConfig(slotB.pedal);
+                if (outA === 'STEREO_TRS' && inB === 'STEREO_TRS') {
+                    stereoCablesCount++;
+                } else if (outA === 'DUAL_MONO_TS' && inB === 'DUAL_MONO_TS') {
+                    monoCablesCount += 2;
+                } else if ((outA === 'STEREO_TRS' && inB === 'DUAL_MONO_TS') || (outA === 'DUAL_MONO_TS' && inB === 'STEREO_TRS')) {
+                    splitterCablesCount++;
+                } else {
+                    monoCablesCount++;
+                }
+            }
+
+            if (typeof currentChainArchitecture !== 'undefined' && currentChainArchitecture === 'PARALLEL') {
+                const routeGroups = { ROUTE_A: [], ROUTE_B: [], MAIN: [] };
+                activeChainSlots.forEach(s => {
+                    const key = routeGroups[s.route] ? s.route : 'ROUTE_A';
+                    routeGroups[key].push(s);
+                });
+                Object.values(routeGroups).forEach(group => {
+                    for (let i = 0; i < group.length - 1; i++) {
+                        evaluateLinkCables(group[i], group[i + 1]);
+                    }
+                });
+                if (routeGroups.ROUTE_A.length > 0 && routeGroups.ROUTE_B.length > 0) {
+                    splitterCablesCount += 2;
+                }
+            } else {
+                for (let i = 0; i < activeChainSlots.length - 1; i++) {
+                    evaluateLinkCables(activeChainSlots[i], activeChainSlots[i + 1]);
+                }
+            }
+
+            const cablesSummaryEl = document.getElementById('interpedal-cables-summary');
+            const totalConnections = monoCablesCount + stereoCablesCount + splitterCablesCount;
+            if (cablesSummaryEl) {
+                if (activeChainSlots.length < 2) {
+                    cablesSummaryEl.classList.add('hidden');
+                    cablesSummaryEl.innerHTML = '';
+                } else {
+                    const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+                    const titleTxt = isEn ? 'REQUIRED INTER-PEDAL CABLES' : 'CABLES INTERPEDALES REQUERIDOS';
+                    const connTxt = isEn
+                        ? totalConnections + ' ' + (totalConnections === 1 ? 'AUDIO CONNECTION' : 'AUDIO CONNECTIONS')
+                        : totalConnections + ' ' + (totalConnections === 1 ? 'CONEXIÓN DE AUDIO' : 'CONEXIONES DE AUDIO');
+                    const tsLabel = isEn ? 'Mono Patch Cable (TS):' : 'Cable Patch Mono (TS):';
+                    const trsLabel = isEn ? 'Stereo Patch Cable (TRS):' : 'Cable Patch Stereo (TRS):';
+                    const yLabel = isEn ? 'Splitter Cable (Y):' : 'Cable Splitter (Y):';
+                    cablesSummaryEl.className = 'mt-3 bg-[#121316] border border-[#2A2D36] rounded-xl p-4 space-y-3 text-xs font-mono';
+                    cablesSummaryEl.innerHTML = [
+                        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">',
+                            '<div class="flex items-center gap-2">',
+                                '<i class="fa-solid fa-plug-circle-bolt text-[#00A8CC]"></i>',
+                                '<span class="font-bold text-white uppercase tracking-wide">' + titleTxt + '</span>',
+                            '</div>',
+                            '<span class="text-[11px] font-bold text-[#9CA3AF] uppercase tracking-wider">' + connTxt + '</span>',
+                        '</div>',
+                        '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">',
+                            '<div class="bg-[#16181D] border border-[#2A2D36] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">',
+                                '<span class="text-[#9CA3AF]">' + tsLabel + '</span>',
+                                '<span class="bg-[#00A8CC]/15 text-[#00A8CC] border border-[#00A8CC]/30 px-2.5 py-1 rounded-md font-bold">' + monoCablesCount + '</span>',
+                            '</div>',
+                            '<div class="bg-[#16181D] border border-[#2A2D36] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">',
+                                '<span class="text-[#9CA3AF]">' + trsLabel + '</span>',
+                                '<span class="bg-[#8B5CF6]/15 text-[#A78BFA] border border-[#8B5CF6]/30 px-2.5 py-1 rounded-md font-bold">' + stereoCablesCount + '</span>',
+                            '</div>',
+                            '<div class="bg-[#16181D] border border-[#2A2D36] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2">',
+                                '<span class="text-[#9CA3AF]">' + yLabel + '</span>',
+                                '<span class="bg-[#F15A24]/15 text-[#F15A24] border border-[#F15A24]/30 px-2.5 py-1 rounded-md font-bold">' + splitterCablesCount + '</span>',
+                            '</div>',
+                        '</div>'
+                    ].join('');
+                    cablesSummaryEl.classList.remove('hidden');
+                }
+            }
+            renderChainPowerSupplies();
 }function changeSlotMode(slotIndex, newMode) {
     const pedalId = currentChainIds[slotIndex];
     const pedal = pedalDatabase.find(p => p.id === pedalId);
@@ -18652,7 +18660,7 @@ function openEditPedalModal(id) {
         }
     }
     
-    const notesEl = document.getElementById('cem-notes');
+    const notesEl = null /* #cem-notes */;
     if (notesEl) notesEl.value = pedal.notes || '';
     
     const manualEl = document.getElementById('cem-manual-url');
@@ -19318,8 +19326,8 @@ function handleMasterWishlistSearch(query) {
 }
 
 function renderMasterWishlistCatalog() {
-    const grid = document.getElementById('mw-catalog-grid');
-    const counter = document.getElementById('mw-counter');
+    const grid = null /* #mw-catalog-grid */;
+    const counter = null /* #mw-counter */;
     if (!grid) return;
 
     const sourceDb = (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' && DEFAULT_PEDALS_FALLBACK.length > 0) ? DEFAULT_PEDALS_FALLBACK : pedalDatabase;
