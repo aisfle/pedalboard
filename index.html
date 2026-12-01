@@ -5374,6 +5374,7 @@ let tempPhotoBase64 = null;
 let tempWishlistPhotoBase64 = null;
 let tempPowerPhotoBase64 = null;
 let powerAssignmentError = null;
+let pendingDeletePowerSupplyId = null;
 let currentManualEditTarget = null;
 let editingPedalId = null;
 
@@ -17516,6 +17517,24 @@ function addPowerSupplyToChain(psId) {
     }
 }
 
+function promptInlineRemovePowerSupply(psId, e) {
+    if (e) e.stopPropagation();
+    pendingDeletePowerSupplyId = psId;
+    renderChainPowerSupplies();
+}
+
+function cancelRemovePowerSupplyFromChain(e) {
+    if (e) e.stopPropagation();
+    pendingDeletePowerSupplyId = null;
+    renderChainPowerSupplies();
+}
+
+function confirmRemovePowerSupplyFromChain(psId, e) {
+    if (e) e.stopPropagation();
+    pendingDeletePowerSupplyId = null;
+    removePowerSupplyFromChain(psId, e);
+}
+
 function removePowerSupplyFromChain(psId, e) {
     if (e) e.stopPropagation();
     pushHistory();
@@ -17561,17 +17580,36 @@ function renderChainPowerSupplies() {
         const card = document.createElement('div');
         card.className = "bg-[#1C1E24] border border-[#2A2D36] hover:border-[#F15A24]/50 rounded-xl p-4 pb-6 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between group relative";
         card.onclick = () => inspectPowerSupply(ps.id);
-        card.innerHTML = `
-            <button onclick="removePowerSupplyFromChain('${ps.id}', event)" title="${currentLang === 'en' ? 'Remove power supply from this chain' : 'Quitar fuente de esta cadena'}" class="absolute top-2.5 right-2.5 text-[#9CA3AF] hover:text-[#F15A24] text-xs w-6 h-6 flex items-center justify-center rounded-lg hover:bg-[#121316] transition-all z-10">
+        const isDeletingThis = (pendingDeletePowerSupplyId === ps.id);
+        
+        const cardHeaderHtml = isDeletingThis ? `
+            <div class="flex justify-between items-center mb-2 p-1 px-2 rounded-lg bg-[#F15A24]/10 border border-[#F15A24]/30 animate-fade-in">
+                <span class="text-[10px] font-bold text-[#F15A24] font-mono">
+                    ${currentLang === 'en' ? 'Remove power supply?' : '¿Quitar fuente?'}
+                </span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="confirmRemovePowerSupplyFromChain('${ps.id}', event)" class="px-2 py-0.5 rounded bg-[#F15A24] text-white text-[10px] font-bold hover:bg-[#D14918] transition-all shadow">
+                        ${currentLang === 'en' ? 'Yes' : 'Sí'}
+                    </button>
+                    <button onclick="cancelRemovePowerSupplyFromChain(event)" class="px-2 py-0.5 rounded bg-[#2A2D36] text-[#9CA3AF] hover:text-white text-[10px] font-bold transition-all">
+                        No
+                    </button>
+                </div>
+            </div>
+        ` : `
+            <button onclick="promptInlineRemovePowerSupply('${ps.id}', event)" title="${currentLang === 'en' ? 'Remove power supply from this chain' : 'Quitar fuente de esta cadena'}" class="absolute top-2.5 right-2.5 text-[#9CA3AF] hover:text-[#F15A24] text-xs w-6 h-6 flex items-center justify-center rounded-lg hover:bg-[#121316] transition-all z-10">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <div>
-                <div class="flex justify-between items-start gap-2 mb-2 pr-6">
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#121316] text-[#9CA3AF] border border-[#2A2D36] truncate">
-                        ${ps.brand}
-                    </span>
-                    ${statusBadge}
-                </div>
+            <div class="flex justify-between items-start gap-2 mb-2 pr-6">
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#121316] text-[#9CA3AF] border border-[#2A2D36] truncate max-w-[75px] hover:max-w-[180px] transition-all duration-300 shrink-0" title="${ps.brand}">
+                    ${ps.brand}
+                </span>
+                ${statusBadge}
+            </div>
+        `;
+
+        card.innerHTML = `
+            ${cardHeaderHtml}
                 <div class="flex items-center gap-2.5 my-1.5">
                     ${photoTag}
                     <div class="min-w-0 flex-1">
@@ -17681,9 +17719,11 @@ function inspectPowerSupply(psId) {
 }
 
 function getOutletVoltageOptions(ps, out) {
-    if (out && out.voltageOptions && Array.isArray(out.voltageOptions)) {
+    if (!ps || !out) return null;
+    if (out.voltageOptions && Array.isArray(out.voltageOptions) && out.voltageOptions.length > 0) {
         return out.voltageOptions;
     }
+
     const fullText = (
         (ps.id || '') + ' ' + 
         (ps.brand || '') + ' ' + 
@@ -17692,25 +17732,106 @@ function getOutletVoltageOptions(ps, out) {
         (ps.presetType || '')
     ).toLowerCase();
 
-    const lbl = (out ? out.label || '' : '').toLowerCase();
+    const lbl = (out.label || '').toLowerCase();
+    const numMatch = lbl.match(/\d+/);
+    const outletNum = numMatch ? parseInt(numMatch[0], 10) : 0;
 
-    if (fullText.includes('zuma') || fullText.includes('lvl8') || fullText.includes('canvas')) {
-        if (lbl.includes('toggle') || lbl.includes('variable') || lbl.includes('salida 8') || lbl.includes('salida 9') || lbl.includes('salida 7')) {
-            return ['9V', '12V', '18V'];
-        }
-    }
-    if (fullText.includes('cioks')) {
+    // CIOKS (4, 7, 8, SOL) & Eventide PowerMAX V2
+    if (fullText.includes('cioks') || fullText.includes('powermax')) {
         return ['9V', '12V', '15V', '18V'];
     }
-    if (fullText.includes('mini')) {
-        if (lbl.includes('toggle') || lbl.includes('conmutable')) return ['9V', '18V'];
+
+    // Carl Martin Pro Power V2
+    if (fullText.includes('carl martin') || fullText.includes('pro-power-v2') || fullText.includes('pro power')) {
+        return ['9V', '12V'];
     }
-    if (fullText.includes('m237')) {
-        if (lbl.includes('variable') || lbl.includes('sag')) return ['6V', '9V', '12V', '15V'];
+
+    // Walrus Audio Canvas Power
+    if (fullText.includes('canvas')) {
+        if (fullText.includes('canvas-5') || fullText.includes('canvas power 5')) {
+            return ['9V', '12V', '18V'];
+        }
+        if (fullText.includes('canvas-8') || fullText.includes('canvas power 8')) {
+            if (outletNum === 7 || outletNum === 8) return ['9V', '12V', '18V'];
+        }
+        if (fullText.includes('canvas-15') || fullText.includes('canvas power 15')) {
+            if (outletNum === 14 || outletNum === 15) return ['9V', '12V', '18V'];
+        }
+        if (fullText.includes('canvas-22') || fullText.includes('canvas power 22')) {
+            if (outletNum === 21 || outletNum === 22) return ['9V', '12V', '18V'];
+        }
+        if (lbl.includes('toggle') || lbl.includes('variable') || lbl.includes('conmutable')) return ['9V', '12V', '18V'];
     }
-    if (lbl.includes('toggle') || lbl.includes('variable')) {
+
+    // Strymon Zuma, Zuma R300, Ojai R30
+    if (fullText.includes('strymon') || fullText.includes('zuma') || fullText.includes('ojai')) {
+        if (fullText.includes('zuma-r300') || fullText.includes('r300')) {
+            if (outletNum === 5) return ['9V', '12V', '18V'];
+        } else if (fullText.includes('zuma')) {
+            if (outletNum === 8 || outletNum === 9) return ['9V', '12V', '18V'];
+        } else if (fullText.includes('ojai-r30') || fullText.includes('r30')) {
+            if (outletNum === 4 || outletNum === 5) return ['9V', '12V', '18V'];
+        }
+    }
+
+    // Fender Engine Room (LVL8, LVL12)
+    if (fullText.includes('fender') || fullText.includes('engine room') || fullText.includes('lvl')) {
+        if (fullText.includes('lvl12') || fullText.includes('lvl-12')) {
+            if (outletNum === 11 || outletNum === 12) return ['9V', '12V', '18V'];
+        } else if (fullText.includes('lvl8') || fullText.includes('lvl-8')) {
+            if (outletNum === 7 || outletNum === 8) return ['9V', '12V', '18V'];
+        }
+    }
+
+    // Harley Benton ISO-12 Pro
+    if (fullText.includes('harley') || fullText.includes('iso-12') || fullText.includes('iso12')) {
+        if (outletNum === 10 || outletNum === 11 || outletNum === 12) return ['9V', '12V', '18V'];
+    }
+
+    // JOYO JP-05
+    if (fullText.includes('joyo') || fullText.includes('jp-05') || fullText.includes('jp05')) {
+        if (outletNum === 8) return ['9V', '12V', '18V'];
+    }
+
+    // MXR Brick M237, Iso-Brick Mini M239
+    if (fullText.includes('mxr') || fullText.includes('m237') || fullText.includes('m239') || fullText.includes('isobrick')) {
+        if (fullText.includes('m239') || fullText.includes('mini')) {
+            if (outletNum === 5) return ['9V', '18V'];
+        } else if (fullText.includes('m237') || fullText.includes('brick')) {
+            if (outletNum === 9 || outletNum === 10) return ['6V', '9V', '12V', '15V'];
+        }
+    }
+
+    // Truetone 1 SPOT Pro (CS12, CS6, CS7)
+    if (fullText.includes('truetone') || fullText.includes('cs12') || fullText.includes('cs7') || fullText.includes('cs6') || fullText.includes('spot')) {
+        if (fullText.includes('cs12')) {
+            if (outletNum >= 3 && outletNum <= 6) return ['9V', '12V'];
+            if (outletNum === 12) return ['4V', '6V', '9V'];
+        } else if (fullText.includes('cs6')) {
+            if (outletNum === 3 || outletNum === 4) return ['9V', '12V'];
+            if (outletNum === 5 || outletNum === 6) return ['9V', '18V'];
+        } else if (fullText.includes('cs7')) {
+            if (outletNum >= 2 && outletNum <= 5) return ['9V', '12V'];
+        }
+    }
+
+    // Voodoo Lab (PP3+, PP2+, Mondo)
+    if (fullText.includes('voodoo') || fullText.includes('pedal power') || fullText.includes('pp3') || fullText.includes('pp2') || fullText.includes('mondo')) {
+        if (fullText.includes('pp3plus') || fullText.includes('pp3')) {
+            if (outletNum === 11 || outletNum === 12) return ['9V', '12V'];
+        } else if (fullText.includes('pp2plus') || fullText.includes('pp2')) {
+            if (outletNum >= 1 && outletNum <= 6) return ['9V', '12V'];
+            if (outletNum === 7 || outletNum === 8) return ['4V', '6V', '9V'];
+        } else if (fullText.includes('mondo')) {
+            if (outletNum >= 5 && outletNum <= 8) return ['9V', '12V'];
+            if (outletNum === 9 || outletNum === 10) return ['4V', '6V', '9V'];
+        }
+    }
+
+    if (lbl.includes('toggle') || lbl.includes('variable') || lbl.includes('conmutable')) {
         return ['9V', '12V', '18V'];
     }
+
     return null;
 }
 
@@ -18593,6 +18714,16 @@ const maBase = pedal.maBase || pedal.maDraw || 20;
 }
 
 function toggleInspectorPedalStereo(pedalId, newMode) {
+    if (typeof activeTab !== 'undefined' && activeTab === 'chain') {
+        const slotIdx = currentChainIds.indexOf(pedalId);
+        if (slotIdx !== -1) {
+            pushHistory();
+            chainSlotModes[slotIdx] = newMode;
+            renderSignalChain();
+            if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+            debouncedSaveStateToLocalStorage();
+        }
+    }
     inspectPedal(pedalId, newMode);
 }
 
