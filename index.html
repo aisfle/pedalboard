@@ -19651,7 +19651,7 @@ function exportChainToPDF() {
     });
 
     if (activeSlots.length === 0) {
-        alert("⚠️ No hay pedales en la cadena activa para exportar.");
+        alert(currentLang === 'en' ? "⚠️ No pedals in active chain to export." : "⚠️ No hay pedales en la cadena activa para exportar.");
         return;
     }
 
@@ -19659,11 +19659,25 @@ function exportChainToPDF() {
     const contentArea = document.getElementById('tech-rider-content-area');
     if (!modal || !contentArea) return;
 
+    // Update modal header controls bilingually
+    const modalTitleEl = modal.querySelector('h3');
+    if (modalTitleEl) {
+        modalTitleEl.textContent = currentLang === 'en' ? 'TECHNICAL SPEC SHEET & STAGE TECH RIDER' : 'Ficha Técnica & Tech Rider de Escenario';
+    }
+    const modalSubEl = modal.querySelector('p');
+    if (modalSubEl) {
+        modalSubEl.textContent = currentLang === 'en' ? 'Dark Mode preview ready to save as PDF or share.' : 'Vista previa en Dark Mode lista para guardar en PDF o compartir.';
+    }
+    const printBtnEl = modal.querySelector('button[onclick="printTechRiderPDF()"]');
+    if (printBtnEl) {
+        printBtnEl.innerHTML = `<i class="fa-solid fa-print"></i> ${currentLang === 'en' ? 'Save PDF / Print' : 'Guardar PDF / Imprimir'}`;
+    }
+
     let totalMa = 0;
     activeSlots.forEach(item => totalMa += item.pedal.maWithMargin);
     const totalVal = activeSlots.reduce((sum, item) => sum + (Number(item.pedal.priceUsd) || 0), 0);
     const activePowersInChain = powerSuppliesDatabase.filter(ps => currentChainPowerSupplyIds.includes(ps.id));
-    const todayStr = new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
+    const todayStr = new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
 
     const audioListHtml = activeSlots.map((item, idx) => {
         const p = item.pedal;
@@ -19671,10 +19685,12 @@ function exportChainToPDF() {
         let modeStr = isStereoMode ? 'Stereo I/O' : 'Mono I/O';
         if (currentChainArchitecture === 'PARALLEL') {
             const rt = chainSlotRoutes[item.index] || 'ROUTE_A';
-            const rtLabel = rt === 'ROUTE_B' ? '[Ruta B]' : (rt === 'MAIN' ? '[Directa]' : '[Ruta A]');
+            const rtLabel = currentLang === 'en'
+                ? (rt === 'ROUTE_B' ? '[Route B]' : (rt === 'MAIN' ? '[Direct]' : '[Route A]'))
+                : (rt === 'ROUTE_B' ? '[Ruta B]' : (rt === 'MAIN' ? '[Directa]' : '[Ruta A]'));
             modeStr += ` ${rtLabel}`;
         }
-        const effCat = getEffectCategory(p);
+        const effCat = getCategoryDisplayName(getEffectCategory(p));
         return `
             <div class="flex items-center justify-between bg-[#1C1E24] p-2.5 rounded-xl border border-[#2A2D36] text-xs font-mono">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -19693,12 +19709,14 @@ function exportChainToPDF() {
         const psObj = powerSuppliesDatabase.find(x => x.id === assign.psId);
         const outletObj = psObj?.outlets?.find(o => o.id === assign.outletId);
 
-        const psName = psObj ? `${psObj.brand} ${psObj.model}` : 'Sin asignar';
-        const outletLabel = outletObj ? outletObj.label : 'Sin salida';
+        const psName = psObj ? `${psObj.brand} ${psObj.model}` : (currentLang === 'en' ? 'Unassigned' : 'Sin asignar');
+        const outletLabel = outletObj ? (currentLang === 'en' ? outletObj.label.replace(/Salida\s*/i, 'Outlet ') : outletObj.label) : (currentLang === 'en' ? 'No outlet' : 'Sin salida');
         const voltage = outletObj ? outletObj.voltage : '9V';
         const pedalVoltage = (p.voltage || '9V').trim();
         const isConflict = outletObj && pedalVoltage !== outletObj.voltage;
-        const statusHtml = isConflict ? '<span class="text-[#F15A24] font-bold">⚠️ Conflicto</span>' : '<span class="text-[#10B981] font-bold">✅ OK</span>';
+        const statusHtml = isConflict 
+            ? `<span class="text-[#F15A24] font-bold">⚠️ ${currentLang === 'en' ? 'Conflict' : 'Conflicto'}</span>` 
+            : '<span class="text-[#10B981] font-bold">✅ OK</span>';
 
         return `
             <tr class="border-b border-[#2A2D36] text-xs font-mono">
@@ -19714,11 +19732,11 @@ function exportChainToPDF() {
     }).join('');
 
     contentArea.innerHTML = `
-        <div class="space-y-4 p-4 font-sans bg-[#121316] rounded-xl text-white">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#2A2D36] pb-3 gap-2">
+        <div class="p-4 bg-[#121316] space-y-6">
+            <div class="flex justify-between items-start border-b border-[#2A2D36] pb-4">
                 <div>
-                    <span class="text-[10px] font-mono font-bold text-[#8B5CF6] uppercase tracking-widest block">MY PEDAL RIG • TECH RIDER</span>
-                    <h2 class="text-lg font-black text-white tracking-tight mt-0.5" data-i18n="lbl_active_chain">Cadena Activa de Escenario</h2>
+                    <span class="text-[10px] font-mono text-[#F15A24] font-bold tracking-widest uppercase">MY PEDAL RIG • TECH RIDER</span>
+                    <h2 class="text-lg font-black text-white tracking-tight mt-0.5">${currentLang === "en" ? "Active Stage Chain" : "Cadena Activa de Escenario"}</h2>
                     <p class="text-xs text-[#9CA3AF] mt-0.5">${currentLang === "en" ? "Official technical spec sheet for audio routing, power, and electrical requirements." : "Ficha técnica oficial de ruteo de audio, alimentación y requerimientos eléctricos."}</p>
                 </div>
                 <div class="text-right text-xs font-mono text-[#9CA3AF] shrink-0">
@@ -19737,7 +19755,7 @@ function exportChainToPDF() {
                     <strong class="text-[#00A8CC] text-sm block mt-0.5">${totalMa} mA (+30% ${currentLang === "en" ? "margin" : "seg"})</strong>
                 </div>
                 <div class="bg-[#1C1E24] p-3 rounded-xl border border-[#2A2D36]">
-                    <span class="text-[10px] text-[#9CA3AF] block">Valoración del Rig:</span>
+                    <span class="text-[10px] text-[#9CA3AF] block">${currentLang === "en" ? "Rig Valuation:" : "Valoración del Rig:"}</span>
                     <strong class="text-[#8B5CF6] text-sm block mt-0.5">$ ${totalVal.toLocaleString('en-US')} USD</strong>
                 </div>
             </div>
@@ -19753,7 +19771,7 @@ function exportChainToPDF() {
 
             <div class="space-y-2 pt-3 border-t border-[#2A2D36]">
                 <div class="text-[11px] font-mono text-[#00A8CC] uppercase font-bold flex items-center gap-1.5">
-                    <i class="fa-solid fa-bolt text-xs"></i> 2. MATRIZ DE ALIMENTACIÓN ELÉCTRICA & VOLTAJES
+                    <i class="fa-solid fa-bolt text-xs"></i> ${currentLang === "en" ? "2. POWER MATRIX & VOLTAGES" : "2. MATRIZ DE ALIMENTACIÓN ELÉCTRICA & VOLTAJES"}
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -19761,11 +19779,11 @@ function exportChainToPDF() {
                             <tr class="border-b border-[#2A2D36] text-[10px] font-mono text-[#9CA3AF] uppercase">
                                 <th class="py-2 px-3">#</th>
                                 <th class="py-2 px-3">Pedal</th>
-                                <th class="py-2 px-3">Fuente</th>
-                                <th class="py-2 px-3">Salida</th>
-                                <th class="py-2 px-3" data-i18n="table_voltage">Voltaje</th>
-                                <th class="py-2 px-3">Consumo</th>
-                                <th class="py-2 px-3">Estado</th>
+                                <th class="py-2 px-3">${currentLang === "en" ? "POWER SUPPLY" : "FUENTE"}</th>
+                                <th class="py-2 px-3">${currentLang === "en" ? "OUTLET" : "SALIDA"}</th>
+                                <th class="py-2 px-3">${currentLang === "en" ? "VOLTAGE" : "VOLTAJE"}</th>
+                                <th class="py-2 px-3">${currentLang === "en" ? "DRAW" : "CONSUMO"}</th>
+                                <th class="py-2 px-3">${currentLang === "en" ? "STATUS" : "ESTADO"}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -19786,7 +19804,15 @@ function closeTechRiderModal() {
 }
 
 function printTechRiderPDF() {
+    const origTitle = document.title;
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const dateFormatted = `${yyyy}-${mm}-${dd}`;
+    document.title = (typeof currentLang !== 'undefined' && currentLang === 'en') ? `Tech_sheet_${dateFormatted}` : `Ficha_tecnica_${dateFormatted}`;
     window.print();
+    setTimeout(() => { document.title = origTitle; }, 1000);
 }
 
 function exportChainToExcel() {
@@ -19803,40 +19829,49 @@ function exportChainToExcel() {
     });
 
     if (activeSlots.length === 0) {
-        alert("⚠️ No hay pedales en la cadena activa para exportar.");
+        alert(currentLang === 'en' ? "⚠️ No pedals in active chain to export." : "⚠️ No hay pedales en la cadena activa para exportar.");
         return;
     }
 
-    const todayStr = new Date().toLocaleDateString('es-AR');
+    const todayStr = new Date().toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-AR');
     let totalMa = 0;
     activeSlots.forEach(item => totalMa += item.pedal.maWithMargin);
     const totalVal = activeSlots.reduce((sum, item) => sum + (Number(item.pedal.priceUsd) || 0), 0);
 
-    let csv = "\uFEFF"; // UTF-8 BOM for Excel
-    csv += `"MY PEDAL RIG - PLANILLA DE RUTEO Y CONSUMOS ELÉCTRICOS";"";"";"";"";"";"";"";"";"";"";""\n`;
-    csv += `"Fecha de Exportación: ${todayStr}";"Pedales Activos: ${activeSlots.length}";"Consumo Total: ${totalMa} mA";"Valor Total Rig: $ ${totalVal} USD";"";"";"";"";"";"";"";""\n\n`;
-
-    csv += `"Posición";"Marca";"Modelo";"Categoría";"Tipo E/S";"Fuente Asignada";"Salida Física";"Voltaje Configurado";"Consumo Base (mA)";"Margen (+30% mA)";"Estado Seguridad";"Valor (USD)"\n`;
+    let csv = "﻿"; // UTF-8 BOM for Excel
+    if (currentLang === 'en') {
+        csv += `"MY PEDAL RIG - ROUTING AND ELECTRICAL DRAW SHEET";"";"";"";"";"";"";"";"";"";"";""\n`;
+        csv += `"Export Date: ${todayStr}";"Active Pedals: ${activeSlots.length}";"Total Draw: ${totalMa} mA";"Total Rig Value: $ ${totalVal} USD";"";"";"";"";"";"";"";""\n\n`;
+        csv += `"Position";"Brand";"Model";"Category";"I/O Type";"Assigned Power Supply";"Physical Outlet";"Configured Voltage";"Base Draw (mA)";"Margin (+30% mA)";"Safety Status";"Value (USD)"\n`;
+    } else {
+        csv += `"MY PEDAL RIG - PLANILLA DE RUTEO Y CONSUMOS ELÉCTRICOS";"";"";"";"";"";"";"";"";"";"";""\n`;
+        csv += `"Fecha de Exportación: ${todayStr}";"Pedales Activos: ${activeSlots.length}";"Consumo Total: ${totalMa} mA";"Valor Total Rig: $ ${totalVal} USD";"";"";"";"";"";"";"";""\n\n`;
+        csv += `"Posición";"Marca";"Modelo";"Categoría";"Tipo E/S";"Fuente Asignada";"Salida Física";"Voltaje Configurado";"Consumo Base (mA)";"Margen (+30% mA)";"Estado Seguridad";"Valor (USD)"\n`;
+    }
 
     activeSlots.forEach((item, idx) => {
         const p = item.pedal;
         let mode = item.slotMode === 'STEREO' ? 'Stereo I/O' : 'Mono I/O';
         if (currentChainArchitecture === 'PARALLEL') {
             const rt = chainSlotRoutes[item.index] || 'ROUTE_A';
-            const rtLabel = rt === 'ROUTE_B' ? '[Ruta B]' : (rt === 'MAIN' ? '[Directa]' : '[Ruta A]');
+            const rtLabel = currentLang === 'en'
+                ? (rt === 'ROUTE_B' ? '[Route B]' : (rt === 'MAIN' ? '[Direct]' : '[Route A]'))
+                : (rt === 'ROUTE_B' ? '[Ruta B]' : (rt === 'MAIN' ? '[Directa]' : '[Ruta A]'));
             mode += ` ${rtLabel}`;
         }
-        const cat = getEffectCategory(p);
+        const cat = getCategoryDisplayName(getEffectCategory(p));
         const assign = getPedalPowerAssignment(p.id);
         const psObj = powerSuppliesDatabase.find(x => x.id === assign.psId);
         const outletObj = psObj?.outlets?.find(o => o.id === assign.outletId);
 
-        const psName = psObj ? `${psObj.brand} ${psObj.model}` : 'Sin asignar';
-        const outletLabel = outletObj ? outletObj.label : 'Sin salida';
+        const psName = psObj ? `${psObj.brand} ${psObj.model}` : (currentLang === 'en' ? 'Unassigned' : 'Sin asignar');
+        const outletLabel = outletObj ? (currentLang === 'en' ? outletObj.label.replace(/Salida\s*/i, 'Outlet ') : outletObj.label) : (currentLang === 'en' ? 'No outlet' : 'Sin salida');
         const voltage = outletObj ? outletObj.voltage : '9V';
         const pedalVoltage = (p.voltage || '9V').trim();
         const isConflict = outletObj && pedalVoltage !== outletObj.voltage;
-        const status = isConflict ? 'Conflicto de Voltaje' : '100% Seguro';
+        const status = isConflict 
+            ? (currentLang === 'en' ? 'Voltage Conflict' : 'Conflicto de Voltaje') 
+            : (currentLang === 'en' ? '100% Safe' : '100% Seguro');
 
         csv += `"${idx + 1}";"${p.brand}";"${p.name}";"${cat}";"${mode}";"${psName}";"${outletLabel}";"${voltage}";"${p.maBase}";"${p.maWithMargin}";"${status}";"${p.priceUsd || 0}"\n`;
     });
@@ -19845,13 +19880,13 @@ function exportChainToExcel() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ruteo_cadena_${Date.now()}.csv`;
+    const fileName = currentLang === 'en' ? `chain_routing_${Date.now()}.csv` : `ruteo_cadena_${Date.now()}.csv`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 }
-
 
 function openNewChainArchitectureModal() {
     const modal = document.getElementById('new-chain-arch-modal');
