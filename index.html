@@ -156,13 +156,13 @@
         </div>
         <div class="h-5 w-px bg-[#2A2D36] hidden md:block"></div>
         <nav class="grid grid-cols-3 sm:flex items-stretch gap-2 bg-[#121316] p-1.5 rounded-2xl border border-[#2A2D36] w-full sm:w-auto">
-            <button id="tab-btn-explore" onclick="switchTab('explore')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center justify-center gap-2 cursor-pointer h-full text-center">
+            <button id="tab-btn-explore" onclick="switchTab('explore')" class="px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center">
                 <i class="fa-solid fa-compass text-white shrink-0"></i> <span data-i18n="nav_explore">Explore</span>
             </button>
-            <button id="tab-btn-collection" onclick="switchTab('collection')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-2 cursor-pointer h-full text-center">
+            <button id="tab-btn-collection" onclick="switchTab('collection')" class="px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center">
                 <i class="fa-solid fa-layer-group text-white shrink-0"></i> <span data-i18n="nav_collection">My Collection</span>
             </button>
-            <button id="tab-btn-chain" onclick="switchTab('chain')" class="px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-2 cursor-pointer h-full text-center">
+            <button id="tab-btn-chain" onclick="switchTab('chain')" class="px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center">
                 <i class="fa-solid fa-diagram-project text-white shrink-0"></i> <span data-i18n="nav_chains">My Chains</span>
             </button>
         </nav>
@@ -3607,10 +3607,10 @@ function switchTab(tab) {
 
     const inspector = document.getElementById('inspector-panel');
 
-    const activeExploreClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center gap-2 cursor-pointer';
-    const activeCollectionClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#F15A24] text-white border border-[#F15A24] shadow-md flex items-center gap-2 cursor-pointer';
-    const activeChainClass = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-[#00A8CC] text-white border border-[#00A8CC] shadow-md flex items-center gap-2 cursor-pointer';
-    const inactiveClass = 'px-4 py-2 rounded-xl text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center gap-2 cursor-pointer';
+    const activeExploreClass = 'px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-[#8B5CF6] text-white border border-[#8B5CF6] shadow-md flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center';
+    const activeCollectionClass = 'px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-[#F15A24] text-white border border-[#F15A24] shadow-md flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center';
+    const activeChainClass = 'px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-[#00A8CC] text-white border border-[#00A8CC] shadow-md flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center';
+    const inactiveClass = 'px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition-all bg-[#1C1E24] text-[#9CA3AF] hover:text-white border border-[#2A2D36] flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer h-full text-center';
 
     if (viewExplore) viewExplore.classList.add('hidden');
     if (viewCollection) viewCollection.classList.add('hidden');
