@@ -3650,6 +3650,8 @@ function switchTab(tab) {
         }
         renderChainPowerSupplies();
         renderSignalChain();
+        if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+        if (typeof checkGlobalElectricalSafety === 'function') checkGlobalElectricalSafety();
         if (typeof renderFavoriteBadges === 'function') renderFavoriteBadges();
     }
 
@@ -17421,6 +17423,8 @@ function renderSignalChain() {
     }
 
     renderChainPowerSupplies();
+    if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+    if (typeof checkGlobalElectricalSafety === 'function') checkGlobalElectricalSafety();
 }function changeSlotMode(slotIndex, newMode) {
     const pedalId = currentChainIds[slotIndex];
     const pedal = pedalDatabase.find(p => p.id === pedalId);
