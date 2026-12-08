@@ -5,6 +5,8 @@
     <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Pedal Rig</title>
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Pedal & UI Icons -->
@@ -167,15 +169,11 @@
             </button>
         </nav>
     </div>
-    <!-- RIGHT BLOCK: BACKUP & LANGUAGE TOGGLE -->
+    <!-- RIGHT BLOCK: ACCOUNT & LANGUAGE TOGGLE -->
     <div class="flex items-stretch gap-1.5 bg-[#121316] border border-[#2A2D36] p-1 rounded-xl shrink-0 w-full sm:w-auto">
-        <button onclick="exportFullBackup()" title="Export Backup / Exportar backup" class="flex-1 sm:flex-none justify-center items-center bg-[#1C1E24] hover:bg-[#20232B] text-[#F15A24] border border-[#2A2D36] hover:border-[#F15A24]/50 px-2 sm:px-2.5 py-1.5 rounded-lg font-semibold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer h-full">
-            <i class="fa-solid fa-download shrink-0"></i> <span data-i18n="btn_export_backup">Export Backup</span>
+        <button id="btn-auth-header" onclick="openAuthModal()" title="Account / Cuenta" class="flex-1 sm:flex-none justify-center items-center bg-[#EAB308] hover:bg-[#CA8A04] text-[#121316] border border-[#EAB308] px-3 py-1.5 rounded-lg font-bold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full shadow-sm">
+            <i id="auth-header-icon" class="fa-solid fa-user shrink-0"></i><span id="auth-header-dot" class="hidden w-2 h-2 rounded-full bg-[#EAB308] shrink-0"></span> <span id="auth-header-label" class="max-w-[140px] truncate" data-i18n="btn_sign_in">Sign In</span>
         </button>
-        <label title="Load Backup / Cargar backup" class="flex-1 sm:flex-none justify-center items-center bg-[#1C1E24] hover:bg-[#20232B] text-[#00A8CC] border border-[#2A2D36] hover:border-[#00A8CC] focus:border-[#00A8CC] active:border-[#00A8CC] px-2 sm:px-2.5 py-1.5 rounded-lg font-semibold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap cursor-pointer transition-all active:scale-95 h-full">
-            <i class="fa-solid fa-upload text-[#00A8CC] shrink-0"></i> <span data-i18n="btn_import_backup">Load Backup</span>
-            <input type="file" id="import-file-input" accept=".json" onchange="importFullBackup(event)" class="hidden">
-        </label>
         <button id="btn-lang-toggle" onclick="toggleLanguage()" title="Switch Language / Cambiar Idioma" class="justify-center items-center bg-[#1C1E24] hover:bg-[#20232B] text-white border border-[#2A2D36] hover:border-[#8B5CF6] focus:border-[#8B5CF6] active:border-[#8B5CF6] px-2 sm:px-2.5 py-1.5 rounded-lg font-bold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full">
             <i class="fa-solid fa-globe text-[#8B5CF6] shrink-0"></i> <span id="lang-toggle-label" class="font-mono"><span class="text-[#8B5CF6] font-bold">EN</span><span class="text-[#4B5563] mx-0.5">|</span><span class="text-[#6B7280]">ES</span></span>
         </button>
@@ -1195,7 +1193,26 @@ var i18n = {
         msg_already_in_collection: "This pedal is already in your collection.",
         msg_already_in_wishlist: "This pedal is already in your wishlist.",
         msg_notes_saved: "Notes saved successfully!",
-        msg_cat_manual_fixed: "The manual for this catalog item is fixed and cannot be modified."
+        msg_cat_manual_fixed: "The manual for this catalog item is fixed and cannot be modified.",
+        btn_sign_in: "Sign In",
+        btn_sign_out: "Sign Out",
+        auth_modal_title: "Account & Cloud Sync",
+        auth_modal_subtitle: "Sign in or create an account to sync your collection and chains in the cloud.",
+        auth_tab_signin: "Sign In",
+        auth_tab_signup: "Create Account",
+        auth_lbl_email: "Email",
+        auth_lbl_password: "Password",
+        auth_btn_signin_submit: "Sign In",
+        auth_btn_signup_submit: "Create Account",
+        auth_sync_status_synced: "Cloud synced",
+        auth_sync_status_syncing: "Syncing...",
+        auth_err_empty: "Please enter your email and password.",
+        auth_msg_signup_ok: "Account created! Your rig is now syncing to the cloud.",
+        auth_msg_signup_confirm: "Account created! Check your email to confirm your account.",
+        auth_msg_signin_ok: "Signed in successfully!",
+        auth_msg_signout_ok: "Signed out. Local mode active.",
+        auth_connected_as: "Connected as:",
+        auth_backup_section_title: "Local Backup (.json)"
     },
     es: {
         modal_new_chain_title: "NUEVA CADENA",
@@ -1385,7 +1402,26 @@ var i18n = {
         msg_already_in_collection: "Este pedal ya se encuentra en tu colección.",
         msg_already_in_wishlist: "Este pedal ya está en tu wishlist.",
         msg_notes_saved: "¡Notas guardadas correctamente!",
-        msg_cat_manual_fixed: "El manual de este pedal de catálogo es fijo y no se puede modificar."
+        msg_cat_manual_fixed: "El manual de este pedal de catálogo es fijo y no se puede modificar.",
+        btn_sign_in: "Iniciar sesión",
+        btn_sign_out: "Cerrar sesión",
+        auth_modal_title: "Cuenta y Sincronización",
+        auth_modal_subtitle: "Iniciá sesión o creá una cuenta para guardar tu colección y cadenas en la nube.",
+        auth_tab_signin: "Iniciar sesión",
+        auth_tab_signup: "Crear cuenta",
+        auth_lbl_email: "Correo electrónico",
+        auth_lbl_password: "Contraseña",
+        auth_btn_signin_submit: "Entrar",
+        auth_btn_signup_submit: "Crear cuenta",
+        auth_sync_status_synced: "Sincronizado",
+        auth_sync_status_syncing: "Sincronizando...",
+        auth_err_empty: "Por favor ingresá tu correo y contraseña.",
+        auth_msg_signup_ok: "¡Cuenta creada! Tu rig ya se está sincronizando en la nube.",
+        auth_msg_signup_confirm: "¡Cuenta creada! Revisá tu correo para confirmar tu cuenta.",
+        auth_msg_signin_ok: "¡Sesión iniciada con éxito!",
+        auth_msg_signout_ok: "Sesión cerrada. Modo local activo.",
+        auth_connected_as: "Conectado como:",
+        auth_backup_section_title: "Respaldo Local (.json)"
     }
 };function t(key, defaultVal = '') {
     if (typeof i18n !== 'undefined' && i18n[currentLang] && i18n[currentLang][key]) {
@@ -1466,6 +1502,8 @@ function updateLanguageUI() {
     } else if (typeof activeTab !== 'undefined') {
         if (typeof renderTabEmptyInspector === 'function') renderTabEmptyInspector(activeTab);
     }
+
+    if (typeof updateAuthUI === 'function') updateAuthUI();
 
     const mcModal = document.getElementById('master-catalog-modal');
     if (mcModal && !mcModal.classList.contains('hidden')) {
@@ -4697,13 +4735,21 @@ function handleCemPhotoUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (evt) => {
+    reader.onload = async (evt) => {
         cemPhotoBase64 = evt.target.result;
         const prevContainer = document.getElementById('cem-photo-preview-container');
         const prevImg = document.getElementById('cem-photo-preview');
         if (prevContainer && prevImg) {
             prevImg.src = cemPhotoBase64;
             prevContainer.classList.remove('hidden');
+        }
+        if (typeof currentSupabaseUser !== 'undefined' && currentSupabaseUser && typeof uploadRigImageToStorage === 'function') {
+            const folder = (typeof cemType !== 'undefined' && cemType === 'power') ? 'power' : 'pedals';
+            const cloudUrl = await uploadRigImageToStorage(file, folder);
+            if (cloudUrl) {
+                cemPhotoBase64 = cloudUrl;
+                if (prevImg) prevImg.src = cloudUrl;
+            }
         }
     };
     reader.readAsDataURL(file);
@@ -15776,6 +15822,9 @@ function saveStateToLocalStorage() {
         localStorage.setItem('current_power_assignments', JSON.stringify(currentPowerAssignments));
         localStorage.setItem('current_chain_power_supplies', JSON.stringify(currentChainPowerSupplyIds));
         localStorage.setItem('rig_favorites', JSON.stringify(favoriteChains));
+        if (!isHydratingFromCloud && typeof scheduleCloudSave === 'function') {
+            scheduleCloudSave(buildRigPayload);
+        }
     } catch (e) {
         console.error("Error al guardar en localStorage", e);
     }
@@ -16587,6 +16636,21 @@ function handlePedalPhotoUpload(arg1, arg2, arg3 = null) {
                         renderSignalChain();
                         renderInspector(targetPedalId);
                         renderPowerSupplies();
+                        if (typeof currentSupabaseUser !== 'undefined' && currentSupabaseUser && typeof uploadRigImageToStorage === 'function') {
+                            canvas.toBlob(async (blob) => {
+                                if (!blob) return;
+                                const cloudFile = new File([blob], (targetPedalId || 'pedal') + '.jpg', { type: 'image/jpeg' });
+                                const cloudUrl = await uploadRigImageToStorage(cloudFile, 'pedals');
+                                if (cloudUrl) {
+                                    pedal.imageUrl = cloudUrl;
+                                    pedal.customPhotoUrl = cloudUrl;
+                                    saveStateToLocalStorage();
+                                    refreshAllCollectionViews();
+                                    renderSignalChain();
+                                    if (activeInspectorId === targetPedalId) renderInspector(targetPedalId);
+                                }
+                            }, 'image/jpeg', 0.85);
+                        }
                     }
                 }
             }
@@ -16691,18 +16755,33 @@ function handlePowerSupplyPhotoUpload(arg1, arg2, arg3 = null) {
                         ps = copy;
                     }
                 }
-                if (ps) {
-                    pushHistory();
-                    ps.imageUrl = resizedBase64;
-                    ps.customPhotoUrl = resizedBase64;
-                    saveStateToLocalStorage();
-                    refreshAllCollectionViews();
-                    if (typeof renderWishlist === 'function') {
-                        renderWishlist(false);
+                    if (ps) {
+                        pushHistory();
+                        ps.imageUrl = resizedBase64;
+                        ps.customPhotoUrl = resizedBase64;
+                        saveStateToLocalStorage();
+                        refreshAllCollectionViews();
+                        if (typeof renderWishlist === 'function') {
+                            renderWishlist(false);
+                        }
+                        renderPowerSupplies();
+                        renderInspector(psId);
+                        if (typeof currentSupabaseUser !== 'undefined' && currentSupabaseUser && typeof uploadRigImageToStorage === 'function') {
+                            canvas.toBlob(async (blob) => {
+                                if (!blob) return;
+                                const cloudFile = new File([blob], (psId || 'power') + '.jpg', { type: 'image/jpeg' });
+                                const cloudUrl = await uploadRigImageToStorage(cloudFile, 'power');
+                                if (cloudUrl) {
+                                    ps.imageUrl = cloudUrl;
+                                    ps.customPhotoUrl = cloudUrl;
+                                    saveStateToLocalStorage();
+                                    refreshAllCollectionViews();
+                                    renderPowerSupplies();
+                                    if (activeInspectorId === psId) renderInspector(psId);
+                                }
+                            }, 'image/jpeg', 0.85);
+                        }
                     }
-                    renderPowerSupplies();
-                    renderInspector(psId);
-                }
             }
         };
         img.src = e.target.result;
@@ -19589,6 +19668,9 @@ window.onload = async () => {
     refreshAllCollectionViews();
     renderFavoriteBadges();
     renderSignalChain();
+    if (typeof initSupabaseAuth === 'function') {
+        await initSupabaseAuth();
+    }
 };
 
 
@@ -19935,11 +20017,6 @@ function toggleParallelPhase() {
     renderSignalChain();
     saveStateToLocalStorage();
 }
-
-function closeAddPsToChainModal() {
-  const m = document.getElementById('add-ps-to-chain-modal');
-  if (m) m.classList.add('hidden');
-}
 </script>
 
 <div id="tech-rider-modal" onclick="closeTechRiderModal()" class="hidden fixed inset-0 bg-[#121316]/90 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto font-sans cursor-pointer">
@@ -20026,5 +20103,497 @@ function closeAddPsToChainModal() {
         </div>
     </div>
 </div>
+<!-- AUTHENTICATION & CLOUD SYNC MODAL -->
+<div id="auth-modal" onclick="closeAuthModal()" class="hidden fixed inset-0 bg-[#121316]/90 backdrop-blur-md z-50 flex items-center justify-center p-4 font-sans cursor-pointer">
+    <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border-2 border-[#EAB308] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl relative text-white my-auto cursor-default">
+        <div class="flex items-center justify-between border-b border-[#2A2D36] pb-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-[#EAB308]/20 border border-[#EAB308]/40 flex items-center justify-center text-[#EAB308]">
+                    <i class="fa-solid fa-cloud text-sm"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono" data-i18n="auth_modal_title">Account & Cloud Sync</h3>
+                    <p class="text-[11px] text-[#9CA3AF]" data-i18n="auth_modal_subtitle">Sign in or create an account to sync your collection and chains in the cloud.</p>
+                </div>
+            </div>
+            <button onclick="closeAuthModal()" class="text-[#9CA3AF] hover:text-white text-sm w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[#121316] transition-all cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- LOGGED IN VIEW -->
+        <div id="auth-logged-in-view" class="hidden space-y-4">
+            <div class="bg-[#121316] border border-[#2A2D36] rounded-xl p-4 space-y-2">
+                <span class="text-[11px] font-mono text-[#9CA3AF] block" data-i18n="auth_connected_as">Connected as:</span>
+                <div id="auth-user-email" class="text-sm font-bold text-white font-mono truncate"></div>
+                <div class="flex items-center gap-2 pt-1">
+                    <span class="w-2 h-2 rounded-full bg-[#EAB308]"></span>
+                    <span id="auth-sync-status" class="text-xs font-mono text-[#EAB308]" data-i18n="auth_sync_status_synced">Cloud synced</span>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[#2A2D36]">
+                <button onclick="closeAuthModal()" class="px-4 py-2 bg-[#121316] hover:bg-[#2A2D36] text-[#9CA3AF] hover:text-white text-xs font-bold rounded-xl transition-all cursor-pointer" data-i18n="btn_close">Close</button>
+                <button onclick="signOutSupabase()" class="px-4 py-2 bg-[#F15A24] hover:bg-[#d94d1b] text-white text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_sign_out">Sign Out</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- LOGGED OUT VIEW (SIGN IN / SIGN UP) -->
+        <div id="auth-logged-out-view" class="space-y-4">
+            <div class="grid grid-cols-2 gap-2 bg-[#121316] p-1 rounded-xl border border-[#2A2D36]">
+                <button id="auth-tab-signin" onclick="setAuthTab('SIGNIN')" class="py-2 text-xs font-bold rounded-lg transition-all bg-[#EAB308] text-[#121316] cursor-pointer" data-i18n="auth_tab_signin">Sign In</button>
+                <button id="auth-tab-signup" onclick="setAuthTab('SIGNUP')" class="py-2 text-xs font-semibold rounded-lg transition-all text-[#9CA3AF] hover:text-white cursor-pointer" data-i18n="auth_tab_signup">Create Account</button>
+            </div>
+
+            <form onsubmit="submitAuthForm(event)" class="space-y-3">
+                <div>
+                    <label class="text-[11px] font-mono text-[#9CA3AF] block mb-1 font-bold" data-i18n="auth_lbl_email">Email</label>
+                    <input type="email" id="auth-email-input" required placeholder="you@email.com" class="w-full bg-[#121316] text-white border border-[#2A2D36] focus:border-[#EAB308] rounded-xl px-3 py-2 text-xs font-mono focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-[11px] font-mono text-[#9CA3AF] block mb-1 font-bold" data-i18n="auth_lbl_password">Password</label>
+                    <input type="password" id="auth-password-input" required minlength="6" placeholder="••••••" class="w-full bg-[#121316] text-white border border-[#2A2D36] focus:border-[#EAB308] rounded-xl px-3 py-2 text-xs font-mono focus:outline-none">
+                </div>
+                <div id="auth-feedback-msg" class="hidden text-xs font-mono p-2.5 rounded-xl border"></div>
+                <div class="flex justify-end gap-2 pt-2 border-t border-[#2A2D36]">
+                    <button type="button" onclick="closeAuthModal()" class="px-4 py-2 bg-[#121316] hover:bg-[#2A2D36] text-[#9CA3AF] hover:text-white text-xs font-bold rounded-xl transition-all cursor-pointer" data-i18n="btn_cancel">Cancel</button>
+                    <button type="submit" id="auth-submit-btn" class="px-5 py-2 bg-[#EAB308] hover:bg-[#CA8A04] text-[#121316] text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer">Sign In</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- LOCAL BACKUP SECTION (ALWAYS VISIBLE) -->
+        <div class="pt-3 border-t border-[#2A2D36] space-y-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-[#6B7280] block" data-i18n="auth_backup_section_title">Local Backup (.json)</span>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="exportFullBackup()" title="Export Backup / Exportar backup" class="justify-center items-center bg-[#121316] hover:bg-[#20232B] text-[#9CA3AF] hover:text-white border border-[#2A2D36] hover:border-[#EAB308]/50 px-3 py-2 rounded-xl font-semibold flex gap-1.5 text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-download text-[#EAB308] shrink-0"></i> <span data-i18n="btn_export_backup">Export Backup</span>
+                </button>
+                <label title="Load Backup / Cargar backup" class="justify-center items-center bg-[#121316] hover:bg-[#20232B] text-[#9CA3AF] hover:text-white border border-[#2A2D36] hover:border-[#EAB308]/50 px-3 py-2 rounded-xl font-semibold flex gap-1.5 text-xs whitespace-nowrap cursor-pointer transition-all active:scale-95">
+                    <i class="fa-solid fa-upload text-[#EAB308] shrink-0"></i> <span data-i18n="btn_import_backup">Load Backup</span>
+                    <input type="file" id="import-file-input" accept=".json" onchange="importFullBackup(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- SUPABASE AUTHENTICATION & CLOUD PERSISTENCE (public.rig_state & rig-images) ---
+const SUPABASE_URL = 'https://ejqrftfzldzaknfdeuoc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_YC6I3qCa549tjW7ycIRjZA_fPjJuR31';
+const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+    : null;
+let currentSupabaseUser = null;
+let cloudSyncTimer = null;
+let isHydratingFromCloud = false;
+let currentAuthMode = 'SIGNIN';
+
+function buildRigPayload() {
+    return {
+        version: "3.0",
+        timestamp: new Date().toISOString(),
+        currentChainIds,
+        chainSlotModes,
+        currentChainArchitecture,
+        chainSlotRoutes,
+        parallelMixRatio,
+        parallelPhaseInverted,
+        currentPowerAssignments,
+        currentChainPowerSupplyIds,
+        favoriteChains,
+        pedalDatabase,
+        powerSuppliesDatabase,
+        wishlistDatabase
+    };
+}
+
+function hasLocalRigData() {
+    const hasChain = Array.isArray(currentChainIds) && currentChainIds.some(id => id && id !== 'EMPTY');
+    return (pedalDatabase && pedalDatabase.length > 0)
+        || (powerSuppliesDatabase && powerSuppliesDatabase.length > 0)
+        || (wishlistDatabase && wishlistDatabase.length > 0)
+        || (favoriteChains && favoriteChains.length > 0)
+        || hasChain;
+}
+
+function applyRigPayload(parsed) {
+    if (!parsed || typeof parsed !== 'object') return;
+    isHydratingFromCloud = true;
+    try {
+        currentBrandFilter = 'ALL';
+        currentCategoryFilter = 'ALL';
+        collectionSearchQuery = '';
+        const searchInput = document.getElementById('collection-search-input') || document.getElementById('search-collection-input');
+        if (searchInput) searchInput.value = '';
+
+        currentChainIds = [];
+        chainSlotModes = {};
+        chainSlotRoutes = {};
+        currentPowerAssignments = {};
+        currentChainPowerSupplyIds = [];
+        favoriteChains = [];
+        pedalDatabase.length = 0;
+        powerSuppliesDatabase.length = 0;
+        wishlistDatabase.length = 0;
+        activeInspectorId = null;
+
+        let pedalArr = parsed.pedalDatabase || parsed.pedal_db || parsed.pedals || parsed.collectionPedals;
+        if (typeof pedalArr === 'string') { try { pedalArr = JSON.parse(pedalArr); } catch(err){} }
+        if (Array.isArray(pedalArr)) {
+            pedalArr.forEach(p => {
+                if (p && typeof p === 'object') {
+                    normalizePedalData(p);
+                    const fb = typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' ? DEFAULT_PEDALS_FALLBACK.find(f => f.id === p.id || (f.brand === p.brand && f.name === p.name)) : null;
+                    if (fb) {
+                        if (!p.imageUrl && fb.imageUrl) p.imageUrl = fb.imageUrl;
+                        if (!p.manualUrl && fb.manualUrl) p.manualUrl = fb.manualUrl;
+                    }
+                    pedalDatabase.push(p);
+                }
+            });
+        }
+
+        let powerArr = parsed.powerSuppliesDatabase || parsed.power_db || parsed.powerSupplies || parsed.power_supplies;
+        if (typeof powerArr === 'string') { try { powerArr = JSON.parse(powerArr); } catch(err){} }
+        if (Array.isArray(powerArr)) {
+            powerArr.forEach(ps => {
+                if (ps && typeof ps === 'object') {
+                    const fb = typeof DEFAULT_POWER_SUPPLIES_FALLBACK !== 'undefined' ? DEFAULT_POWER_SUPPLIES_FALLBACK.find(f => f.id === ps.id || (f.brand === ps.brand && f.model === ps.model)) : null;
+                    if (fb) {
+                        if (!ps.imageUrl && fb.imageUrl) ps.imageUrl = fb.imageUrl;
+                        if (!ps.manualUrl && fb.manualUrl) ps.manualUrl = fb.manualUrl;
+                    }
+                    powerSuppliesDatabase.push(ps);
+                }
+            });
+        }
+
+        let wishArr = parsed.wishlistDatabase || parsed.wishlist || parsed.wishlist_db;
+        if (typeof wishArr === 'string') { try { wishArr = JSON.parse(wishArr); } catch(err){} }
+        if (Array.isArray(wishArr)) {
+            wishArr.forEach(w => {
+                if (w && typeof w === 'object') {
+                    normalizePedalData(w);
+                    const fb = typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' ? DEFAULT_PEDALS_FALLBACK.find(f => f.id === w.id || (f.brand === w.brand && f.name === w.name)) : null;
+                    if (fb) {
+                        if (!w.imageUrl && fb.imageUrl) w.imageUrl = fb.imageUrl;
+                        if (!w.manualUrl && fb.manualUrl) w.manualUrl = fb.manualUrl;
+                    }
+                    wishlistDatabase.push(w);
+                }
+            });
+        }
+
+        let chainArr = parsed.currentChainIds || parsed.current_chain || parsed.activeChain;
+        if (typeof chainArr === 'string') { try { chainArr = JSON.parse(chainArr); } catch(err){} }
+        if (Array.isArray(chainArr)) currentChainIds = chainArr;
+
+        let modesObj = parsed.chainSlotModes || parsed.chain_modes;
+        if (typeof modesObj === 'string') { try { modesObj = JSON.parse(modesObj); } catch(err){} }
+        if (modesObj && typeof modesObj === 'object') chainSlotModes = modesObj;
+
+        let powerAssignObj = parsed.currentPowerAssignments || parsed.current_power_assignments;
+        if (typeof powerAssignObj === 'string') { try { powerAssignObj = JSON.parse(powerAssignObj); } catch(err){} }
+        if (powerAssignObj && typeof powerAssignObj === 'object') currentPowerAssignments = powerAssignObj;
+
+        let chainPsArr = parsed.currentChainPowerSupplyIds || parsed.current_chain_power_supplies;
+        if (typeof chainPsArr === 'string') { try { chainPsArr = JSON.parse(chainPsArr); } catch(err){} }
+        if (Array.isArray(chainPsArr)) currentChainPowerSupplyIds = chainPsArr;
+
+        let favArr = parsed.favoriteChains || parsed.rig_favorites;
+        if (typeof favArr === 'string') { try { favArr = JSON.parse(favArr); } catch(err){} }
+        if (Array.isArray(favArr)) favoriteChains = favArr;
+
+        if (parsed.chainSlotRoutes) {
+            let routesObj = parsed.chainSlotRoutes;
+            if (typeof routesObj === 'string') { try { routesObj = JSON.parse(routesObj); } catch(err){} }
+            if (routesObj && typeof routesObj === 'object') chainSlotRoutes = routesObj;
+        }
+        if (parsed.currentChainArchitecture) currentChainArchitecture = parsed.currentChainArchitecture;
+        if (parsed.parallelMixRatio !== undefined) parallelMixRatio = Number(parsed.parallelMixRatio) || 50;
+        if (parsed.parallelPhaseInverted !== undefined) parallelPhaseInverted = !!parsed.parallelPhaseInverted;
+
+        syncSavedItemsWithMasterCatalog();
+        saveStateToLocalStorage();
+
+        renderFavoriteBadges();
+        renderBrandFilters();
+        renderCategoryFilters();
+        refreshAllCollectionViews();
+        renderSignalChain();
+        if (typeof renderDashboardStats === 'function') renderDashboardStats();
+        if (typeof renderChainPowerSupplies === 'function') renderChainPowerSupplies();
+        if (typeof renderEnergySummaryTable === 'function') renderEnergySummaryTable();
+        if (typeof checkGlobalElectricalSafety === 'function') checkGlobalElectricalSafety();
+        if (typeof switchTab === 'function') switchTab(activeTab);
+
+        if (currentChainIds.length > 0 && currentChainIds[0] && currentChainIds[0] !== 'EMPTY') {
+            inspectPedal(currentChainIds[0]);
+        } else if (pedalDatabase.length > 0) {
+            inspectPedal(pedalDatabase[0].id);
+        } else if (powerSuppliesDatabase.length > 0) {
+            inspectPowerSupply(powerSuppliesDatabase[0].id);
+        } else {
+            renderInspector(null);
+        }
+    } finally {
+        isHydratingFromCloud = false;
+    }
+}
+
+async function loadRigStateFromCloud(userId) {
+    if (!supabaseClient || !userId) return null;
+    const { data, error } = await supabaseClient
+        .from('rig_state')
+        .select('payload, updated_at')
+        .eq('user_id', userId)
+        .maybeSingle();
+    if (error) {
+        console.warn('Error leyendo rig_state:', error.message);
+        return null;
+    }
+    return data?.payload || null;
+}
+
+async function saveRigStateToCloudNow() {
+    if (!supabaseClient || !currentSupabaseUser) return;
+    const statusEl = document.getElementById('auth-sync-status');
+    if (statusEl) statusEl.textContent = t('auth_sync_status_syncing', 'Syncing...');
+    const payload = buildRigPayload();
+    const { error } = await supabaseClient
+        .from('rig_state')
+        .upsert(
+            {
+                user_id: currentSupabaseUser.id,
+                payload,
+                updated_at: new Date().toISOString()
+            },
+            { onConflict: 'user_id' }
+        );
+    if (error) {
+        console.warn('Error guardando rig_state:', error.message);
+    } else if (statusEl) {
+        statusEl.textContent = t('auth_sync_status_synced', 'Cloud synced');
+    }
+}
+
+function scheduleCloudSave(payloadBuilderFn) {
+    if (!supabaseClient || !currentSupabaseUser) return;
+    const statusEl = document.getElementById('auth-sync-status');
+    if (statusEl) statusEl.textContent = t('auth_sync_status_syncing', 'Syncing...');
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(async () => {
+        const payload = typeof payloadBuilderFn === 'function' ? payloadBuilderFn() : null;
+        if (!payload) return;
+        const { error } = await supabaseClient
+            .from('rig_state')
+            .upsert(
+                {
+                    user_id: currentSupabaseUser.id,
+                    payload,
+                    updated_at: new Date().toISOString()
+                },
+                { onConflict: 'user_id' }
+            );
+        if (error) {
+            console.warn('Error guardando rig_state:', error.message);
+        } else {
+            const stEl = document.getElementById('auth-sync-status');
+            if (stEl) stEl.textContent = t('auth_sync_status_synced', 'Cloud synced');
+        }
+    }, 400);
+}
+
+async function uploadRigImageToStorage(file, folder = 'pedals') {
+    if (!supabaseClient || !currentSupabaseUser || !file) return null;
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const filePath = `${currentSupabaseUser.id}/${folder}/${Date.now()}.${ext || 'jpg'}`;
+    const { error: uploadError } = await supabaseClient.storage
+        .from('rig-images')
+        .upload(filePath, file, { upsert: true });
+    if (uploadError) {
+        console.warn('Error subiendo imagen a rig-images:', uploadError.message);
+        return null;
+    }
+    const { data } = supabaseClient.storage.from('rig-images').getPublicUrl(filePath);
+    return data?.publicUrl || null;
+}
+
+function updateAuthUI() {
+    const headerBtn = document.getElementById('btn-auth-header');
+    const headerIcon = document.getElementById('auth-header-icon');
+    const headerDot = document.getElementById('auth-header-dot');
+    const headerLabel = document.getElementById('auth-header-label');
+    const loggedInView = document.getElementById('auth-logged-in-view');
+    const loggedOutView = document.getElementById('auth-logged-out-view');
+    const userEmailEl = document.getElementById('auth-user-email');
+
+    if (currentSupabaseUser) {
+        if (headerBtn) {
+            headerBtn.className = 'flex-1 sm:flex-none justify-center items-center bg-[#1C1E24] hover:bg-[#20232B] text-[#E5E7EB] hover:text-white border border-[#2A2D36] hover:border-[#EAB308]/50 px-3 py-1.5 rounded-lg font-semibold flex gap-2 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full';
+        }
+        if (headerIcon) headerIcon.classList.add('hidden');
+        if (headerDot) headerDot.classList.remove('hidden');
+        if (headerLabel) headerLabel.textContent = currentSupabaseUser.email || 'Account';
+        if (loggedInView) loggedInView.classList.remove('hidden');
+        if (loggedOutView) loggedOutView.classList.add('hidden');
+        if (userEmailEl) userEmailEl.textContent = currentSupabaseUser.email || '';
+    } else {
+        if (headerBtn) {
+            headerBtn.className = 'flex-1 sm:flex-none justify-center items-center bg-[#EAB308] hover:bg-[#CA8A04] text-[#121316] border border-[#EAB308] px-3 py-1.5 rounded-lg font-bold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full shadow-sm';
+        }
+        if (headerIcon) headerIcon.classList.remove('hidden');
+        if (headerDot) headerDot.classList.add('hidden');
+        if (headerLabel) headerLabel.textContent = t('btn_sign_in', 'Sign In');
+        if (loggedInView) loggedInView.classList.add('hidden');
+        if (loggedOutView) loggedOutView.classList.remove('hidden');
+    }
+    setAuthTab(currentAuthMode);
+}
+
+function openAuthModal() {
+    const modal = document.getElementById('auth-modal');
+    const feedback = document.getElementById('auth-feedback-msg');
+    if (feedback) {
+        feedback.classList.add('hidden');
+        feedback.textContent = '';
+    }
+    updateAuthUI();
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeAuthModal() {
+    const modal = document.getElementById('auth-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function setAuthTab(mode) {
+    currentAuthMode = mode === 'SIGNUP' ? 'SIGNUP' : 'SIGNIN';
+    const tabIn = document.getElementById('auth-tab-signin');
+    const tabUp = document.getElementById('auth-tab-signup');
+    const submitBtn = document.getElementById('auth-submit-btn');
+    const activeCls = 'py-2 text-xs font-bold rounded-lg transition-all bg-[#EAB308] text-[#121316] cursor-pointer';
+    const inactiveCls = 'py-2 text-xs font-semibold rounded-lg transition-all text-[#9CA3AF] hover:text-white cursor-pointer';
+
+    if (tabIn) tabIn.className = currentAuthMode === 'SIGNIN' ? activeCls : inactiveCls;
+    if (tabUp) tabUp.className = currentAuthMode === 'SIGNUP' ? activeCls : inactiveCls;
+    if (submitBtn) {
+        submitBtn.textContent = currentAuthMode === 'SIGNIN'
+            ? t('auth_btn_signin_submit', 'Sign In')
+            : t('auth_btn_signup_submit', 'Create Account');
+    }
+}
+
+function showAuthFeedback(msg, isError = false) {
+    const el = document.getElementById('auth-feedback-msg');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = isError
+        ? 'text-xs font-mono p-2.5 rounded-xl border bg-[#F15A24]/15 border-[#F15A24]/40 text-[#F15A24]'
+        : 'text-xs font-mono p-2.5 rounded-xl border bg-[#EAB308]/15 border-[#EAB308]/40 text-[#EAB308]';
+    el.classList.remove('hidden');
+}
+
+async function submitAuthForm(e) {
+    e.preventDefault();
+    if (!supabaseClient) {
+        showAuthFeedback('Supabase SDK not loaded', true);
+        return;
+    }
+    const email = (document.getElementById('auth-email-input')?.value || '').trim();
+    const password = document.getElementById('auth-password-input')?.value || '';
+    if (!email || !password) {
+        showAuthFeedback(t('auth_err_empty', 'Please enter your email and password.'), true);
+        return;
+    }
+
+    const submitBtn = document.getElementById('auth-submit-btn');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+        if (currentAuthMode === 'SIGNIN') {
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
+                showAuthFeedback(error.message, true);
+            } else {
+                showAuthFeedback(t('auth_msg_signin_ok', 'Signed in successfully!'), false);
+                setTimeout(() => closeAuthModal(), 500);
+            }
+        } else {
+            const { data, error } = await supabaseClient.auth.signUp({ email, password });
+            if (error) {
+                showAuthFeedback(error.message, true);
+            } else if (data?.session) {
+                showAuthFeedback(t('auth_msg_signup_ok', 'Account created! Your rig is now syncing to the cloud.'), false);
+                setTimeout(() => closeAuthModal(), 600);
+            } else {
+                showAuthFeedback(t('auth_msg_signup_confirm', 'Account created! Check your email to confirm your account.'), false);
+            }
+        }
+    } finally {
+        if (submitBtn) submitBtn.disabled = false;
+    }
+}
+
+async function signOutSupabase() {
+    if (!supabaseClient) return;
+    await supabaseClient.auth.signOut();
+    currentSupabaseUser = null;
+    updateAuthUI();
+    showAuthFeedback(t('auth_msg_signout_ok', 'Signed out. Local mode active.'), false);
+}
+
+let lastHandledUserId = null;
+
+async function handleSupabaseSession(session) {
+    const user = session?.user || null;
+    currentSupabaseUser = user;
+    updateAuthUI();
+
+    if (!user) {
+        lastHandledUserId = null;
+        return;
+    }
+
+    if (lastHandledUserId === user.id) return;
+    lastHandledUserId = user.id;
+
+    const cloudPayload = await loadRigStateFromCloud(user.id);
+    if (cloudPayload && typeof cloudPayload === 'object') {
+        applyRigPayload(cloudPayload);
+    } else if (hasLocalRigData()) {
+        await saveRigStateToCloudNow();
+    }
+}
+
+async function initSupabaseAuth() {
+    if (!supabaseClient) {
+        updateAuthUI();
+        return;
+    }
+    try {
+        const { data } = await supabaseClient.auth.getSession();
+        if (data?.session) {
+            await handleSupabaseSession(data.session);
+        } else {
+            updateAuthUI();
+        }
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+            handleSupabaseSession(session);
+        });
+    } catch (err) {
+        console.warn('Supabase init error:', err);
+        updateAuthUI();
+    }
+}
+
+function closeAddPsToChainModal() {
+  const m = document.getElementById('add-ps-to-chain-modal');
+  if (m) m.classList.add('hidden');
+}
+</script>
 </body>
 </html>
