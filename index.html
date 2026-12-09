@@ -1212,7 +1212,9 @@ var i18n = {
         auth_msg_signin_ok: "Signed in successfully!",
         auth_msg_signout_ok: "Signed out. Local mode active.",
         auth_connected_as: "Connected as:",
-        auth_backup_section_title: "Local Backup (.json)"
+        auth_backup_section_title: "Local Backup (.json)",
+        btn_got_it: "Got it",
+        auth_msg_signup_toast: "Account created successfully!"
     },
     es: {
         modal_new_chain_title: "NUEVA CADENA",
@@ -1421,7 +1423,9 @@ var i18n = {
         auth_msg_signin_ok: "¡Sesión iniciada con éxito!",
         auth_msg_signout_ok: "Sesión cerrada. Modo local activo.",
         auth_connected_as: "Conectado como:",
-        auth_backup_section_title: "Respaldo Local (.json)"
+        auth_backup_section_title: "Respaldo Local (.json)",
+        btn_got_it: "Entendido",
+        auth_msg_signup_toast: "¡Cuenta creada con éxito!"
     }
 };function t(key, defaultVal = '') {
     if (typeof i18n !== 'undefined' && i18n[currentLang] && i18n[currentLang][key]) {
@@ -4769,7 +4773,7 @@ function executeSaveCustomEquipment() {
         const manual = document.getElementById('cem-manual-url').value.trim();
 
         if (!brand || !model) {
-            alert(currentLang === 'en' ? 'Please fill in Brand and Model.' : 'Por favor completá la Marca y el Modelo del pedal.');
+            showMprAlertModal(currentLang === 'en' ? 'Please fill in Brand and Model.' : 'Por favor completá la Marca y el Modelo del pedal.');
             return;
         }
 
@@ -4837,7 +4841,7 @@ function executeSaveCustomEquipment() {
         const manual = document.getElementById('cem-manual-url') ? document.getElementById('cem-manual-url').value.trim() : '';
 
         if (!brand || !model) {
-            alert(currentLang === 'en' ? 'Please fill in Brand and Model.' : 'Por favor completá la Marca y el Modelo de la fuente.');
+            showMprAlertModal(currentLang === 'en' ? 'Please fill in Brand and Model.' : 'Por favor completá la Marca y el Modelo de la fuente.');
             return;
         }
 
@@ -4867,7 +4871,7 @@ function executeSaveCustomEquipment() {
     saveStateToLocalStorage();
     closeCustomEquipmentModal();
     refreshAllCollectionViews();
-    alert(currentLang === 'en' ? 'Custom equipment saved successfully!' : '¡Equipo personalizado guardado con éxito!');
+    showMprToast(currentLang === 'en' ? 'Custom equipment saved successfully!' : '¡Equipo personalizado guardado con éxito!');
 }
 
 // --- MASTER CATALOG MODAL JS ---
@@ -5081,9 +5085,9 @@ function addFactoryPedalToCollection(id) {
         pedalDatabase.push(copy);
         saveStateToLocalStorage();
         refreshAllCollectionViews();
-        alert(`${currentLang === "en" ? item.name + " added to your collection!" : "¡" + item.name + " agregado a tu colección!"}`);
+        showMprToast(`${currentLang === "en" ? item.name + " added to your collection!" : "¡" + item.name + " agregado a tu colección!"}`);
     } else {
-        alert(currentLang === 'en' ? 'This pedal is already in your collection.' : 'Este pedal ya se encuentra en tu colección.');
+        showMprAlertModal(currentLang === 'en' ? 'This pedal is already in your collection.' : 'Este pedal ya se encuentra en tu colección.');
     }
 }
 
@@ -5098,9 +5102,9 @@ function addMasterPedalToWishlist(id) {
         wishlistDatabase.push(copy);
         saveStateToLocalStorage();
         refreshAllCollectionViews();
-        alert(currentLang === "en" ? `${item.name} added to your wishlist!` : `¡${item.name} agregado a tu wishlist!`);
+        showMprToast(currentLang === "en" ? `${item.name} added to your wishlist!` : `¡${item.name} agregado a tu wishlist!`);
     } else {
-        alert(currentLang === 'en' ? 'This pedal is already in your wishlist.' : 'Este pedal ya está en tu wishlist.');
+        showMprAlertModal(currentLang === 'en' ? 'This pedal is already in your wishlist.' : 'Este pedal ya está en tu wishlist.');
     }
 }
 
@@ -16294,7 +16298,7 @@ function saveItemNotes(type, id) {
     }
 
     saveStateToLocalStorage();
-    alert(currentLang === 'en' ? 'Notes saved successfully!' : '¡Notas guardadas correctamente!');
+    showMprToast(currentLang === 'en' ? 'Notes saved successfully!' : '¡Notas guardadas correctamente!');
 }
 
 
@@ -16310,11 +16314,11 @@ function openEditManualModal(targetType, id) {
                  targetType === 'WISHLIST' ? wishlistDatabase.find(p => p.id === id) :
                  powerSuppliesDatabase.find(p => p.id === id);
     if (targetType === 'POWER' && isFactoryPowerSupply(item)) {
-        alert('El manual de esta fuente de catálogo es fijo y no se puede modificar.');
+        showMprAlertModal('El manual de esta fuente de catálogo es fijo y no se puede modificar.');
         return;
     }
     if ((targetType === 'PEDAL' || targetType === 'WISHLIST') && isFactoryPedal(item)) {
-        alert('El manual de este pedal de catálogo es fijo y no se puede modificar.');
+        showMprAlertModal('El manual de este pedal de catálogo es fijo y no se puede modificar.');
         return;
     }
     currentManualEditTarget = { targetType, id };
@@ -16845,7 +16849,7 @@ function addFactoryPowerSupplyToWishlist(presetType) {
 
     const exists = wishlistDatabase.some(w => w.id === item.id || (w.name && item.name && w.name.toLowerCase() === item.name.toLowerCase()));
     if (exists) {
-        alert(currentLang === 'en' ? 'This power supply is already in your wishlist.' : 'Esta fuente ya está en tu wishlist.');
+        showMprAlertModal(currentLang === 'en' ? 'This power supply is already in your wishlist.' : 'Esta fuente ya está en tu wishlist.');
         return;
     }
 
@@ -16858,7 +16862,7 @@ function addFactoryPowerSupplyToWishlist(presetType) {
     saveStateToLocalStorage();
     refreshAllCollectionViews();
     renderDashboardStats();
-    alert(currentLang === 'en' ? `${item.name} added to your wishlist!` : `¡${item.name} agregada a tu wishlist!`);
+    showMprToast(currentLang === 'en' ? `${item.name} added to your wishlist!` : `¡${item.name} agregada a tu wishlist!`);
 }
 
 function addFactoryPowerSupplyToCollection(presetType) {
@@ -16884,7 +16888,7 @@ function addFactoryPowerSupplyToCollection(presetType) {
         powerSuppliesDatabase.push(newPs);
         saveStateToLocalStorage();
         refreshAllCollectionViews();
-        alert(`${currentLang === "en" ? newPs.name + " added to your collection!" : "¡" + newPs.name + " agregada a tu colección!"}`);
+        showMprToast(`${currentLang === "en" ? newPs.name + " added to your collection!" : "¡" + newPs.name + " agregada a tu colección!"}`);
     }
 }
 
@@ -19023,7 +19027,7 @@ function toggleSaveFavTag(tag) {
         selectedSaveFavTags = selectedSaveFavTags.filter(t => t !== tag);
     } else {
         if (selectedSaveFavTags.length >= 4) {
-            alert(currentLang === 'en' ? 'You can select up to 4 musical styles per preset.' : 'Puedes seleccionar como máximo 4 estilos musicales por preset.');
+            showMprAlertModal(currentLang === 'en' ? 'You can select up to 4 musical styles per preset.' : 'Puedes seleccionar como máximo 4 estilos musicales por preset.');
             return;
         }
         selectedSaveFavTags.push(tag);
@@ -19039,7 +19043,7 @@ function openSaveFavoriteModal() {
         let msg = currentLang === 'en' ? "⚠️ Cannot save chain:\n\n" : "⚠️ No se puede guardar la cadena:\n\n";
         if (activePedals.length < 2) msg += currentLang === 'en' ? "• You must include at least 2 pedals in your chain.\n" : "• Debes incorporar al menos 2 pedales en tu cadena.\n";
         if (activePowers.length < 1) msg += currentLang === 'en' ? "• You must add at least 1 power supply.\n" : "• Debes agregar al menos 1 fuente de alimentación.\n";
-        alert(msg);
+        showMprAlertModal(msg);
         return;
     }
 
@@ -19472,12 +19476,12 @@ function importFullBackup(event) {
 
             // 7. Non-blocking alert so browser repaints DOM BEFORE modal alert interrupts thread
             setTimeout(() => {
-                alert(currentLang === 'en' ? 'Full backup loaded successfully!' : '¡Respaldo completo cargado con éxito!');
+                showMprToast(currentLang === 'en' ? 'Full backup loaded successfully!' : '¡Respaldo completo cargado con éxito!');
             }, 50);
 
         } catch (err) {
             console.error("Backup import error:", err);
-            alert(currentLang === 'en' ? 'Error processing JSON backup file.' : 'Error al procesar el archivo JSON de respaldo.');
+            showMprAlertModal(currentLang === 'en' ? 'Error processing JSON backup file.' : 'Error al procesar el archivo JSON de respaldo.');
         }
     };
     reader.readAsText(file);
@@ -19737,7 +19741,7 @@ function exportChainToPDF() {
     });
 
     if (activeSlots.length === 0) {
-        alert(currentLang === 'en' ? "⚠️ No pedals in active chain to export." : "⚠️ No hay pedales en la cadena activa para exportar.");
+        showMprAlertModal(currentLang === 'en' ? "⚠️ No pedals in active chain to export." : "⚠️ No hay pedales en la cadena activa para exportar.");
         return;
     }
 
@@ -19915,7 +19919,7 @@ function exportChainToExcel() {
     });
 
     if (activeSlots.length === 0) {
-        alert(currentLang === 'en' ? "⚠️ No pedals in active chain to export." : "⚠️ No hay pedales en la cadena activa para exportar.");
+        showMprAlertModal(currentLang === 'en' ? "⚠️ No pedals in active chain to export." : "⚠️ No hay pedales en la cadena activa para exportar.");
         return;
     }
 
@@ -20527,8 +20531,8 @@ async function submitAuthForm(e) {
             if (error) {
                 showAuthFeedback(error.message, true);
             } else if (data?.session) {
-                showAuthFeedback(t('auth_msg_signup_ok', 'Account created! Your rig is now syncing to the cloud.'), false);
-                setTimeout(() => closeAuthModal(), 600);
+                closeAuthModal();
+                showMprToast(t('auth_msg_signup_toast', 'Account created successfully!'));
             } else {
                 showAuthFeedback(t('auth_msg_signup_confirm', 'Account created! Check your email to confirm your account.'), false);
             }
@@ -20588,6 +20592,84 @@ async function initSupabaseAuth() {
         console.warn('Supabase init error:', err);
         updateAuthUI();
     }
+}
+</script>
+
+<!-- CYAN TOAST NOTIFICATION CONTAINER (BOTTOM RIGHT) -->
+<div id="mpr-toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] sm:w-auto pointer-events-none font-sans"></div>
+
+<!-- YELLOW WARNING / ERROR MODAL -->
+<div id="mpr-alert-modal" onclick="closeMprAlertModal()" class="hidden fixed inset-0 bg-[#121316]/85 backdrop-blur-sm z-[110] flex items-center justify-center p-4 font-sans cursor-pointer">
+    <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border-2 border-[#EAB308] rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl relative text-white my-auto cursor-default">
+        <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#EAB308]/20 border border-[#EAB308]/40 flex items-center justify-center text-[#EAB308] shrink-0 mt-0.5">
+                <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+            </div>
+            <div class="flex-1 min-w-0 pt-0.5">
+                <p id="mpr-alert-modal-msg" class="text-xs sm:text-sm text-white leading-relaxed whitespace-pre-line font-sans"></p>
+            </div>
+        </div>
+        <div class="flex justify-end pt-2 border-t border-[#2A2D36]">
+            <button id="mpr-alert-modal-btn" onclick="closeMprAlertModal()" class="px-4 py-2 bg-[#EAB308] hover:bg-[#CA8A04] text-[#121316] text-xs font-bold rounded-xl transition-all shadow-md cursor-pointer active:scale-95">Got it</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function showMprToast(message, duration = 3500) {
+    const container = document.getElementById('mpr-toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = 'pointer-events-auto bg-[#1C1E24] border border-[#00A8CC] rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3 text-white text-xs sm:text-sm font-sans transition-all duration-300 opacity-0 translate-y-2';
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'w-7 h-7 rounded-lg bg-[#00A8CC]/20 border border-[#00A8CC]/40 flex items-center justify-center text-[#00A8CC] shrink-0';
+    iconWrap.innerHTML = '<i class="fa-solid fa-circle-check text-xs"></i>';
+
+    const msgEl = document.createElement('span');
+    msgEl.className = 'flex-1 leading-snug font-medium';
+    msgEl.textContent = message;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'text-[#9CA3AF] hover:text-white p-1 rounded-lg hover:bg-[#121316] transition-all shrink-0 cursor-pointer';
+    closeBtn.innerHTML = '<i class="fa-solid fa-xmark text-xs"></i>';
+
+    const dismiss = () => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 250);
+    };
+    closeBtn.onclick = dismiss;
+
+    toast.appendChild(iconWrap);
+    toast.appendChild(msgEl);
+    toast.appendChild(closeBtn);
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+    });
+
+    if (duration > 0) {
+        setTimeout(dismiss, duration);
+    }
+}
+
+function showMprAlertModal(message) {
+    const modal = document.getElementById('mpr-alert-modal');
+    const msgEl = document.getElementById('mpr-alert-modal-msg');
+    const btnEl = document.getElementById('mpr-alert-modal-btn');
+    if (!modal || !msgEl) return;
+    msgEl.textContent = message;
+    if (btnEl) {
+        btnEl.textContent = (typeof currentLang !== 'undefined' && currentLang === 'es') ? 'Entendido' : 'Got it';
+    }
+    modal.classList.remove('hidden');
+}
+
+function closeMprAlertModal() {
+    const modal = document.getElementById('mpr-alert-modal');
+    if (modal) modal.classList.add('hidden');
 }
 
 function closeAddPsToChainModal() {
