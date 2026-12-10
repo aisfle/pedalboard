@@ -811,7 +811,7 @@
 
         <div id="fav-form-new" class="space-y-2">
             <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_preset_chain_name">Preset / Chain Name *</span></label>
-            <input type="text" id="fav-name-input" placeholder="e.g. Wet-Dry Shoegaze Preset" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#F15A24]">
+            <input type="text" id="fav-name-input" data-i18n-ph="ph_fav_name" placeholder="e.g. My studio pedalboard" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#F15A24]">
         </div>
 
         <div id="fav-form-overwrite" class="space-y-2 hidden">
@@ -831,7 +831,7 @@
             <button onclick="closeSaveFavoriteModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#9CA3AF] hover:text-[#FFFFFF] bg-[#121316] hover:bg-[#20232B] transition-all cursor-pointer">
                 <span data-i18n="btn_cancel">Cancel</span>
             </button>
-            <button onclick="executeSaveFavorite()" class="px-4 py-2 rounded-xl text-xs font-bold text-[#FFFFFF] bg-[#F15A24] hover:bg-[#d44d1b] transition-all shadow-md flex items-center gap-2 cursor-pointer active:scale-95">
+            <button id="btn-save-fav-submit" onclick="executeSaveFavorite()" class="px-4 py-2 rounded-xl text-xs font-bold text-[#FFFFFF] bg-[#F15A24] hover:bg-[#d44d1b] transition-all shadow-md flex items-center gap-2 cursor-pointer active:scale-95">
                 <i class="fa-solid fa-bookmark"></i> <span data-i18n="btn_save_preset">Save Preset</span>
             </button>
         </div>
@@ -1006,7 +1006,7 @@ var currentLang = 'en';
 
 var i18n = {
     en: {
-        modal_new_chain_title: "NEW CHAIN",
+        modal_new_chain_title: "New Chain",
         modal_new_chain_subtitle: "Choose signal routing architecture",
         arch_series_title: "Series Chain",
         arch_series_badge: "Linear",
@@ -1214,10 +1214,16 @@ var i18n = {
         auth_connected_as: "Connected as:",
         auth_backup_section_title: "Local Backup (.json)",
         btn_got_it: "Got it",
-        auth_msg_signup_toast: "Account created successfully!"
+        auth_msg_signup_toast: "Account created successfully!",
+        modal_save_preset_title: "Save Favorite Chain / Preset",
+        lbl_overwrite_existing: "Overwrite Existing",
+        lbl_preset_chain_name: "Preset / Chain Name *",
+        ph_fav_name: "e.g. My studio pedalboard",
+        lbl_select_chain_replace: "Select chain to replace *",
+        lbl_musical_styles: "Musical styles (1 to 4 optional):"
     },
     es: {
-        modal_new_chain_title: "NUEVA CADENA",
+        modal_new_chain_title: "Nueva cadena",
         modal_new_chain_subtitle: "Elegí el tipo de arquitectura de ruteo",
         arch_series_title: "Cadena en serie",
         arch_series_badge: "Lineal",
@@ -1425,7 +1431,13 @@ var i18n = {
         auth_connected_as: "Conectado como:",
         auth_backup_section_title: "Respaldo Local (.json)",
         btn_got_it: "Entendido",
-        auth_msg_signup_toast: "¡Cuenta creada con éxito!"
+        auth_msg_signup_toast: "¡Cuenta creada con éxito!",
+        modal_save_preset_title: "Guardar cadena favorita / Preset",
+        lbl_overwrite_existing: "Sobrescribir existente",
+        lbl_preset_chain_name: "Nombre del preset / cadena *",
+        ph_fav_name: "ej. Mi pedalboard de estudio",
+        lbl_select_chain_replace: "Seleccioná la cadena a reemplazar *",
+        lbl_musical_styles: "Estilos musicales (1 a 4 opcional):"
     }
 };function t(key, defaultVal = '') {
     if (typeof i18n !== 'undefined' && i18n[currentLang] && i18n[currentLang][key]) {
@@ -19080,15 +19092,18 @@ function setSaveFavMode(mode) {
     const tabOverwrite = document.getElementById('tab-mode-overwrite');
     const formNew = document.getElementById('fav-form-new');
     const formOverwrite = document.getElementById('fav-form-overwrite');
+    const btnSave = document.getElementById('btn-save-fav-submit');
     if (mode === 'NEW') {
         tabNew.className = "py-2 rounded-lg bg-[#F15A24] text-[#FFFFFF] font-bold transition-all";
         tabOverwrite.className = "py-2 rounded-lg text-[#9CA3AF] hover:text-[#FFFFFF] transition-all";
+        if (btnSave) btnSave.className = "px-4 py-2 rounded-xl text-xs font-bold text-[#FFFFFF] bg-[#F15A24] hover:bg-[#d44d1b] transition-all shadow-md flex items-center gap-2 cursor-pointer active:scale-95";
         formNew.classList.remove('hidden');
         formOverwrite.classList.add('hidden');
         selectedSaveFavTags = [];
     } else {
-        tabOverwrite.className = "py-2 rounded-lg bg-[#F15A24] text-[#FFFFFF] font-bold transition-all";
+        tabOverwrite.className = "py-2 rounded-lg bg-[#00A8CC] text-[#FFFFFF] font-bold transition-all";
         tabNew.className = "py-2 rounded-lg text-[#9CA3AF] hover:text-[#FFFFFF] transition-all";
+        if (btnSave) btnSave.className = "px-4 py-2 rounded-xl text-xs font-bold text-[#FFFFFF] bg-[#00A8CC] hover:bg-[#008fae] transition-all shadow-md flex items-center gap-2 cursor-pointer active:scale-95";
         formOverwrite.classList.remove('hidden');
         formNew.classList.add('hidden');
         onOverwriteSelectChange();
