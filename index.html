@@ -5430,6 +5430,7 @@ let favoriteChains = JSON.parse(localStorage.getItem('rig_favorites')) || [];
 let currentSaveMode = 'NEW';
 let pedalToDeleteId = null;
 let presetToDeleteIndex = null;
+let presetToRenameIndex = null;
 let powerToDeleteId = null;
 let draggedIndex = null;
 let activeInspectorId = null;
@@ -19205,7 +19206,47 @@ function filterPresetsByTag(tag) {
 
 function confirmDeleteFavorite(index, e) {
     if (e && e.stopPropagation) e.stopPropagation();
+    presetToRenameIndex = null;
     presetToDeleteIndex = index;
+    renderFavoriteBadges();
+}
+
+function startRenameFavorite(index, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    presetToDeleteIndex = null;
+    presetToRenameIndex = (presetToRenameIndex === index) ? null : index;
+    renderFavoriteBadges();
+    if (presetToRenameIndex !== null) {
+        setTimeout(() => {
+            const inp = document.getElementById('preset-rename-input-' + presetToRenameIndex);
+            if (inp) {
+                inp.focus();
+                inp.select();
+            }
+        }, 0);
+    }
+}
+
+function saveRenameFavorite(index, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const inp = document.getElementById('preset-rename-input-' + index);
+    if (!inp || !favoriteChains[index]) return;
+    const newName = inp.value.trim();
+    if (!newName) {
+        showMprAlert(currentLang === 'en' ? 'Please enter a valid preset name.' : 'Por favor ingresá un nombre válido para el preset.');
+        return;
+    }
+    pushHistory();
+    favoriteChains[index].name = newName;
+    saveStateToLocalStorage();
+    presetToRenameIndex = null;
+    renderFavoriteBadges();
+    if (typeof renderDashboardStats === 'function') renderDashboardStats();
+}
+
+function cancelRenameFavorite(e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    presetToRenameIndex = null;
     renderFavoriteBadges();
 }
 
@@ -19280,11 +19321,28 @@ function renderFavoriteBadges() {
             </div>
         ` : '';
 
+        const isRenaming = presetToRenameIndex === i;
+        const safeFavName = String(fav.name || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const renameBoxHtml = isRenaming ? `
+                <div onclick="event.stopPropagation()" class="pt-1.5 flex items-center gap-1.5">
+                    <input type="text" id="preset-rename-input-${i}" value="${safeFavName}" class="flex-1 min-w-0 bg-[#1C1E24] text-white border border-[#2A2D36] focus:border-[#F15A24] rounded-lg px-2 py-1 text-xs font-mono focus:outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();saveRenameFavorite(${i}, event);}else if(event.key==='Escape'){event.preventDefault();cancelRenameFavorite(event);}">
+                    <button onclick="saveRenameFavorite(${i}, event)" class="px-2.5 py-1 bg-[#F15A24] hover:bg-[#d94d1b] text-white font-bold rounded-lg text-xs font-mono transition-all cursor-pointer shadow-sm shrink-0">
+                        ${currentLang === 'en' ? 'Save' : 'Guardar'}
+                    </button>
+                    <button onclick="cancelRenameFavorite(event)" title="${currentLang === 'en' ? 'Cancel' : 'Cancelar'}" class="px-2 py-1 bg-[#1C1E24] hover:bg-[#20232B] text-[#9CA3AF] hover:text-white border border-[#2A2D36] rounded-lg text-xs font-mono transition-all cursor-pointer shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+        ` : '';
+
         return `
-            <div onclick="loadFavorite(${i})" class="bg-[#121316] hover:bg-[#20232B] text-[#FFFFFF] border border-[#2A2D36] hover:border-[#F15A24]/50 p-3 rounded-xl text-xs font-mono flex flex-col justify-between gap-1.5 cursor-pointer transition-all shrink-0 group min-w-[210px] shadow-sm">
+            <div onclick="if(presetToRenameIndex !== ${i}) loadFavorite(${i})" class="bg-[#121316] hover:bg-[#20232B] text-[#FFFFFF] border ${isRenaming ? 'border-[#F15A24]' : 'border-[#2A2D36] hover:border-[#F15A24]/50'} p-3 rounded-xl text-xs font-mono flex flex-col justify-between gap-1.5 cursor-pointer transition-all shrink-0 group min-w-[210px] shadow-sm">
                 <div class="flex items-center justify-between gap-2">
                     <span class="font-bold text-xs text-[#FFFFFF] group-hover:text-[#F15A24] transition-colors">${fav.name}</span>
                     <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="startRenameFavorite(${i}, event)" title="${currentLang === 'en' ? 'Rename preset' : 'Renombrar preset'}" class="${isRenaming ? 'text-[#F15A24]' : 'text-[#9CA3AF] hover:text-[#F15A24]'} text-xs p-0.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
                         <button onclick="duplicateFavorite(${i}, event)" title="${currentLang === 'en' ? 'Duplicate preset 100%' : 'Duplicar preset al 100%'}" class="text-[#9CA3AF] hover:text-[#00A8CC] text-xs p-0.5 transition-colors cursor-pointer">
                             <i class="fa-solid fa-copy"></i>
                         </button>
@@ -19293,6 +19351,7 @@ function renderFavoriteBadges() {
                         </button>
                     </div>
                 </div>
+                ${renameBoxHtml}
                 <div class="text-[10px] text-[#9CA3AF]">
                     ${count} ${currentLang === "en" ? (count === 1 ? "pedal" : "pedals") : "pedales"} • <span class="text-[#00A8CC]">${ma} mA</span>
                 </div>
