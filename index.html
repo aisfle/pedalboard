@@ -20523,8 +20523,8 @@ async function submitAuthForm(e) {
             if (error) {
                 showAuthFeedback(error.message, true);
             } else {
-                showAuthFeedback(t('auth_msg_signin_ok', 'Signed in successfully!'), false);
-                setTimeout(() => closeAuthModal(), 500);
+                closeAuthModal();
+                showMprToast(t('auth_msg_signin_ok', 'Signed in successfully!'));
             }
         } else {
             const { data, error } = await supabaseClient.auth.signUp({ email, password });
@@ -20547,7 +20547,8 @@ async function signOutSupabase() {
     await supabaseClient.auth.signOut();
     currentSupabaseUser = null;
     updateAuthUI();
-    showAuthFeedback(t('auth_msg_signout_ok', 'Signed out. Local mode active.'), false);
+    closeAuthModal();
+    showMprToast(t('auth_msg_signout_ok', 'Signed out. Local mode active.'));
 }
 
 let lastHandledUserId = null;
