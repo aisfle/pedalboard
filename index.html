@@ -103,7 +103,7 @@
         }
    </style>
 </head>
-<body class="bg-[#121316] text-[#FFFFFF] font-sans antialiased h-screen flex flex-col overflow-hidden">
+<body class="bg-[#121316] text-[#FFFFFF] font-sans antialiased min-h-screen lg:h-screen flex flex-col lg:overflow-hidden">
 
 <header class="bg-[#1C1E24] border-b border-[#2A2D36] px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 z-20 shrink-0">
     <!-- LEFT BLOCK: LOGO & NAVIGATION -->
@@ -180,7 +180,7 @@
     </div>
 </header>
 
-<div id="main-layout-wrapper" class="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden w-full">
+<div id="main-layout-wrapper" class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden w-full">
     <!-- LEFT MAIN CONTAINER FOR SWITCHABLE VIEWS -->
     <main class="w-full shrink-0 lg:shrink lg:flex-1 lg:min-w-0 lg:overflow-y-auto p-4 sm:p-6 space-y-6">
 
@@ -1220,7 +1220,10 @@ var i18n = {
         lbl_preset_chain_name: "Preset / Chain Name *",
         ph_fav_name: "e.g. My studio pedalboard",
         lbl_select_chain_replace: "Select chain to replace *",
-        lbl_musical_styles: "Musical styles (1 to 4 optional):"
+        lbl_musical_styles: "Musical styles (1 to 4 optional):",
+        auth_sync_status_error: "Sync error (session expired)",
+        auth_err_session_expired: "Your session expired and changes could not be saved to the cloud.\n\nPlease sign out and sign back in to avoid losing your changes.",
+        auth_err_sync_generic: "Could not save changes to the cloud. Check your connection or try signing in again."
     },
     es: {
         modal_new_chain_title: "Nueva cadena",
@@ -1437,7 +1440,10 @@ var i18n = {
         lbl_preset_chain_name: "Nombre del preset / cadena *",
         ph_fav_name: "ej. Mi pedalboard de estudio",
         lbl_select_chain_replace: "Seleccioná la cadena a reemplazar *",
-        lbl_musical_styles: "Estilos musicales (1 a 4 opcional):"
+        lbl_musical_styles: "Estilos musicales (1 a 4 opcional):",
+        auth_sync_status_error: "Error de sincronización (sesión vencida)",
+        auth_err_session_expired: "Tu sesión venció y los cambios no se pudieron guardar en la nube.\n\nPor favor cerrá sesión y volvé a iniciar sesión para no perder tus cambios.",
+        auth_err_sync_generic: "No se pudieron guardar los cambios en la nube. Revisá tu conexión o volvé a iniciar sesión."
     }
 };function t(key, defaultVal = '') {
     if (typeof i18n !== 'undefined' && i18n[currentLang] && i18n[currentLang][key]) {
@@ -1618,7 +1624,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente europea con transformador toroidal y 8 salidas aisladas conmutables individualmente entre 9V y 12V.",
     "manualUrl": "https://drive.google.com/file/d/1IFY8BZpCEueGRRKja2IzXnyR5lm85UiT/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/carl-martin-pro-power-v2.jpg",
-    "priceUsd": 165.0,
+    "priceUsd": 165,
     "isFactory": true,
     "specOutEn": "8 isolated outputs (6x 9V/12V DC @ 150mA + 2x 9V/12V DC @ 350mA)",
     "detailsEn": "European toroidal-transformer power supply featuring 8 isolated outputs individually switchable between 9V and 12V."
@@ -1660,7 +1666,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Expansor modular ultra-delgado con 4 salidas aisladas de 660mA configurables y alimentación vía DC o USB-C.",
     "manualUrl": "https://drive.google.com/file/d/1HqH4BCfFGW3Ys03Jg7tnou7_ZHaVFER4/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-4.jpg",
-    "priceUsd": 159.0,
+    "priceUsd": 159,
     "isFactory": true,
     "specOutEn": "4 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
     "detailsEn": "Ultra-slim modular expander with 4 configurable 660mA isolated outputs powered via DC or USB-C."
@@ -1720,7 +1726,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente ultra-delgada de perfil bajo con 7 salidas aisladas de 660mA conmutables en 9V, 12V, 15V y 18V.",
     "manualUrl": "https://drive.google.com/file/d/1bNQdb0uVlinNduIwsSNwwIpqTlxQ8YmM/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-7.jpg",
-    "priceUsd": 289.0,
+    "priceUsd": 289,
     "isFactory": true,
     "specOutEn": "7 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
     "detailsEn": "Ultra-low-profile power supply with 7 isolated 660mA outputs switchable between 9V, 12V, 15V, and 18V."
@@ -1786,7 +1792,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Expansión de 8 salidas aisladas de 660mA multi-voltaje diseñada para conectarse al puerto de 24V del CIOKS 7.",
     "manualUrl": "https://drive.google.com/file/d/1pA0oTyP3xv2oJvXFU0yRhWDuduQxtCw3/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-8.jpg",
-    "priceUsd": 199.0,
+    "priceUsd": 199,
     "isFactory": true,
     "specOutEn": "8 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each, requires 24V DC)",
     "detailsEn": "8-outlet multi-voltage 660mA isolated expansion unit designed to connect to the 24V port of the CIOKS 7."
@@ -1834,7 +1840,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente compacta de perfil bajo con conexión directa a red y 5 salidas aisladas de 660mA multi-voltaje.",
     "manualUrl": "https://drive.google.com/file/d/1M-EzU2dYU0tkhbEdbnzieLxrdXJdnCm8/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/cioks-sol.jpg",
-    "priceUsd": 219.0,
+    "priceUsd": 219,
     "isFactory": true,
     "specOutEn": "5 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
     "detailsEn": "Compact low-profile mains-powered unit featuring 5 multi-voltage 660mA isolated outputs."
@@ -1894,7 +1900,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente ultra-delgada de alto rendimiento con 7 salidas aisladas de 660mA multi-voltaje fabricada por CIOKS.",
     "manualUrl": "https://drive.google.com/file/d/1fBu-WUEEPyeuNhLoOVoB_fiuskHUh6Wx/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/eventide-powermax.jpg",
-    "priceUsd": 289.0,
+    "priceUsd": 289,
     "isFactory": true,
     "specOutEn": "7 configurable isolated outputs (9V/12V/15V/18V DC @ 660mA each)",
     "detailsEn": "High-performance ultra-slim power supply with 7 multi-voltage 660mA isolated outputs engineered by CIOKS."
@@ -1984,7 +1990,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente profesional de gran capacidad con 12 salidas aisladas de 500mA, puertos USB de carga y salida IEC Thru.",
     "manualUrl": "https://drive.google.com/file/d/1COwcBLcbBz8Onh5DHESmO2B_qtUguYOS/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/fender-lvl12.jpg",
-    "priceUsd": 330.0,
+    "priceUsd": 330,
     "isFactory": true,
     "specOutEn": "12 isolated outputs (10x 9V DC @ 500mA + 2x switchable 9V/12V/18V DC @ 500mA)",
     "detailsEn": "High-capacity professional power supply with 12 isolated 500mA outputs, USB charging ports, and IEC Thru."
@@ -2032,7 +2038,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente compacta aislada de 5 salidas de 500mA con chasis de aluminio anodizado de bajo ruido.",
     "manualUrl": "https://drive.google.com/file/d/1bQawLoCBfby0FfYH2AfzjVubQWD6kvjc/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/fender-lvl5.jpg",
-    "priceUsd": 160.0,
+    "priceUsd": 160,
     "isFactory": true,
     "specOutEn": "5 isolated 9V DC outputs @ 500mA each",
     "detailsEn": "Compact 5-outlet 500mA isolated power supply housed in a low-noise anodized aluminum chassis."
@@ -2098,7 +2104,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente profesional aislada de 8 salidas con chasis de aluminio anodizado y puerto USB-A/C de carga.",
     "manualUrl": "https://drive.google.com/file/d/1asCSOZf_IcTGCTXnLOkK3XZkl7SAAX48/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/fender-lvl8.jpg",
-    "priceUsd": 260.0,
+    "priceUsd": 260,
     "isFactory": true,
     "specOutEn": "8 isolated outputs (6x 9V DC @ 500mA + 2x switchable 9V/12V/18V DC @ 500mA)",
     "detailsEn": "Professional 8-outlet isolated power supply with anodized aluminum chassis and USB-A/C charging ports."
@@ -2176,7 +2182,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada de 10 salidas de 350mA con filtrado avanzado libre de zumbidos e interferencia electromagnética.",
     "manualUrl": "https://drive.google.com/file/d/1LVcK3w80RRXQing1LP0yuEU4i1dN0MVJ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/friedman-power-grid-10.jpg",
-    "priceUsd": 230.0,
+    "priceUsd": 230,
     "isFactory": true,
     "specOutEn": "10 isolated 9V DC outputs @ 350mA each",
     "detailsEn": "10-outlet 350mA isolated power supply with advanced filtering free of hum and electromagnetic interference."
@@ -2266,7 +2272,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente modular aislada de 12 salidas silenciosas con 3 canales conmutables de alto voltaje y corriente.",
     "manualUrl": "https://drive.google.com/file/d/1ybldVfYgYGom4qHcg77T3yf54zavMl5w/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/harley-benton-iso12.jpg",
-    "priceUsd": 98.0,
+    "priceUsd": 98,
     "isFactory": true,
     "specOutEn": "12 isolated outputs (9x 9V DC @ 300mA + 3x switchable 9V/12V/18V DC @ 500mA)",
     "detailsEn": "Modular 12-outlet quiet isolated power supply featuring 3 high-current switchable multi-voltage channels."
@@ -2332,7 +2338,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente portátil con batería interna recargable de litio, 8 salidas DC reguladas y puerto USB de carga.",
     "manualUrl": "https://drive.google.com/file/d/1w0VfpIzL8B8Fz9kpzP7XPBUn72_Ck1ks/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/joyo-jp05.jpg",
-    "priceUsd": 79.0,
+    "priceUsd": 79,
     "isFactory": true,
     "specOutEn": "8 outputs (4x 9V @ 100mA, 3x 9V @ 500mA, 1x selectable 9V/12V/18V @ 100mA)",
     "detailsEn": "Portable power supply with built-in rechargeable lithium battery, 8 regulated DC outputs, and USB charging port."
@@ -2410,7 +2416,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente compacta y liviana con 10 salidas aisladas independientes y diales de voltaje SAG variable.",
     "manualUrl": "https://drive.google.com/file/d/1VU_C4favW_M5Bt-31DMLl8n-rTp2f2Nj/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/mxr-brick-m237.jpg",
-    "priceUsd": 106.0,
+    "priceUsd": 106,
     "isFactory": true,
     "specOutEn": "10 isolated outputs (2x 9V @ 100mA, 2x 9V @ 300mA, 2x 9V @ 450mA, 2x 18V @ 250mA, 2x SAG 6V–15V @ 250mA)",
     "detailsEn": "Compact, lightweight power supply with 10 independent isolated outputs and variable SAG voltage dials."
@@ -2458,7 +2464,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada ultra-compacta de 5 salidas silenciosas con capacidad para alimentar pedales digitales de alto consumo.",
     "manualUrl": "https://drive.google.com/file/d/135i9a4ZXtWe_aTan04o_dIg7DiCF5H-K/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/mxr-isobrick-mini.jpg",
-    "priceUsd": 106.0,
+    "priceUsd": 106,
     "isFactory": true,
     "specOutEn": "5 isolated outputs (4x 9V DC @ 300mA + 1x switchable 9V/18V DC @ 800mA)",
     "detailsEn": "Ultra-compact 5-outlet quiet isolated power supply capable of powering high-draw digital pedals."
@@ -2506,7 +2512,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente ligera de 5 salidas aisladas de 500mA con tecnología de conmutación multietapa y expandible vía 24V Thru.",
     "manualUrl": "https://drive.google.com/file/d/1JXOZwg2T_iapFLTY8KsKnUPwNpv-6CGx/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-ojai.jpg",
-    "priceUsd": 169.0,
+    "priceUsd": 169,
     "isFactory": true,
     "specOutEn": "5 ultra-high-current isolated outputs (5x 9V DC @ 500mA + 24V Thru port)",
     "detailsEn": "Lightweight 5-outlet 500mA isolated power supply with multi-stage switching and 24V Thru expansion."
@@ -2554,7 +2560,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Módulo ultra-plano de 5 salidas aisladas de 500mA con doble salida conmutable de alto voltaje y expansión 24V.",
     "manualUrl": "https://drive.google.com/file/d/1UdZv4l5yAENSgr9lwuKHhMLpUqwPDT5T/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-ojai-r30.jpg",
-    "priceUsd": 189.0,
+    "priceUsd": 189,
     "isFactory": true,
     "specOutEn": "5 ultra-low-profile isolated outputs (3x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA + 24V Thru)",
     "detailsEn": "Ultra-flat 5-outlet 500mA isolated expansion module with dual switchable high-voltage outputs and 24V Thru."
@@ -2626,7 +2632,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "La fuente aislada de mayor potencia y bajo ruido para pedales digitales, expandible mediante módulos Ojai.",
     "manualUrl": "https://drive.google.com/file/d/1Xje78LJCpNbaLhIo5xi31_7iJezh0n-E/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-zuma.jpg",
-    "priceUsd": 279.0,
+    "priceUsd": 279,
     "isFactory": true,
     "specOutEn": "9 isolated outputs (7x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA)",
     "detailsEn": "High-power, ultra-low-noise 9-outlet isolated supply for digital pedals, expandable via Ojai modules."
@@ -2674,7 +2680,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente de perfil ultra-plano con 5 salidas aisladas de 500mA ideal para pedalboards bajos y expandible vía 24V.",
     "manualUrl": "https://drive.google.com/file/d/1aa5WH_XKpR2Vb2tNURViDcBhx1Ckzyvx/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/strymon-zuma-r300.jpg",
-    "priceUsd": 199.0,
+    "priceUsd": 199,
     "isFactory": true,
     "specOutEn": "5 ultra-low-profile isolated outputs (4x 9V DC @ 500mA + 1x selectable 9V/12V/18V DC @ 500mA + 24V Thru)",
     "detailsEn": "Ultra-low-profile 5-outlet 500mA isolated power supply ideal for flat pedalboards, expandable via 24V."
@@ -2764,7 +2770,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "La fuente más versátil con 12 salidas aisladas que incluyen voltajes DC, AC y potenciómetro SAG de simulación de batería gastada.",
     "manualUrl": "https://drive.google.com/file/d/1ncNqA8Q3AUUbLgH8LB1SXKbkubgYArWD/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/truetone-cs12.jpg",
-    "priceUsd": 230.0,
+    "priceUsd": 230,
     "isFactory": true,
     "specOutEn": "12 isolated outputs (2x 18V @ 100mA, 4x 9V/12V @ 200mA, 1x 9V/9VAC @ 800mA, 4x 9V @ 100mA, 1x variable SAG)",
     "detailsEn": "Versatile 12-outlet isolated power supply featuring DC, AC outputs, and a variable SAG battery-drain control."
@@ -2818,7 +2824,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada de chasis ultra-delgado con tecnología de conmutación silenciosa para pedalboards compactos.",
     "manualUrl": "https://drive.google.com/file/d/12PNV9oc-g4nEC8ZmFndcVp85zKJJLWoH/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/truetone-cs6.jpg",
-    "priceUsd": 150.0,
+    "priceUsd": 150,
     "isFactory": true,
     "specOutEn": "6 low-profile isolated outputs (2x 9V @ 500mA, 2x 9V/12V @ 200mA, 2x 9V/18V @ 100mA)",
     "detailsEn": "Ultra-slim isolated power supply with quiet switching technology built for compact pedalboards."
@@ -2878,7 +2884,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada de tecnología de conmutación 1 SPOT limpia, silenciosa y altamente eficiente de 7 salidas.",
     "manualUrl": "https://drive.google.com/file/d/1b4oTRJ-lywMNqxeeauXcoYl3EOqv5LKF/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/truetone-cs7.jpg",
-    "priceUsd": 170.0,
+    "priceUsd": 170,
     "isFactory": true,
     "specOutEn": "7 isolated outputs (1x 18V @ 100mA, 2x 9V/12V @ 200mA, 2x 9V DC @ 500mA, 2x 9V/12V @ 200mA)",
     "detailsEn": "Clean, silent, and highly efficient 7-outlet isolated power supply powered by 1 SPOT switching technology."
@@ -2968,9 +2974,9 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente analógica de gran escala con doble transformador toroidal, salidas de alta corriente y controles SAG.",
     "manualUrl": "https://drive.google.com/file/d/113jaf04cvBFWM3aibB2qCLof2iXNvUQU/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-mondo.jpg",
-    "priceUsd": 300.0,
+    "priceUsd": 300,
     "isFactory": true,
-    "specOutEn": "12 isolated outputs with dual toroidal transformers (6x 9V @ 400mA, 4x 9V/12V @ 100mA, 2x 9V @ 100mA con SAG 4V–9V)",
+    "specOutEn": "12 isolated outputs with dual toroidal transformers (6x 9V @ 400mA, 4x 9V/12V @ 100mA, 2x 9V @ 100mA with SAG 4V–9V)",
     "detailsEn": "Large-scale analog power supply with dual toroidal transformers, high-current outputs, and SAG controls."
   },
   {
@@ -3034,9 +3040,9 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "El estándar de la industria con transformador toroidal y salidas aisladas puras de audiofilo sin interferencias.",
     "manualUrl": "https://drive.google.com/file/d/1ddOU0izoOoqTe40UEosqhKJO4RmVmzY4/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-pp2plus.jpg",
-    "priceUsd": 200.0,
+    "priceUsd": 200,
     "isFactory": true,
-    "specOutEn": "8 isolated outputs (4x 9V/12V @ 100mA, 2x 9V/12V @ 250mA, 2x 9V @ 100mA con SAG 4V–9V)",
+    "specOutEn": "8 isolated outputs (4x 9V/12V @ 100mA, 2x 9V/12V @ 250mA, 2x 9V @ 100mA with SAG 4V–9V)",
     "detailsEn": "Industry-standard toroidal-transformer power supply delivering pure audiophile isolated power free of hum."
   },
   {
@@ -3124,7 +3130,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente analógica ultra-ligera de la serie 3 con 12 salidas aisladas de 500mA e integrador de expansión X-LINK.",
     "manualUrl": "https://drive.google.com/file/d/1iilVTdpm18qoDkhagp_tFjf_1z6M2PQp/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-pp3plus.jpg",
-    "priceUsd": 280.0,
+    "priceUsd": 280,
     "isFactory": true,
     "specOutEn": "12 high-current isolated outputs (10x 9V DC @ 500mA + 2x switchable 9V/12V DC @ 500mA)",
     "detailsEn": "Ultra-lightweight Series 3 analog supply with 12 isolated 500mA outputs and X-LINK expansion ports."
@@ -3166,7 +3172,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Expansor aislado ultra-compacto de 4 salidas de 500mA libre de ruido para pedales digitales exigentes.",
     "manualUrl": "https://drive.google.com/file/d/1TxRDxx1ZqngZyEH1r12bPbEjS3W5Tfgb/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-x4.jpg",
-    "priceUsd": 130.0,
+    "priceUsd": 130,
     "isFactory": true,
     "specOutEn": "4 isolated 9V DC outputs @ 500mA each",
     "detailsEn": "Ultra-compact, noise-free 4-outlet 500mA isolated expander engineered for demanding digital pedals."
@@ -3232,7 +3238,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente aislada ultra-silenciosa de 8 salidas de 500mA utilizable de forma independiente o vía expansión X-LINK.",
     "manualUrl": "https://drive.google.com/file/d/1aeO5yl106EH048dBqMtrXRxMJ7voZ8D6/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/voodoo-x8.jpg",
-    "priceUsd": 200.0,
+    "priceUsd": 200,
     "isFactory": true,
     "specOutEn": "8 isolated 9V DC outputs @ 500mA each",
     "detailsEn": "Ultra-quiet 8-outlet 500mA isolated power supply usable standalone or via X-LINK expansion."
@@ -3340,7 +3346,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente modular delgada de 15 salidas aisladas de 500mA con doble salida de voltaje seleccionable y puerto de expansión.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-15.jpg",
-    "priceUsd": 330.0,
+    "priceUsd": 330,
     "isFactory": true,
     "specOutEn": "15 independent isolated outputs (13x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA)",
     "detailsEn": "Slim modular 15-outlet 500mA isolated power supply with dual selectable voltage outputs and expansion port."
@@ -3490,7 +3496,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "La solución definitiva para pedalboards masivos con 22 salidas aisladas de 500mA y doble puerto de expansión de 24V.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-22.jpg",
-    "priceUsd": 400.0,
+    "priceUsd": 400,
     "isFactory": true,
     "specOutEn": "22 independent isolated outputs (20x 9V DC @ 500mA + 2x selectable 9V/12V/18V DC @ 500mA)",
     "detailsEn": "Ultimate solution for massive pedalboards with 22 isolated 500mA outputs and dual 24V expansion ports."
@@ -3538,7 +3544,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente moderna ultra-delgada de 5 salidas aisladas de 500mA con arquitectura modular expandible.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-5.jpg",
-    "priceUsd": 190.0,
+    "priceUsd": 190,
     "isFactory": true,
     "specOutEn": "5 isolated 9V DC outputs @ 500mA each (switchable to 12V/18V)",
     "detailsEn": "Modern ultra-slim 5-outlet 500mA isolated power supply with expandable modular architecture."
@@ -3604,7 +3610,7 @@ const DEFAULT_POWER_SUPPLIES_FALLBACK = [
     "details": "Fuente modular de 8 salidas aisladas de 500mA de diseño delgado para montaje bajo cualquier pedalboard.",
     "manualUrl": "https://drive.google.com/file/d/1dvApPzuL7bN3VnsB55VdEXxsUuwJKJTQ/view?usp=drive_link",
     "imageUrl": "assets/img/fuentes/walrus-canvas-8.jpg",
-    "priceUsd": 250.0,
+    "priceUsd": 250,
     "isFactory": true,
     "specOutEn": "8 isolated 9V DC outputs @ 500mA each (2x switchable 9V/12V/18V)",
     "detailsEn": "Slim modular 8-outlet 500mA isolated power supply designed to mount cleanly under any pedalboard."
@@ -3714,6 +3720,9 @@ function switchTab(tab) {
 
     const wrapper = document.getElementById('main-layout-wrapper');
     if (wrapper) wrapper.scrollTop = 0;
+    if (window.innerWidth < 1024) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 }
 
 // --- DYNAMIC SIDEBAR INSPECTOR (TEXTOS POR PESTAÑA) ---
@@ -20436,10 +20445,37 @@ async function loadRigStateFromCloud(userId) {
     return data?.payload || null;
 }
 
+let sessionExpiredAlertShown = false;
+
+function handleCloudSaveError(error) {
+    console.warn('Error guardando rig_state:', error?.message || error);
+    const isAuthError = error?.status === 401
+        || error?.code === '42501'
+        || /row-level security|jwt|unauthorized|expired|401/i.test(error?.message || '');
+    const statusEl = document.getElementById('auth-sync-status');
+    if (statusEl) {
+        statusEl.textContent = t('auth_sync_status_error', 'Sync error (session expired)');
+        statusEl.className = 'text-xs font-mono text-[#F15A24]';
+    }
+    if (!sessionExpiredAlertShown) {
+        sessionExpiredAlertShown = true;
+        if (typeof showMprAlertModal === 'function') {
+            showMprAlertModal(
+                isAuthError
+                    ? t('auth_err_session_expired', 'Your session expired and changes could not be saved to the cloud.\n\nPlease sign out and sign back in to avoid losing your changes.')
+                    : t('auth_err_sync_generic', 'Could not save changes to the cloud. Check your connection or try signing in again.')
+            );
+        }
+    }
+}
+
 async function saveRigStateToCloudNow() {
     if (!supabaseClient || !currentSupabaseUser) return;
     const statusEl = document.getElementById('auth-sync-status');
-    if (statusEl) statusEl.textContent = t('auth_sync_status_syncing', 'Syncing...');
+    if (statusEl) {
+        statusEl.textContent = t('auth_sync_status_syncing', 'Syncing...');
+        statusEl.className = 'text-xs font-mono text-[#EAB308]';
+    }
     const payload = buildRigPayload();
     const { error } = await supabaseClient
         .from('rig_state')
@@ -20452,16 +20488,23 @@ async function saveRigStateToCloudNow() {
             { onConflict: 'user_id' }
         );
     if (error) {
-        console.warn('Error guardando rig_state:', error.message);
-    } else if (statusEl) {
-        statusEl.textContent = t('auth_sync_status_synced', 'Cloud synced');
+        handleCloudSaveError(error);
+    } else {
+        sessionExpiredAlertShown = false;
+        if (statusEl) {
+            statusEl.textContent = t('auth_sync_status_synced', 'Cloud synced');
+            statusEl.className = 'text-xs font-mono text-[#EAB308]';
+        }
     }
 }
 
 function scheduleCloudSave(payloadBuilderFn) {
     if (!supabaseClient || !currentSupabaseUser) return;
     const statusEl = document.getElementById('auth-sync-status');
-    if (statusEl) statusEl.textContent = t('auth_sync_status_syncing', 'Syncing...');
+    if (statusEl) {
+        statusEl.textContent = t('auth_sync_status_syncing', 'Syncing...');
+        statusEl.className = 'text-xs font-mono text-[#EAB308]';
+    }
     clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(async () => {
         const payload = typeof payloadBuilderFn === 'function' ? payloadBuilderFn() : null;
@@ -20477,10 +20520,14 @@ function scheduleCloudSave(payloadBuilderFn) {
                 { onConflict: 'user_id' }
             );
         if (error) {
-            console.warn('Error guardando rig_state:', error.message);
+            handleCloudSaveError(error);
         } else {
+            sessionExpiredAlertShown = false;
             const stEl = document.getElementById('auth-sync-status');
-            if (stEl) stEl.textContent = t('auth_sync_status_synced', 'Cloud synced');
+            if (stEl) {
+                stEl.textContent = t('auth_sync_status_synced', 'Cloud synced');
+                stEl.className = 'text-xs font-mono text-[#EAB308]';
+            }
         }
     }, 400);
 }
@@ -20620,6 +20667,7 @@ async function signOutSupabase() {
     if (!supabaseClient) return;
     await supabaseClient.auth.signOut();
     currentSupabaseUser = null;
+    sessionExpiredAlertShown = false;
     updateAuthUI();
     closeAuthModal();
     showMprToast(t('auth_msg_signout_ok', 'Signed out. Local mode active.'));
@@ -20630,6 +20678,7 @@ let lastHandledUserId = null;
 async function handleSupabaseSession(session) {
     const user = session?.user || null;
     currentSupabaseUser = user;
+    if (user) sessionExpiredAlertShown = false;
     updateAuthUI();
 
     if (!user) {
