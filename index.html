@@ -5806,7 +5806,7 @@ function renderMasterCatalog() {
                 </div>
                 ${descHtml}
                 <div class="flex items-center gap-2 text-[10px] font-mono text-[#9CA3AF] mt-2 pt-1.5 border-t border-[#2A2D36]/50">
-                    <span>${pedal.voltage || '9V'}</span>
+                    <span>${(pedal.voltage && String(pedal.voltage).trim()) ? pedal.voltage : ""}</span>
                     <span>•</span>
                     <span>${pedal.isStereo ? 'Stereo I/O' : 'Mono I/O'}</span>
                 </div>
@@ -6198,7 +6198,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/AC-3_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ac3.jpg",
     "description": "Simulador acústico COSM con 4 modelos de guitarra acústica, reverb incorporada y salidas separadas para Line Out y Guitar Amp.",
@@ -6218,7 +6218,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/AD-10_eng04_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ad10.jpg",
     "description": "Preamplificador acústico de doble canal con Acoustic Resonance, compresor multibanda, doble filtro anti-acople, looper y salidas XLR.",
@@ -6238,7 +6238,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/AD-2_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ad2.jpg",
     "description": "Preamplificador para guitarra electroacústica con Acoustic Resonance, Ambience dedicada, filtro Notch anti-acople y Line Out.",
@@ -6258,7 +6258,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/AW-3_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-aw3.jpg",
     "description": "Auto-wah dinámico con entrada dedicada para bajo, modo Humanizer vocal, tap tempo y control por pedal de expresión.",
@@ -6278,7 +6278,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/BB-1X_M_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-bb1x.jpg",
     "description": "Preamplificador y drive MDP para bajo que preserva los graves fundamentales y ofrece salida balanceada Line Out TRS.",
@@ -6298,7 +6298,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/BC-1X_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-bc1x.jpg",
     "description": "Compresor multibanda inteligente MDP para bajo con medidor LED de reducción de ganancia de 16 segmentos y headroom de 18V interno.",
@@ -6318,7 +6318,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/BD-2_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-bd2.jpg",
     "description": "Overdrive clásico de respuesta dinámica tipo amplificador valvular, desde boost cálido hasta crunch con carácter.",
@@ -6344,6 +6344,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 187
   },
 {
@@ -6365,6 +6366,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 162
   },
 {
@@ -6386,6 +6388,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 187
   },
   {
@@ -6401,7 +6404,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/CE-20_OM.pdf",
     "imageUrl": "assets/img/pedales/boss-ce20.jpg",
     "description": "Chorus Twin Pedal COSM con 6 modos incluyendo CE-1, SDD-320 Dimension D, Rich y Bass Chorus, control Brilliance y 4 memorias.",
@@ -6427,6 +6430,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 242
   },
 {
@@ -6448,6 +6452,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 55,
     "maWithMargin": 71.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 164
   },
   {
@@ -6463,7 +6468,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/CEB-3_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ceb3.jpg",
     "description": "Chorus estéreo optimizado para bajo con filtro Low Filter para modular solo los agudos sin enturbiar las frecuencias graves.",
@@ -6489,6 +6494,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 55,
     "maWithMargin": 71.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 152
   },
 {
@@ -6510,6 +6516,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 90,
     "maWithMargin": 117,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 231
   },
   {
@@ -6525,7 +6532,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/CS-3_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-cs3.jpg",
     "description": "Compresor y sustainer clásico con controles dedicados de Level, Tone, Attack y Sustain para nivelar picos sin perder brillo.",
@@ -6545,7 +6552,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/DA-2_ejgfispd01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-da2.jpg",
     "description": "Distorsión adaptativa MDP que procesa cada registro del mástil por separado para mantener definición incluso en acordes complejos.",
@@ -6571,6 +6578,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 220
   },
   {
@@ -6586,7 +6594,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/DD-20_OM.pdf",
     "imageUrl": "assets/img/pedales/boss-dd20.jpg",
     "description": "Delay Twin Pedal con hasta 23 segundos de tiempo, 11 modos incluyendo Warp, Twist y Tape, pantalla LCD y 4 memorias.",
@@ -6612,6 +6620,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 225,
     "maWithMargin": 292.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 253
   },
 {
@@ -6633,6 +6642,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 154
   },
   {
@@ -6648,7 +6658,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/DD-500(B)_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-dd500.jpg",
     "description": "Workstation de delay estéreo a 32-bit/96kHz con 12 modos, ejecución dual simultánea, pantalla LCD gráfica, looper y MIDI completo.",
@@ -6674,6 +6684,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 160
   },
 {
@@ -6695,6 +6706,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 198
   },
   {
@@ -6710,7 +6722,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/DM-101_startup_guide_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-dm101.jpg",
     "description": "Delay analógico estéreo equipado con 8 chips BBD controlados digitalmente, 12 modos, modulación, tap tempo y 127 memorias MIDI.",
@@ -6736,6 +6748,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 35,
     "maWithMargin": 45.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 176
   },
   {
@@ -6751,7 +6764,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/DN-2_OM.pdf",
     "imageUrl": "assets/img/pedales/boss-dn2.jpg",
     "description": "Overdrive dinámico con tecnología Dyna Amp que transiciona de limpio cristalino a distorsión intensa según la fuerza de púa.",
@@ -6777,6 +6790,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 70
   },
   {
@@ -6792,7 +6806,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/DS-1W_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ds1w.jpg",
     "description": "Distorsión Waza Craft de dos etapas discretas con modo Standard clásico y modo Custom de mayor ganancia y medios.",
@@ -6818,6 +6832,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 175
   },
 {
@@ -6839,6 +6854,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 110
   },
 {
@@ -6860,6 +6876,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 170,
     "maWithMargin": 221,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 253
   },
   {
@@ -6875,7 +6892,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ES-5_e01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-es5-util.jpg",
     "description": "Switcher programable analógico de 5 bucles con orden de pedales reconfigurable, buffers conmutables, 200 memorias y MIDI.",
@@ -6895,7 +6912,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ES-8_e02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-es8-util.jpg",
     "description": "Switcher insignia de 8 bucles (7 mono + 1 estéreo) con ruteo paralelo, matriz de orden libre, 800 memorias y control MIDI/CTL.",
@@ -6915,7 +6932,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/FB-2_OM.pdf",
     "imageUrl": "assets/img/pedales/boss-fb2.jpg",
     "description": "Booster versátil de respuesta plana o realce de medios con generador de acople armónico natural al mantener presionado el pedal.",
@@ -6941,6 +6958,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 16,
     "maWithMargin": 20.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 187
   },
   {
@@ -6956,7 +6974,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/FZ-5_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-fz5.jpg",
     "description": "Fuzz impulsado por tecnología COSM recreando los circuitos clásicos Maestro FZ-1A, Fuzz Face y Octavia con control Boost.",
@@ -6982,6 +7000,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 131
   },
   {
@@ -6997,7 +7016,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GEB-7_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-geb7.jpg",
     "description": "Ecualizador gráfico de 7 bandas (50 Hz a 10 kHz) calibrado específicamente para el espectro de bajos de 4, 5 y 6 cuerdas.",
@@ -7017,7 +7036,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GT-1_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gt1.jpg",
     "description": "Multiefectos compacto y liviano con motor de sonido GT-100, 108 efectos, pedal de expresión integrado y alimentación por fuente o pilas AA.",
@@ -7037,7 +7056,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GT-100_e03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gt100.jpg",
     "description": "Procesador de doble pantalla LCD con modelado COSM avanzado, cadena dual de amplificadores/efectos, bucle Ext Loop y USB MIDI/Audio.",
@@ -7057,7 +7076,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "14V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GT-1000_eng08_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gt1000.jpg",
     "description": "Pedalera insignia de modelado AIRD a 32-bit/96kHz con 10 footswitches, pedal de expresión, salidas XLR, Bluetooth y bucle doble.",
@@ -7077,7 +7096,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GX-1_Reference_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gt1000core.jpg",
     "description": "Procesador de modelado AIRD y multiefectos a 32-bit/96kHz en formato pedalboard con 24 bloques simultáneos y doble send/return estéreo.",
@@ -7097,7 +7116,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GT-1B_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gt1b.jpg",
     "description": "Procesador multiefectos portátil para bajo con 90 efectos y preamps MDP, pedal de expresión integrado, looper de 32s y interfaz USB.",
@@ -7117,7 +7136,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "STEREO_TRS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GX-1_Reference_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gx1.jpg",
     "description": "Multiefectos ultraportátil de guitarra con tecnología AIRD, pantalla a color, 3 footswitches, pedal de expresión y Bluetooth.",
@@ -7137,7 +7156,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GX-10_Reference_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gx10.jpg",
     "description": "Multiefectos compacto con motor AIRD, pantalla táctil a color, 3 footswitches multifunción, pedal de expresión y bucle Send/Return.",
@@ -7157,7 +7176,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "14V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GX-100_guide_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gx100.jpg",
     "description": "Procesador de guitarra y bajo con amplificadores AIRD, pantalla táctil a color, 8 footswitches, pedal de expresión y 15 bloques simultáneos.",
@@ -7177,7 +7196,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "STEREO_TRS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/GX-1B_Reference_eng04_W.pdf",
     "imageUrl": "assets/img/pedales/boss-gx1b.jpg",
     "description": "Multiefectos ultraportátil dedicado a bajo con amplificadores y efectos AIRD optimizados, pantalla a color, expresión y Bluetooth.",
@@ -7203,6 +7222,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 187
   },
 {
@@ -7224,6 +7244,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 160,
     "maWithMargin": 208,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 220
   },
   {
@@ -7239,7 +7260,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/IR-200_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ir200.jpg",
     "description": "Modelador de amplificadores y cargador doble de respuestas a impulsos (IR) estéreo a 32-bit/96kHz con bucle FX estéreo, ecualizadores y USB.",
@@ -7259,7 +7280,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/JB-2_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-jb2.jpg",
     "description": "Colaboración entre Boss y JHS Pedals que combina el BD-2 Blues Driver y el Angry Charlie con 6 modos de ruteo serie/paralelo.",
@@ -7279,7 +7300,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/LMB-3_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-lmb3.jpg",
     "description": "Limitador y realzador de armónicos diseñado específicamente para bajo eléctrico con control de Ratio y Threshold.",
@@ -7305,6 +7326,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 141
   },
   {
@@ -7320,7 +7342,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/MD-2_M_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-md2.jpg",
     "description": "Distorsión extrema de doble etapa con circuito Gain Boost y control Bottom para afinaciones graves y metal moderno.",
@@ -7340,7 +7362,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/MD-200_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-md200.jpg",
     "description": "Procesador de modulación estéreo compacto con 12 algoritmos derivados del MD-500, bucle Insert FX y 128 memorias MIDI.",
@@ -7366,6 +7388,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 225,
     "maWithMargin": 292.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 450
   },
   {
@@ -7381,7 +7404,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ME-80_egfispd03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-me80.jpg",
     "description": "Pedalera multiefectos con control directo por perillas dedicadas, amplificadores COSM, 8 footswitches multifunción y looper de 38s.",
@@ -7401,7 +7424,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ME-90_reference_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-me90.jpg",
     "description": "Pedalera multiefectos con perillas físicas estilo stompbox, modelos de amplificador AIRD, 8 footswitches, expresión y bucle Send/Return.",
@@ -7421,7 +7444,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ME-90B_Reference_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-me90b.jpg",
     "description": "Pedalera multiefectos para bajo con controles directos tipo pedal, 10 preamplificadores AIRD, 61 efectos y salida balanceada XLR.",
@@ -7441,7 +7464,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ML-2_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ml2.jpg",
     "description": "Distorsión high-gain ultra-pesada con ataque definido y ecualización extrema de graves y agudos para riffs de alta ganancia.",
@@ -7461,7 +7484,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/MO-2_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-mo2.jpg",
     "description": "Generador de armónicos MDP que enriquece la señal con texturas tipo 12 cuerdas, órgano y ensamble estéreo.",
@@ -7487,6 +7510,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 280,
     "maWithMargin": 364,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 450
   },
 {
@@ -7508,6 +7532,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 112
   },
   {
@@ -7523,7 +7548,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/MT-2W_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-mt2w.jpg",
     "description": "Distorsión high-gain Waza Craft con doble etapa analógica discreta, ecualizador paramétrico de 3 bandas y modos Standard/Custom.",
@@ -7543,7 +7568,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/NS-1X_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-ns1x-util.jpg",
     "description": "Supresor de ruido inteligente con tecnología MDP, bucle send/return, modos Reduction/Gate y salida DC Out.",
@@ -7569,6 +7594,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 131
   },
   {
@@ -7584,7 +7610,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/OC-3_e01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-oc3.jpg",
     "description": "Octavador polifónico con modos Poly, Drive y OC-2 vintage, entrada dedicada para bajo y salidas Direct Out / Mono.",
@@ -7610,6 +7636,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 172
   },
 {
@@ -7631,6 +7658,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 231
   },
   {
@@ -7646,7 +7674,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/OD-200_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-od200.jpg",
     "description": "Overdrive y distorsión híbrida analógica/digital con 12 modos, circuitos de boost serie/paralelo, puerta de ruido y 128 memorias MIDI.",
@@ -7672,6 +7700,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 141
   },
   {
@@ -7687,7 +7716,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ODB-3_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-odb3.jpg",
     "description": "Overdrive agresivo para bajo con ecualizador activo de 2 bandas y perilla Balance para mezclar la señal limpia grave.",
@@ -7707,7 +7736,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/OS-2_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-os2.jpg",
     "description": "Pedal híbrido analógico que permite mezclar continuamente circuitos independientes de overdrive y distorsión mediante el control Color.",
@@ -7733,6 +7762,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 50,
     "maWithMargin": 65,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 161
   },
 {
@@ -7754,6 +7784,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 176
   },
   {
@@ -7769,7 +7800,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/PX-1_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-px1.jpg",
     "description": "Pedal compacto estéreo con arquitectura Plugout capaz de cargar emulaciones auténticas de 16 pedales clásicos históricos de Boss.",
@@ -7795,6 +7826,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 95,
     "maWithMargin": 123.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 110
   },
   {
@@ -7810,7 +7842,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RC-10R_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-rc10r.jpg",
     "description": "Looper estéreo de dos pistas sincronizado con caja de ritmos de 280 grooves con intros, fills y finales, 99 memorias y MIDI.",
@@ -7830,7 +7862,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RC-30_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-rc30.jpg",
     "description": "Looper estéreo Twin Pedal de 2 pistas sincronizadas con 3 horas de grabación interna, entrada de micrófono XLR phantom y Loop FX.",
@@ -7850,7 +7882,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RC-300_e04_W.pdf",
     "imageUrl": "assets/img/pedales/boss-rc300.jpg",
     "description": "Estación de looping de 3 pistas estéreo con faders dedicados por pista, pedal de expresión integrado, 16 efectos y entrada XLR.",
@@ -7876,6 +7908,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 170,
     "maWithMargin": 221,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 220
   },
   {
@@ -7891,7 +7924,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RC-500_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-rc500.jpg",
     "description": "Looper estéreo de doble pista a 32-bit con entrada de micrófono XLR phantom, efectos Loop FX, ritmos integrados, 99 memorias y MIDI.",
@@ -7911,7 +7944,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RC-600_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-rc600.jpg",
     "description": "Looper flagship de suelo con 6 pistas estéreo simultáneas, 9 footswitches asignables, doble entrada XLR, multiefectos y 6 salidas.",
@@ -7931,7 +7964,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RE-2_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-re2.jpg",
     "description": "Recreación compacta estéreo del mítico eco de cinta Roland RE-201 Space Echo con 3 cabezales virtuales, reverb de resortes y tap tempo.",
@@ -7957,6 +7990,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 140,
     "maWithMargin": 182,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 440
   },
   {
@@ -7972,7 +8006,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RT-2_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-rt2.jpg",
     "description": "Simulador compacto estéreo de altavoz rotatorio Leslie con 3 voces, velocidad Fast/Slow, saturación Drive y medidor visual virtual.",
@@ -7992,7 +8026,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/RT-20_OM.pdf",
     "imageUrl": "assets/img/pedales/boss-rt20.jpg",
     "description": "Simulador Twin Pedal COSM de altavoz rotatorio Leslie con rotor virtual luminoso, modos guitarra/teclado y overdrive regulable.",
@@ -8018,6 +8052,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 260,
     "maWithMargin": 338,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 253
   },
 {
@@ -8039,6 +8074,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 225,
     "maWithMargin": 292.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 450
   },
 {
@@ -8060,6 +8096,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 95,
     "maWithMargin": 123.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 154
   },
 {
@@ -8081,6 +8118,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 70
   },
   {
@@ -8096,7 +8134,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SD-1W_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-sd1w.jpg",
     "description": "Overdrive asimétrico Waza Craft con circuito analógico discreto y modos Standard y Custom de mayor cuerpo.",
@@ -8122,6 +8160,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 270
   },
   {
@@ -8137,7 +8176,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SDE-3000D_ReferenceManual_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-sde3000d.jpg",
     "description": "Recreación en pedal del rack Roland SDE-3000 de 1983 con dos delays digitales independientes, ruteo serie/paralelo y 100 memorias MIDI.",
@@ -8157,7 +8196,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SDE-3000EVH_ReferenceManual_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-sde3000evh.jpg",
     "description": "Edición especial Eddie Van Halen del SDE-3000 con ruteo Wet/Dry/Wet dedicado y 8 presets oficiales calibrados con su equipo original.",
@@ -8183,6 +8222,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 95,
     "maWithMargin": 123.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 187
   },
   {
@@ -8198,7 +8238,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SL-20_OM.pdf",
     "imageUrl": "assets/img/pedales/boss-sl20.jpg",
     "description": "Procesador rítmico Twin Pedal de 50 patrones Slice, panorama 3D estéreo, looper integrado de 40 segundos y sincronización MIDI.",
@@ -8218,7 +8258,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/ST-2_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-st2.jpg",
     "description": "Distorsión con tecnología MDP que recrea la saturación y respuesta dinámica de amplificadores stack británicos desde crunch hasta ultra-gain.",
@@ -8244,6 +8284,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 115,
     "maWithMargin": 149.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 210
   },
   {
@@ -8259,7 +8300,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "14V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SY-1000_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-sy1000.jpg",
     "description": "Sintetizador y procesador de modelado insignia con motores Dynamic Synth, OSC Synth y GR-300, compatible con ¼\" y GK-3.",
@@ -8279,7 +8320,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SY-200_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-sy200.jpg",
     "description": "Sintetizador polifónico para guitarra y bajo sin pastilla especial, con 171 sonidos en 12 categorías, bucle Send/Return y MIDI.",
@@ -8299,7 +8340,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SY-300_e02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-sy300.jpg",
     "description": "Sintetizador polifónico analógico-style sin latencia por cable jack estándar de ¼\", con 3 osciladores simultáneos, secuenciador y efectos.",
@@ -8319,7 +8360,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/SYB-5_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-syb5.jpg",
     "description": "Sintetizador para bajo con motor DSP de 11 variaciones de ondas Saw, Square y Pulse, filtro resonante y entrada de expresión.",
@@ -8345,6 +8386,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 90,
     "maWithMargin": 117,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 198
   },
 {
@@ -8366,6 +8408,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 121
   },
 {
@@ -8387,6 +8430,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 110
   },
   {
@@ -8402,7 +8446,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/TU-3S_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-tu3s-util.jpg",
     "description": "Afinador cromático ultra-compacto sin footswitch, siempre activo, ideal para pedalboards con switchers como ES-5 o ES-8.",
@@ -8422,7 +8466,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/TU-3W_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-tu3w-util.jpg",
     "description": "Afinador cromático Waza Craft con circuitería refinada y conmutación seleccionable entre buffer ultra-transparente y true bypass.",
@@ -8442,7 +8486,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/VB-2W_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-vb2w.jpg",
     "description": "Vibrato analógico puro BBD Waza Craft con control de profundidad por pedal de expresión, modo Unlatch y modos Standard/Custom.",
@@ -8462,7 +8506,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/VO-1_M_eng02_W.pdf",
     "imageUrl": "assets/img/pedales/boss-vo1.jpg",
     "description": "Vocoder y Talk Box en formato compacto con entrada de micrófono XLR y modos Vintage, Advanced, Talk Box y Choir.",
@@ -8482,7 +8526,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/WL-50_eng03_W.pdf",
     "imageUrl": "assets/img/pedales/boss-wl50-util.jpg",
     "description": "Sistema inalámbrico digital de 2.4 GHz en formato pedal con dock de carga integrado, simulación de cable y salida DC Out.",
@@ -8502,7 +8546,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/XS-1_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-xs1.jpg",
     "description": "Pitch shifter polifónico ultra-rápido con rango de ±7 semitonos y ±3 octavas, modo Detune, Balance y conmutación Latch/Momentary.",
@@ -8522,7 +8566,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static.roland.com/assets/media/pdf/XS-100_eng01_W.pdf",
     "imageUrl": "assets/img/pedales/boss-xs100.jpg",
     "description": "Pitch shifter polifónico avanzado con pedal de expresión integrado para barridos tipo whammy, ±4 octavas, 30 memorias y MIDI TRS.",
@@ -8548,6 +8592,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -8569,6 +8614,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 55,
     "maWithMargin": 71.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -8590,6 +8636,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 260
   },
 {
@@ -8611,6 +8658,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -8632,6 +8680,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 220
   },
 {
@@ -8653,6 +8702,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -8674,6 +8724,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 190
   },
 {
@@ -8695,6 +8746,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 61,
     "maWithMargin": 79.3,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 240
   },
 {
@@ -8716,6 +8768,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "18V",
     "priceUsd": 360
   },
 {
@@ -8737,6 +8790,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 180
   },
 {
@@ -8758,6 +8812,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 240
   },
 {
@@ -8779,6 +8834,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 210
   },
 {
@@ -8800,6 +8856,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 220
   },
 {
@@ -8821,6 +8878,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 210
   },
 {
@@ -8836,7 +8894,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/cb-ayahuasca.jpg",
     "description": "Fuzz y trémolo analógico de edición limitada desarrollado junto a Abracadabra Audio con modulación dual y control digital MIDI.",
@@ -8862,6 +8920,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -8883,6 +8942,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 999
   },
 {
@@ -8898,7 +8958,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbd62f0d13e1b216bece3/1647099237661/Bliss+Factory_Manual_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-bliss-factory.jpg",
     "description": "Fuzz analógico de germanio desarrollado junto a ZVEX con filtro paso-bajos resonante, presets y rampa MIDI.",
@@ -8924,6 +8984,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 499
   },
 {
@@ -8945,6 +9006,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 349
   },
 {
@@ -8966,6 +9028,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -8987,6 +9050,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9008,6 +9072,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 349
   },
 {
@@ -9029,6 +9094,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9050,6 +9116,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 899
   },
 {
@@ -9071,6 +9138,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9092,6 +9160,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 900
   },
 {
@@ -9113,6 +9182,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 79
   },
 {
@@ -9128,7 +9198,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbec0dd586822ec6a3284/1647099588244/Generation+Loss_Manual_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-gen-loss-mki.jpg",
     "description": "Emulador lo-fi de cinta VHS en edición limitada junto a Cooper FX con filtrado, ruido y modulación de velocidad.",
@@ -9154,6 +9224,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9169,7 +9240,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V-18V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbee6175176421a55e84f/1647099627709/Gravitas_Manual_Pedal_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-gravitas.jpg",
     "description": "Trémolo analógico estándar y armónico simultáneo con esculpido de onda, drive clase A y control MIDI.",
@@ -9195,6 +9266,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9216,6 +9288,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9237,6 +9310,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9258,6 +9332,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -9279,6 +9354,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 270,
     "maWithMargin": 351,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9300,6 +9376,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9321,6 +9398,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 749
   },
 {
@@ -9342,6 +9420,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 270,
     "maWithMargin": 351,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9357,7 +9436,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbf4fad4c9b4e4b078484/1647099731665/Spectre_Manual_Pedal_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-spectre.jpg",
     "description": "Flanger analógico BBD Through-Zero con modulación profunda, control de regeneración, presets y rampa MIDI.",
@@ -9383,6 +9462,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 180,
     "maWithMargin": 234,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9398,7 +9478,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbf948d9abb729aabf204/1647099801544/Tonal+Recall_Manual_Pedal_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-tonal-recall.jpg",
     "description": "Delay analógico BBD (versión original de perillas azules) con modulación orgánica, tap tempo y rampa.",
@@ -9424,6 +9504,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 499
   },
 {
@@ -9445,6 +9526,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -9460,7 +9542,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V-18V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbfee20810b13395207f6/1647099889055/Warped+Vinyl+MKI_Manual_Pedal_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-warped-vinyl-mki.jpg",
     "description": "Simulador analógico original de vibrato y chorus tipo vinilo deformado con control digital de parámetros y rampa.",
@@ -9480,7 +9562,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V-18V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbffe4ee40a32b496eed0/1647099909056/Warped+Vinyl+MKII_Manual_Pedal_Chase+Bliss.jpg",
     "imageUrl": "assets/img/pedales/cb-warped-vinyl-mkii.jpg",
     "description": "Segunda generación del vibrato/chorus analógico BBD con perilla de tono mejorada, presets y control MIDI.",
@@ -9506,6 +9588,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -9521,7 +9604,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V-18V",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cc05c8c36623a265aa26a/1647099998279/Wombtone_MKI_Manual_Pedal_Chase+Bliss.pdf",
     "imageUrl": "assets/img/pedales/cb-wombtone-mki.jpg",
     "description": "Phaser analógico original de 2, 4 o 6 etapas con esculpido de forma de onda, mezcla y control digital.",
@@ -9547,6 +9630,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 50,
     "maWithMargin": 65,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 349
   },
 {
@@ -9568,6 +9652,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 180
   },
 {
@@ -9583,7 +9668,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://deathbyaudio.com/cdn/shop/files/Death-By-Audio-Amp-Crush-Digital-Manual-English-Final-01-compressed_1.pdf?v=15038470452673015978",
     "imageUrl": "assets/img/pedales/dba-amp-crash.jpg",
     "description": "Amplificador real de 3W con parlante de 2\", micrófono interno y efectos de reverb, eco y chorus.",
@@ -9609,6 +9694,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 270
   },
 {
@@ -9624,7 +9710,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://killerrockandroll.com/deathbyaudio/manuals/BW/Death-By-Audio-BassWar-Digital-Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-bass-war.jpg",
     "description": "Fuzz extremo diseñado para bajo con filtro notch de barrido amplio y mezcla limpia (Mix).",
@@ -9644,7 +9730,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/Death-By-Audio-Crossover-Fuzz-Digital-Manual-compressed.pdf",
     "imageUrl": "assets/img/pedales/dba-crossover-fuzz.jpg",
     "description": "Fuzz dual con filtros resonantes paso alto y paso bajo cruzados, control CV/EXP y ruteo estéreo.",
@@ -9664,7 +9750,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://killerrockandroll.com/deathbyaudio/manuals/DA/Deep-Animation-Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-deep-animation.jpg",
     "description": "Filtro de envolvente agresivo con overdrive y entrada de disparo externo (Trigger).",
@@ -9684,7 +9770,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/DBA_DISTURBANCE-DIGITAL_MANUAL.pdf",
     "imageUrl": "assets/img/pedales/dba-disturbance.jpg",
     "description": "Modulador analógico (Filter, Flanger, Fazer) con congelamiento de LFO (Trip) y salida CV Out.",
@@ -9704,7 +9790,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "STEREO_TRS",
     "outputConfig": "STEREO_TRS",
     "isStereo": true,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/Death-By-Audio-DREAM-STATION-Digital-Manual.pdf?v=1762894816",
     "imageUrl": "assets/img/pedales/dba-dream-station.jpg",
     "description": "Combo estéreo TRS de reverb y delay ping-pong con 3 modos de filtro (Bright, Full, Dark).",
@@ -9730,6 +9816,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 40,
     "maWithMargin": 52,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 280
   },
 {
@@ -9751,6 +9838,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 380
   },
 {
@@ -9772,6 +9860,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 42,
     "maWithMargin": 54.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 240
   },
 {
@@ -9787,7 +9876,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "STEREO_TRS",
     "isStereo": true,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://killerrockandroll.com/deathbyaudio/manuals/EH/Exploding%20Head%20Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-exploding-head.jpg",
     "description": "Triple delay en serie con controles independientes, salida estéreo TRS y switch momentáneo Infinity.",
@@ -9813,6 +9902,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 180
   },
 {
@@ -9834,6 +9924,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 225
   },
 {
@@ -9855,6 +9946,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 180
   },
 {
@@ -9870,7 +9962,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://killerrockandroll.com/deathbyaudio/manuals/IO/Interstellar-Overdriver-Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-interstellar-overdriver-deluxe.jpg",
     "description": "Overdrive dual en cascada con selector rotativo de 6 modos (fuzz oscilante, octava y trémolo).",
@@ -9896,6 +9988,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 35,
     "maWithMargin": 45.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 200
   },
 {
@@ -9911,7 +10004,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://killerrockandroll.com/deathbyaudio/manuals/MHT/Micro-Harmonic-Transformer-Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-micro-harmonic-transformer.jpg",
     "description": "Fuzz de intermodulación agresiva con armónicos extremos y selectores de Shape e Intensity.",
@@ -9931,7 +10024,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "STEREO_TRS",
     "outputConfig": "STEREO_TRS",
     "isStereo": true,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/Death-By-Audio-MOONBEAM-PHASER-Digital-Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-moonbeam-phaser.jpg",
     "description": "Phaser analógico estéreo TRS de 6 etapas seleccionables con indicador visual de fase y barrido ultra amplio.",
@@ -9951,7 +10044,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/DBA_OCTAVE_CLANG-DIGITAL_MANUAL.pdf",
     "imageUrl": "assets/img/pedales/dba-octave-clang-v2.jpg",
     "description": "Fuzz octavador con footswitch independiente para octava superior, EQ tilt pre-ganancia y bias interno.",
@@ -9977,6 +10070,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 66,
     "maWithMargin": 85.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 225
   },
 {
@@ -9998,6 +10092,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -10019,6 +10114,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 80,
     "maWithMargin": 104,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 395
   },
 {
@@ -10034,7 +10130,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/Death-By-Audio-Photo-Modulator-Digital-Manual-Final_compressed.pdf",
     "imageUrl": "assets/img/pedales/dba-soundwave-breakdown.jpg",
     "description": "Fuzz experimental con transistores cableados al revés para generar texturas de sintetizador, octavas y oscilación.",
@@ -10060,6 +10156,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 270
   },
 {
@@ -10081,6 +10178,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 270
   },
 {
@@ -10096,7 +10194,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "STEREO_TRS",
     "outputConfig": "STEREO_TRS",
     "isStereo": true,
-    "voltage": "Verificado Web DBA",
+    "voltage": "9V",
     "manualUrl": "https://cdn.shopify.com/s/files/1/2261/8655/files/Death-By-Audio-THEE-TREBLE-OVERLOAD-Digital-Manual.pdf",
     "imageUrl": "assets/img/pedales/dba-thee-treble-overload.jpg",
     "description": "Treble booster y distorsión agresiva estéreo TRS de +17dB a +52dB con control de límite de salida.",
@@ -10122,6 +10220,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 180
   },
 {
@@ -10143,6 +10242,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 6,
     "maWithMargin": 7.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 260
   },
 {
@@ -10164,6 +10264,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -10185,6 +10286,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 235,
     "maWithMargin": 305.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -10206,6 +10308,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -10227,6 +10330,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -10248,6 +10352,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 235,
     "maWithMargin": 305.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -10269,6 +10374,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -10290,6 +10396,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 265,
     "maWithMargin": 344.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -10311,6 +10418,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 265,
     "maWithMargin": 344.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -10332,6 +10440,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 1,
     "maWithMargin": 1.3,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 100
   },
 {
@@ -10353,6 +10462,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -10374,6 +10484,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 1,
     "maWithMargin": 1.3,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -10395,6 +10506,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 0,
     "maWithMargin": 0,
     "isStereo": false,
+    "voltage": "",
     "priceUsd": 129
   },
 {
@@ -10416,6 +10528,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -10437,6 +10550,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -10458,6 +10572,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -10479,6 +10594,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 289
   },
 {
@@ -10500,6 +10616,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 90,
     "maWithMargin": 117,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 289
   },
 {
@@ -10521,6 +10638,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 80,
     "maWithMargin": 104,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 289
   },
 {
@@ -10542,6 +10660,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -10563,6 +10682,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 269
   },
 {
@@ -10584,6 +10704,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 120,
     "maWithMargin": 156,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 329
   },
   {
@@ -10599,7 +10720,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2020/10/1440-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-1440-stereo-looper.jpg",
     "description": "Looper estéreo de 24 minutos con 20 bancos, sincronización MIDI Clock, descarga USB y efectos Reverse/Octave.",
@@ -10619,7 +10740,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2024/12/ehx-2020-2-tuner-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-2020-v2-tuner.jpg",
     "description": "Afinador cromático de pedal en formato mini con pantalla LED de alta visibilidad y calibración de referencia.",
@@ -10639,7 +10760,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/01/720-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-720-stereo-looper.jpg",
     "description": "Looper estéreo de 12 minutos con 10 bancos independientes, efectos Reverse y ½ Speed y doble footswitch.",
@@ -10665,6 +10786,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 140,
     "maWithMargin": 182,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 175
   },
 {
@@ -10686,6 +10808,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 85,
     "maWithMargin": 110.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 265
   },
 {
@@ -10707,6 +10830,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 95
   },
   {
@@ -10722,7 +10846,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-bass-big-muff-pi.jpg",
     "description": "Fuzz para bajo inspirado en el Black Russian con selector Bass Boost/Dry y salida directa dedicada.",
@@ -10742,7 +10866,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-bass9.jpg",
     "description": "Convierte la guitarra en 9 sonidos de bajo distintos incluyendo Precision Fretless synth bass y sub-octavas.",
@@ -10762,7 +10886,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2025/09/BenderRoyale_manual_web_v1.pdf",
     "imageUrl": "assets/img/pedales/ehx-bender-royale.jpg",
     "description": "Fuzz estilo Tone Bender MkIII con control Bias, selección de clipping de germanio/LED, Blend y boost conmutable.",
@@ -10788,6 +10912,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 102
   },
   {
@@ -10803,7 +10928,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2025/12/EHX_Big_Muff_Pi_2_WEB_manual_V1.pdf",
     "imageUrl": "assets/img/pedales/ehx-big-muff-pi-2.jpg",
     "description": "Circuito inédito de doble amplificador operacional rescatado de fines de los 70 con ganancia agresiva y sustain masivo.",
@@ -10823,7 +10948,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-big-muff-pi-2-tone-wicker.jpg",
     "description": "Circuito dual op-amp Big Muff Pi 2 con interruptores Wicker de realce de agudos y bypass completo de tono.",
@@ -10843,7 +10968,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-big-muff-pi-tone-wicker.jpg",
     "description": "Variante del Big Muff Pi con interruptores Wicker para abrir filtros de agudos y Tone para saltear el control de tono.",
@@ -10863,7 +10988,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-c9.jpg",
     "description": "Emulador polifónico de 9 órganos clásicos de rock y psicodelia con control de click percusivo y modulación.",
@@ -10889,6 +11014,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 175
   },
 {
@@ -10910,6 +11036,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 145,
     "maWithMargin": 188.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 240
   },
 {
@@ -10931,6 +11058,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 77
   },
   {
@@ -10946,7 +11074,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-deluxe-bass-big-muff-pi.jpg",
     "description": "Fuzz profesional para bajo con filtros Crossover HPF/LPF conmutables, puerta de ruido, control Blend y salida XLR DI.",
@@ -10966,7 +11094,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-deluxe-bass-big-muff-pi-2.jpg",
     "description": "Fuzz para bajo basado en el circuito dual op-amp Pi 2 con filtros Crossover HPF/LPF, puerta de ruido, Blend y salida XLR DI.",
@@ -10986,7 +11114,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-deluxe-big-muff-pi.jpg",
     "description": "Versión expandida del Big Muff Pi con sección paramétrica de medios conmutable, puerta de ruido, Attack y entrada de expresión.",
@@ -11006,7 +11134,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-deluxe-big-muff-pi-2.jpg",
     "description": "Versión expandida del circuito dual op-amp Pi 2 con control Blend, medios paramétricos, puerta de ruido y switch Wicker.",
@@ -11026,7 +11154,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/01/deluxe-memory-boy-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-deluxe-memory-boy.jpg",
     "description": "Delay analógico BBD con tap tempo, subdivisiones rítmicas, bucle de efectos en las repeticiones y expresión.",
@@ -11052,6 +11180,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "24V",
     "priceUsd": 230
   },
   {
@@ -11067,7 +11196,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-deluxe-memory-man-1100-tt.jpg",
     "description": "Delay analógico de hasta 1100 ms con tap tempo, subdivisiones, bucle FX y control total por pedal de expresión.",
@@ -11093,6 +11222,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 96,
     "maWithMargin": 124.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 145
   },
   {
@@ -11108,7 +11238,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-germanium-4-big-muff-pi.jpg",
     "description": "Pedal dual analógico de overdrive y distorsión con 4 transistores de germanio y controles independientes de Bias y Volts.",
@@ -11134,6 +11264,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 45,
     "maWithMargin": 58.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 155
   },
 {
@@ -11155,6 +11286,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 275
   },
 {
@@ -11176,6 +11308,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 109
   },
   {
@@ -11191,7 +11324,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2023/05/HellMelter_manual_web_v1.pdf",
     "imageUrl": "assets/img/pedales/ehx-hell-melter.jpg",
     "description": "Distorsión high-gain inspirada en el clásico sonido \"chainsaw\" sueco con medios paramétricos, puerta de ruido y boost.",
@@ -11211,7 +11344,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-holy-grail-max.jpg",
     "description": "Reverb de 4 modos de estudio (Spring, Hall, Plate y Reverse) con controles independientes de Time y Blend.",
@@ -11231,7 +11364,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-holy-grail-nano.jpg",
     "description": "Reverb digital clásica en chasis Nano con tres modos esenciales: Spring, Hall y Flerb.",
@@ -11257,6 +11390,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 144
   },
 {
@@ -11278,6 +11412,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 85
   },
   {
@@ -11293,7 +11428,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/10/IHM_manual_web_v1.pdf",
     "imageUrl": "assets/img/pedales/ehx-intelligent-harmony-machine.jpg",
     "description": "Armonizador inteligente con selección completa de notas/escalas y modo Polyphonic Override para intervalos polifónicos.",
@@ -11313,7 +11448,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-j-mascis-rams-head-big-muff-pi.jpg",
     "description": "Edición signature de J Mascis en blanco y violeta basada en el circuito V2 Violet Ram's Head de 1973.",
@@ -11333,7 +11468,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-key9.jpg",
     "description": "Transforma la guitarra o el bajo en 9 pianos eléctricos y teclados clásicos como Rhodes",
@@ -11353,7 +11488,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/01/lester-k-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-lester-k.jpg",
     "description": "Simulador estéreo de altavoz rotatorio Leslie con velocidades Fast/Slow, modo Brake y overdrive valvular.",
@@ -11373,7 +11508,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-little-big-muff-pi.jpg",
     "description": "Versión mediana en chasis fundido del Big Muff Pi estadounidense con el mismo timbre denso y cremoso.",
@@ -11393,7 +11528,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/07/lpb-1-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-lpb-1.jpg",
     "description": "Reedición Nano del booster lineal original de 1968 que otorga hasta +20 dB de ganancia limpia y empuje al amplificador.",
@@ -11419,6 +11554,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 265
   },
   {
@@ -11434,7 +11570,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/01/memory-boy-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-memory-boy.jpg",
     "description": "Delay analógico BBD de 550 ms con modulación de onda triangular/cuadrada y entrada de pedal de expresión.",
@@ -11460,6 +11596,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 110
   },
   {
@@ -11475,7 +11612,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/07/metal-muff-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-metal-muff-top-boost.jpg",
     "description": "Distorsión extrema de 3 etapas con ecualizador de 3 bandas y footswitch dedicado de realce de agudos Top Boost.",
@@ -11495,7 +11632,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-micro-pog.jpg",
     "description": "Generador polifónico de octava arriba y sub-octava con salidas separadas Effect Out y Dry Out.",
@@ -11521,6 +11658,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 55,
     "maWithMargin": 71.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 325
   },
   {
@@ -11536,7 +11674,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-bass-big-muff-pi.jpg",
     "description": "Versión ultracompacta Nano del Bass Big Muff Pi con interruptor Dry para mantener graves limpios.",
@@ -11556,7 +11694,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-bass-big-muff-pi-2.jpg",
     "description": "Versión para bajo del circuito Big Muff Pi 2 en formato Nano con control Blend para mezclar graves limpios.",
@@ -11576,7 +11714,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-battalion.jpg",
     "description": "Preamplificador analógico y overdrive MOSFET para bajo en formato Nano con EQ de 3 bandas y salida balanceada TRS.",
@@ -11596,7 +11734,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-big-muff-pi.jpg",
     "description": "Versión compacta Nano del clásico circuito NYC Big Muff Pi con el mismo sustain armónico, tono y true bypass.",
@@ -11616,7 +11754,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-clone.jpg",
     "description": "Chorus analógico compacto de un solo control Rate basado en el circuito clásico Small Clone.",
@@ -11636,7 +11774,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-deluxe-memory-man.jpg",
     "description": "Versión compacta Nano del clásico Deluxe Memory Man analógico de 550 ms con controles Rate/Depth independientes y tails.",
@@ -11656,7 +11794,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2020/11/nano-looper-360.pdf",
     "imageUrl": "assets/img/pedales/ehx-nano-looper-360.jpg",
     "description": "Looper compacto de 360 segundos de grabación sin comprimir a 24-bit/44.1kHz dividido en 11 bancos.",
@@ -11676,7 +11814,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-metal-muff.jpg",
     "description": "Distorsión high-gain para metal en formato Nano con ecualizador de 3 bandas y puerta de ruido integrada.",
@@ -11696,7 +11834,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-muff-overdrive.jpg",
     "description": "Reedición compacta de un solo control del circuito Muff Fuzz de 1969 para saturación cálida tipo válvula.",
@@ -11716,7 +11854,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/01/nano-overlord-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-nano-operation-overlord.jpg",
     "description": "Overdrive y distorsión JFET multietapa en formato Nano con ecualización activa de 3 bandas, Boost y control Dry Blend.",
@@ -11742,6 +11880,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 256
   },
   {
@@ -11757,7 +11896,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2022/02/NanoPulsar_manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-nano-pulsar.jpg",
     "description": "Trémolo y autopanner estéreo analógico en formato Nano con selección de formas de onda triangular y cuadrada.",
@@ -11777,7 +11916,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-nano-q-tron.jpg",
     "description": "Filtro de envolvente auto-wah analógico en formato Nano con modos Low Pass, Band Pass y High Pass.",
@@ -11803,6 +11942,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 170
   },
 {
@@ -11824,6 +11964,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 273
   },
 {
@@ -11845,6 +11986,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 102
   },
   {
@@ -11860,7 +12002,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-atomic-cluster.jpg",
     "description": "Descomponedor espectral y delay granular en formato Pico para arpegios rítmicos y texturas glitch.",
@@ -11880,7 +12022,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-attack-decay.jpg",
     "description": "Simulador compacto Pico de envolvente inversa y swells tipo cinta con modos Mono, Poly y sensibilidad regulable.",
@@ -11900,7 +12042,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-canyon-echo.jpg",
     "description": "Delay digital compacto Pico derivado del Canyon con hasta 3 segundos de retardo, tap tempo y filtro paso-bajos.",
@@ -11920,7 +12062,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-deep-freeze.jpg",
     "description": "Retenedor de sonido y sintetizador de capas en formato Pico con modos Latch, Moment y Auto más ajuste de velocidad.",
@@ -11940,7 +12082,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-intelligent-harmony-machine.jpg",
     "description": "Armonizador diatónico inteligente y pitch shifter polifónico en formato Pico con selector de tonalidad y modo Momentary.",
@@ -11960,7 +12102,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-oceans-3-verb.jpg",
     "description": "Reverb ultracompacta Pico con algoritmos Spring, Plate y Hall, pre-delay regulable y sustain infinito.",
@@ -11980,7 +12122,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-pitch-fork.jpg",
     "description": "Pitch shifter polifónico en tamaño Pico con 30 intervalos seleccionables de ±3 octavas y modos Latch/Momentary.",
@@ -12000,7 +12142,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-platform.jpg",
     "description": "Compresor y limitador con calidad de estudio en tamaño Pico con control Blend y curva Hard/Soft Knee.",
@@ -12020,7 +12162,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-pog.jpg",
     "description": "Generador polifónico de octavas en chasis ultra-compacto Pico con voces Sub Octave, Octave Up y filtro de 3 modos.",
@@ -12040,7 +12182,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-pico-shimmer.jpg",
     "description": "Reverb ambiental en formato Pico con octavas brillantes ascendentes/descendentes y control de filtro.",
@@ -12066,6 +12208,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 194
   },
   {
@@ -12081,7 +12224,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2020/10/pitch-fork-plus-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-pitch-fork-plus.jpg",
     "description": "Pitch shifter polifónico dual con dos motores independientes, 100 memorias, modo X-Mod FM/Ring Mod y salida Aux.",
@@ -12107,6 +12250,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 160,
     "maWithMargin": 208,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 400
   },
   {
@@ -12122,7 +12266,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "12V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2024/07/POG3_manual_web_v1.pdf",
     "imageUrl": "assets/img/pedales/ehx-pog3.jpg",
     "description": "Generador polifónico insignia de 6 voces con quinta justa (+5th), paneo estéreo independiente, 100 presets, MIDI y USB-C.",
@@ -12148,6 +12292,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 35,
     "maWithMargin": 45.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 210
   },
 {
@@ -12169,6 +12314,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 114
   },
 {
@@ -12190,6 +12336,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 12,
     "maWithMargin": 15.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 105
   },
 {
@@ -12211,6 +12358,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 94
   },
 {
@@ -12232,6 +12380,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 22,
     "maWithMargin": 28.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 114
   },
   {
@@ -12247,7 +12396,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-sovtek-deluxe-big-muff-pi.jpg",
     "description": "Combina el circuito ruso Civil War / Tall Font Green con control Blend, medios paramétricos, puerta de ruido y switch Wicker.",
@@ -12273,6 +12422,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 160,
     "maWithMargin": 208,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 148
   },
   {
@@ -12288,7 +12438,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2022/06/string9-user-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-string9.jpg",
     "description": "Emulador polifónico de 9 ensambles de cuerdas y sintetizadores orquestales con efecto Freeze en 3 programas.",
@@ -12314,6 +12464,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 165,
     "maWithMargin": 214.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 274
   },
   {
@@ -12329,7 +12480,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://www.ehx.com/wp-content/uploads/2021/01/synth9-manual.pdf",
     "imageUrl": "assets/img/pedales/ehx-synth9.jpg",
     "description": "Emulador polifónico de 9 sintetizadores analógicos vintage sin necesidad de pastillas especiales ni MIDI.",
@@ -12349,7 +12500,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "Sin Manual",
+    "voltage": "9V",
     "manualUrl": null,
     "imageUrl": "assets/img/pedales/ehx-triangle-big-muff-pi.jpg",
     "description": "Reedición fiel en formato Nano del Big Muff V1 original de 1969 con disposición triangular de controles.",
@@ -12369,7 +12520,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/CPBB_User_Manual_rev07_Web.pdf?v=12482842699409473687",
     "imageUrl": "assets/img/pedales/empress-bass-compressor.jpg",
     "description": "Compresor analógico diseñado para bajo con filtro HPF sidechain, control Tone y mezcla paralela.",
@@ -12389,7 +12540,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/buffer_buffer-plus_manual.pdf?v=7300200726215759540",
     "imageUrl": "assets/img/pedales/empress-buffer-plus.jpg",
     "description": "Buffer de entrada de alta impedancia, booster limpio, afinador aislado y pad de tierra.",
@@ -12409,7 +12560,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/buffer_stereo_manual_for_web.pdf?v=12044053143074507928",
     "imageUrl": "assets/img/pedales/empress-buffer-plus-stereo.jpg",
     "description": "Buffer estéreo con booster, salida de afinador aislada y transformadores de aislamiento.",
@@ -12429,7 +12580,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V-18V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/Compressor_Manual.pdf?v=10607893865366434302",
     "imageUrl": "assets/img/pedales/empress-compressor.jpg",
     "description": "Compresor analógico original de estudio con medidores LED, filtro sidechain y control Mix.",
@@ -12455,6 +12606,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
   {
@@ -12470,7 +12622,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/DRIV_User_Manual_web_rev02.pdf?v=12855992446382422812",
     "imageUrl": "assets/img/pedales/empress-drive.jpg",
     "description": "Overdrive analógico versátil con dos canales/voces, ecualización activa de 3 bandas y puerta de ruido.",
@@ -12496,6 +12648,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 499
   },
   {
@@ -12511,7 +12664,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/buffer_buffer-plus_manual.pdf?v=7300200726215759540",
     "imageUrl": "assets/img/pedales/empress-effects-buffer.jpg",
     "description": "Buffer compacto de entrada y salida para preservar la señal en cadenas largas.",
@@ -12531,7 +12684,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/germ_drive.pdf?v=9054862767919630741",
     "imageUrl": "assets/img/pedales/empress-germ-drive.jpg",
     "description": "Overdrive y distorsión de transistores de germanio con control de temperatura/bias.",
@@ -12551,7 +12704,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/Heavy_User_Manual_rev2_Thomann_ENG.pdf?v=13109242034883128609",
     "imageUrl": "assets/img/pedales/empress-heavy.jpg",
     "description": "Distorsión dual analógica de alta ganancia con dos canales, EQ de 3 bandas y puerta de ruido.",
@@ -12577,6 +12730,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 269
   },
   {
@@ -12592,7 +12746,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/multidrive.pdf?v=1444108323619441460",
     "imageUrl": "assets/img/pedales/empress-multidrive.jpg",
     "description": "Overdrive, distorsión y fuzz analógicos combinables en paralelo con mezcla limpia.",
@@ -12612,7 +12766,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/nebulus.pdf?v=5063594113952525337",
     "imageUrl": "assets/img/pedales/empress-nebulus.jpg",
     "description": "Multimodulación estéreo con motores de chorus, flanger y vibrato.",
@@ -12632,7 +12786,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V-18V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/paraeq.pdf?v=8316902848241129533",
     "imageUrl": "assets/img/pedales/empress-paraeq.jpg",
     "description": "Ecualizador paramétrico analógico original de 3 bandas con Q variable y booster limpio.",
@@ -12658,6 +12812,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 274
   },
   {
@@ -12673,7 +12828,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/ParaEQ_MKII_Deluxe_manual_rev11_Web.pdf?v=4253745975013185379",
     "imageUrl": "assets/img/pedales/empress-paraeq-mkii-deluxe.jpg",
     "description": "Ecualizador paramétrico analógico de 3 bandas con Q variable y booster limpio de +30 dB.",
@@ -12699,6 +12854,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 120,
     "maWithMargin": 156,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -12720,6 +12876,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 499
   },
   {
@@ -12735,7 +12892,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/superdelay.pdf?v=15700501835576937627",
     "imageUrl": "assets/img/pedales/empress-superdelay.jpg",
     "description": "Delay estéreo multifunción con modos Normal, Tape, Reverse, Modulated y looper.",
@@ -12755,7 +12912,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/tape_delay.pdf?v=2284957595677893118",
     "imageUrl": "assets/img/pedales/empress-tape-delay.jpg",
     "description": "Delay digital de cinta estéreo con modulación, saturación de cinta, tap tempo y presets.",
@@ -12775,7 +12932,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "MONO_TS",
     "outputConfig": "MONO_TS",
     "isStereo": false,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/tremolo2.pdf?v=12853598554603982100",
     "imageUrl": "assets/img/pedales/empress-tremolo2.jpg",
     "description": "Trémolo analógico controlado digitalmente con 8 formas de onda, tap tempo y ritmo.",
@@ -12795,7 +12952,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "9V",
     "manualUrl": "https://empresseffects.com/blogs/support-vintage-modified-superdelay?srsltid=AY6E962boH-jGZmLRREva2EPbalaAT_ToDFJlHaXj5NzOCJT1omoEJx1",
     "imageUrl": "assets/img/pedales/empress-vintage-modified-superdelay.jpg",
     "description": "Variante del Superdelay con modos orientados a texturas ambientales, ritmo y reversa.",
@@ -12821,6 +12978,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 549
   },
   {
@@ -12836,7 +12994,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "isStereo": true,
-    "voltage": "✓ Auditado con Manual",
+    "voltage": "12V",
     "manualUrl": "https://empresseffects.com/cdn/shop/files/ZEBU_Manual_Rrev2_Web_ENG.pdf?v=5924566166709036792",
     "imageUrl": "assets/img/pedales/empress-zoia-euroburo.jpg",
     "description": "Versión Eurorack modular de ZOIA con síntesis, efectos y CV/gate programables.",
@@ -12862,6 +13020,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 129
   },
 {
@@ -12883,6 +13042,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -12904,6 +13064,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 85,
     "maWithMargin": 110.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -12925,6 +13086,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 410,
     "maWithMargin": 533,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -12946,6 +13108,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -12967,6 +13130,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -12988,6 +13152,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 26,
     "maWithMargin": 33.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -13009,6 +13174,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 78,
     "maWithMargin": 101.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13030,6 +13196,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13051,6 +13218,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 86,
     "maWithMargin": 111.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -13072,6 +13240,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13093,6 +13262,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -13114,6 +13284,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -13135,6 +13306,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13156,6 +13328,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -13177,6 +13350,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13198,6 +13372,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13219,6 +13394,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -13240,6 +13416,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -13261,6 +13438,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 99
   },
 {
@@ -13282,6 +13460,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 160,
     "maWithMargin": 208,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -13303,6 +13482,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 40,
     "maWithMargin": 52,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13324,6 +13504,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 69,
     "maWithMargin": 89.7,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13345,6 +13526,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 99
   },
 {
@@ -13366,6 +13548,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 21,
     "maWithMargin": 27.3,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -13387,6 +13570,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -13408,6 +13592,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -13429,6 +13614,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 499
   },
 {
@@ -13450,6 +13636,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 600,
     "maWithMargin": 780,
     "isStereo": true,
+    "voltage": "12V",
     "priceUsd": 899
   },
 {
@@ -13471,6 +13658,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -13492,6 +13680,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 499
   },
 {
@@ -13513,6 +13702,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 499
   },
 {
@@ -13534,6 +13724,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 499
   },
 {
@@ -13555,6 +13746,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 499
   },
 {
@@ -13576,6 +13768,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -13597,6 +13790,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -13618,6 +13812,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 32,
     "maWithMargin": 41.6,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 189
   },
 {
@@ -13639,6 +13834,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 189
   },
 {
@@ -13660,6 +13856,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 50,
     "maWithMargin": 65,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 249
   },
 {
@@ -13681,6 +13878,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 40,
     "maWithMargin": 52,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 319
   },
 {
@@ -13702,6 +13900,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 319
   },
 {
@@ -13723,6 +13922,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 40,
     "maWithMargin": 52,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 319
   },
 {
@@ -13744,6 +13944,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 189
   },
 {
@@ -13765,6 +13966,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -13786,6 +13988,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -13807,6 +14010,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -13828,6 +14032,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -13849,6 +14054,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 425
   },
 {
@@ -13870,6 +14076,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 459
   },
 {
@@ -13891,6 +14098,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 22,
     "maWithMargin": 28.6,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 159
   },
 {
@@ -13912,6 +14120,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 14,
     "maWithMargin": 18.2,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -13933,6 +14142,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 78,
     "maWithMargin": 101.4,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 139
   },
 {
@@ -13954,6 +14164,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 169
   },
 {
@@ -13975,6 +14186,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 89
   },
 {
@@ -13996,6 +14208,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 8,
     "maWithMargin": 10.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -14017,6 +14230,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 8,
     "maWithMargin": 10.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 100
   },
 {
@@ -14038,6 +14252,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -14059,6 +14274,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 11,
     "maWithMargin": 14.3,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -14080,6 +14296,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 138,
     "maWithMargin": 179.4,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14101,6 +14318,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 229
   },
 {
@@ -14122,6 +14340,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14143,6 +14362,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 17,
     "maWithMargin": 22.1,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -14164,6 +14384,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 9,
     "maWithMargin": 11.7,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14185,6 +14406,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 45,
     "maWithMargin": 58.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -14206,6 +14428,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 193,
     "maWithMargin": 250.9,
     "isStereo": false,
+    "voltage": "18V",
     "priceUsd": 449
   },
 {
@@ -14227,6 +14450,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 4,
     "maWithMargin": 5.2,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14248,6 +14472,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 349
   },
 {
@@ -14269,6 +14494,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 42,
     "maWithMargin": 54.6,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -14290,6 +14516,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 85,
     "maWithMargin": 110.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14311,6 +14538,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 13,
     "maWithMargin": 16.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -14332,6 +14560,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 33,
     "maWithMargin": 42.9,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 229
   },
 {
@@ -14353,6 +14582,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -14374,6 +14604,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14395,6 +14626,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 53,
     "maWithMargin": 68.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14416,6 +14648,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 17,
     "maWithMargin": 22.1,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14437,6 +14670,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 43,
     "maWithMargin": 55.9,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -14458,6 +14692,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 4,
     "maWithMargin": 5.2,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14479,6 +14714,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 119
   },
 {
@@ -14500,6 +14736,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14521,6 +14758,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 67,
     "maWithMargin": 87.1,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -14542,6 +14780,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 8,
     "maWithMargin": 10.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -14563,6 +14802,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 41,
     "maWithMargin": 53.3,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14584,6 +14824,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 31,
     "maWithMargin": 40.3,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 349
   },
 {
@@ -14605,6 +14846,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 47,
     "maWithMargin": 61.1,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -14626,6 +14868,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 16,
     "maWithMargin": 20.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14647,6 +14890,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -14668,6 +14912,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 6,
     "maWithMargin": 7.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 40
   },
 {
@@ -14689,6 +14934,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 6,
     "maWithMargin": 7.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 40
   },
 {
@@ -14710,6 +14956,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 85
   },
 {
@@ -14731,6 +14978,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 140,
     "maWithMargin": 182,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 85
   },
 {
@@ -14752,6 +15000,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 38
   },
 {
@@ -14773,6 +15022,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 55
   },
 {
@@ -14794,6 +15044,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 38
   },
 {
@@ -14815,6 +15066,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 7,
     "maWithMargin": 9.1,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 35
   },
 {
@@ -14836,6 +15088,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14857,6 +15110,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -14878,6 +15132,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -14899,6 +15154,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 115,
     "maWithMargin": 149.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -14920,6 +15176,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 160,
     "maWithMargin": 208,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -14941,6 +15198,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -14962,6 +15220,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 65,
     "maWithMargin": 84.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -14983,6 +15242,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 75,
     "maWithMargin": 97.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -15004,6 +15264,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 220,
     "maWithMargin": 286,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -15025,6 +15286,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -15046,6 +15308,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -15067,6 +15330,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 4500
   },
 {
@@ -15088,6 +15352,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -15109,6 +15374,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -15130,6 +15396,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -15151,6 +15418,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 1000,
     "maWithMargin": 1300,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 599
   },
 {
@@ -15172,6 +15440,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -15193,6 +15462,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 1000,
     "maWithMargin": 1300,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 649
   },
 {
@@ -15214,6 +15484,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 1000,
     "maWithMargin": 1300,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 749
   },
 {
@@ -15235,6 +15506,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -15256,6 +15528,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -15277,6 +15550,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -15298,6 +15572,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -15319,6 +15594,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 599
   },
 {
@@ -15340,6 +15616,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -15361,6 +15638,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 599
   },
 {
@@ -15382,6 +15660,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -15403,6 +15682,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -15424,6 +15704,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 26,
     "maWithMargin": 33.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 65
   },
 {
@@ -15445,6 +15726,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 65
   },
 {
@@ -15466,6 +15748,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 14,
     "maWithMargin": 18.2,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 65
   },
 {
@@ -15487,6 +15770,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 65
   },
 {
@@ -15508,6 +15792,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -15529,6 +15814,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -15550,6 +15836,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 65
   },
 {
@@ -15571,6 +15858,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 65
   },
 {
@@ -15592,6 +15880,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 14,
     "maWithMargin": 18.2,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -15613,6 +15902,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 13,
     "maWithMargin": 16.9,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 119
   },
 {
@@ -15634,6 +15924,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -15655,6 +15946,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 26,
     "maWithMargin": 33.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 160
   },
 {
@@ -15676,6 +15968,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 44,
     "maWithMargin": 57.2,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 240
   },
 {
@@ -15697,6 +15990,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 225,
     "maWithMargin": 292.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 169
   },
 {
@@ -15718,6 +16012,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 6,
     "maWithMargin": 7.8,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 119
   },
 {
@@ -15739,6 +16034,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -15760,6 +16056,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 6,
     "maWithMargin": 7.8,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 149
   },
 {
@@ -15781,6 +16078,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 100
   },
 {
@@ -15802,6 +16100,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 14,
     "maWithMargin": 18.2,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 149
   },
 {
@@ -15823,6 +16122,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 8,
     "maWithMargin": 10.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -15844,6 +16144,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -15865,6 +16166,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -15886,6 +16188,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 240,
     "maWithMargin": 312,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 220
   },
 {
@@ -15907,6 +16210,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 89
   },
 {
@@ -15928,6 +16232,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 8,
     "maWithMargin": 10.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 109
   },
 {
@@ -15949,6 +16254,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 90
   },
 {
@@ -15970,6 +16276,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 8,
     "maWithMargin": 10.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 119
   },
 {
@@ -15991,6 +16298,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 265,
     "maWithMargin": 344.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -16012,6 +16320,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 14,
     "maWithMargin": 18.2,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -16033,6 +16342,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 12,
     "maWithMargin": 15.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -16054,6 +16364,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 35,
     "maWithMargin": 45.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 189
   },
 {
@@ -16075,6 +16386,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 22,
     "maWithMargin": 28.6,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -16096,6 +16408,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 19,
     "maWithMargin": 24.7,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -16117,6 +16430,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 119
   },
 {
@@ -16138,6 +16452,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "18V",
     "priceUsd": 150
   },
 {
@@ -16159,6 +16474,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 2,
     "maWithMargin": 2.6,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 149
   },
 {
@@ -16180,6 +16496,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 190,
     "maWithMargin": 247,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -16201,6 +16518,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 5,
     "maWithMargin": 6.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -16222,6 +16540,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -16243,6 +16562,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -16264,6 +16584,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 249
   },
 {
@@ -16285,6 +16606,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 379
   },
 {
@@ -16306,6 +16628,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -16327,6 +16650,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 95,
     "maWithMargin": 123.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -16348,6 +16672,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V-12V",
     "priceUsd": 299
   },
 {
@@ -16369,6 +16694,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -16390,6 +16716,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -16411,6 +16738,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 36,
     "maWithMargin": 46.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -16432,6 +16760,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16453,6 +16782,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -16474,6 +16804,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 90,
     "maWithMargin": 117,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16495,6 +16826,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 46,
     "maWithMargin": 59.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16516,6 +16848,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16537,6 +16870,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 46,
     "maWithMargin": 59.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16558,6 +16892,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 60,
     "maWithMargin": 78,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -16579,6 +16914,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 50,
     "maWithMargin": 65,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 84
   },
 {
@@ -16600,6 +16936,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 42,
     "maWithMargin": 54.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16621,6 +16958,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -16642,6 +16980,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 22,
     "maWithMargin": 28.6,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -16663,6 +17002,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -16684,6 +17024,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 80,
     "maWithMargin": 104,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 239
   },
 {
@@ -16705,6 +17046,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16726,6 +17068,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 110,
     "maWithMargin": 143,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16747,6 +17090,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 259
   },
 {
@@ -16768,6 +17112,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 31,
     "maWithMargin": 40.3,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -16789,6 +17134,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 80,
     "maWithMargin": 104,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16810,6 +17156,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 350,
     "maWithMargin": 455,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16831,6 +17178,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 110,
     "maWithMargin": 143,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 209
   },
 {
@@ -16852,6 +17200,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 3,
     "maWithMargin": 3.9,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 90
   },
 {
@@ -16873,6 +17222,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 79
   },
 {
@@ -16894,6 +17244,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 40,
     "maWithMargin": 52,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 149
   },
 {
@@ -16915,6 +17266,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16936,6 +17288,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16957,6 +17310,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -16978,6 +17332,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -16999,6 +17354,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -17020,6 +17376,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 125,
     "maWithMargin": 162.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -17041,6 +17398,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -17062,6 +17420,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -17083,6 +17442,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 180,
     "maWithMargin": 234,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -17104,6 +17464,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 165,
     "maWithMargin": 214.5,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -17125,6 +17486,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -17146,6 +17508,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 180,
     "maWithMargin": 234,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -17167,6 +17530,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 329
   },
 {
@@ -17188,6 +17552,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 280,
     "maWithMargin": 364,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 429
   },
 {
@@ -17209,6 +17574,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 479
   },
 {
@@ -17230,6 +17596,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 679
   },
 {
@@ -17251,6 +17618,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -17272,6 +17640,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 259
   },
 {
@@ -17293,6 +17662,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 50,
     "maWithMargin": 65,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -17314,6 +17684,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -17335,6 +17706,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 150,
     "maWithMargin": 195,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -17356,6 +17728,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -17377,6 +17750,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -17398,6 +17772,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 279
   },
 {
@@ -17419,6 +17794,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -17440,6 +17816,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -17461,6 +17838,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -17482,6 +17860,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -17503,6 +17882,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -17524,6 +17904,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -17545,6 +17926,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 449
   },
 {
@@ -17566,6 +17948,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 429
   },
 {
@@ -17587,6 +17970,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 259
   },
 {
@@ -17608,6 +17992,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -17629,6 +18014,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -17650,6 +18036,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 449
   },
 {
@@ -17671,6 +18058,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 500,
     "maWithMargin": 650,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 679
   },
 {
@@ -17692,6 +18080,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 250,
     "maWithMargin": 325,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 259
   },
 {
@@ -17713,6 +18102,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 429
   },
 {
@@ -17734,6 +18124,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -17755,6 +18146,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 179
   },
 {
@@ -17776,6 +18168,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -17797,6 +18190,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -17818,6 +18212,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -17839,6 +18234,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -17860,6 +18256,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -17881,6 +18278,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 169
   },
 {
@@ -17902,6 +18300,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -17923,6 +18322,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 169
   },
 {
@@ -17944,6 +18344,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -17965,6 +18366,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -17986,6 +18388,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18007,6 +18410,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18028,6 +18432,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18049,6 +18454,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 600,
     "maWithMargin": 780,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 379
   },
 {
@@ -18070,6 +18476,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 600,
     "maWithMargin": 780,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 449
   },
 {
@@ -18091,6 +18498,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 109
   },
 {
@@ -18112,6 +18520,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -18133,6 +18542,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": true,
+    "voltage": "9V-12V",
     "priceUsd": 149
   },
 {
@@ -18154,6 +18564,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18175,6 +18586,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 16,
     "maWithMargin": 20.8,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -18196,6 +18608,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18217,6 +18630,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18238,6 +18652,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18259,6 +18674,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -18280,6 +18696,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18301,6 +18718,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -18322,6 +18740,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18343,6 +18762,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18364,6 +18784,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18385,6 +18806,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 400,
     "maWithMargin": 520,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18406,6 +18828,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -18427,6 +18850,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 399
   },
 {
@@ -18448,6 +18872,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -18469,6 +18894,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -18490,6 +18916,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 0,
     "maWithMargin": 0,
     "isStereo": false,
+    "voltage": "",
     "priceUsd": 149
   },
 {
@@ -18511,6 +18938,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -18532,6 +18960,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 0,
     "maWithMargin": 0,
     "isStereo": true,
+    "voltage": "",
     "priceUsd": 249
   },
 {
@@ -18553,6 +18982,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -18574,6 +19004,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -18595,6 +19026,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -18616,6 +19048,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 169
   },
 {
@@ -18637,6 +19070,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -18658,6 +19092,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -18679,6 +19114,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -18700,6 +19136,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -18721,6 +19158,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18742,6 +19180,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18763,6 +19202,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18784,6 +19224,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -18805,6 +19246,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -18826,6 +19268,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 99
   },
 {
@@ -18847,6 +19290,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18868,6 +19312,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18889,6 +19334,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18910,6 +19356,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 129
   },
 {
@@ -18931,6 +19378,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -18952,6 +19400,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -18973,6 +19422,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -18994,6 +19444,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19015,6 +19466,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19036,6 +19488,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19057,6 +19510,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19078,6 +19532,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19099,6 +19554,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19120,6 +19576,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -19141,6 +19598,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -19162,6 +19620,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19183,6 +19642,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 200,
     "maWithMargin": 260,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19204,6 +19664,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 40,
     "maWithMargin": 52,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19225,6 +19686,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19246,6 +19708,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19267,6 +19730,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 219
   },
 {
@@ -19288,6 +19752,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 349
   },
 {
@@ -19309,6 +19774,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 229
   },
 {
@@ -19330,6 +19796,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 100,
     "maWithMargin": 130,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 249
   },
 {
@@ -19351,6 +19818,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 199
   },
 {
@@ -19372,6 +19840,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 300,
     "maWithMargin": 390,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19393,6 +19862,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 11,
     "maWithMargin": 14.3,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -19414,6 +19884,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 14,
     "maWithMargin": 18.2,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -19435,6 +19906,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 17,
     "maWithMargin": 22.1,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -19456,6 +19928,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 18,
     "maWithMargin": 23.4,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 149
   },
 {
@@ -19477,6 +19950,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 107,
     "maWithMargin": 139.1,
     "isStereo": true,
+    "voltage": "9V",
     "priceUsd": 299
   },
 {
@@ -19498,6 +19972,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 149
   },
 {
@@ -19519,6 +19994,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 70,
     "maWithMargin": 91,
     "isStereo": false,
+    "voltage": "9V-18V",
     "priceUsd": 199
   },
 {
@@ -19540,6 +20016,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 150
   },
 {
@@ -19561,6 +20038,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 20,
     "maWithMargin": 26,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -19582,6 +20060,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 220
   },
 {
@@ -19603,6 +20082,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 150
   },
 {
@@ -19624,6 +20104,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -19645,6 +20126,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 15,
     "maWithMargin": 19.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -19666,6 +20148,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 180
   },
 {
@@ -19687,6 +20170,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 230
   },
 {
@@ -19708,6 +20192,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 0,
     "maWithMargin": 0,
     "isStereo": false,
+    "voltage": "",
     "priceUsd": 90
   },
 {
@@ -19729,6 +20214,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 25,
     "maWithMargin": 32.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 150
   },
 {
@@ -19750,6 +20236,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 30,
     "maWithMargin": 39,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -19771,6 +20258,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 10,
     "maWithMargin": 13,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 250
   },
 {
@@ -19792,6 +20280,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 45,
     "maWithMargin": 58.5,
     "isStereo": false,
+    "voltage": "9V",
     "priceUsd": 450
   },
 {
@@ -19813,6 +20302,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maBase": 0,
     "maWithMargin": 0,
     "isStereo": false,
+    "voltage": "",
     "priceUsd": 130
   }
 ];
@@ -22560,7 +23050,7 @@ const maBase = pedal.maBase || pedal.maDraw || 20;
                                 ${currentLang === "en" ? "Recommended (+30%):" : "Recomendado (+30%):"} ${maSafety} mA
                             </div>
                             <div class="text-[#9CA3AF] text-[11px] pt-1">
-                                ${pedal.voltage || '9V'} • ${pedal.isStereo ? 'Stereo I/O' : 'Mono I/O'}
+                                ${(pedal.voltage && String(pedal.voltage).trim()) ? pedal.voltage : ""} • ${pedal.isStereo ? 'Stereo I/O' : 'Mono I/O'}
                             </div>
                         </div>
                         <div class="pt-2.5 border-t border-[#2A2D36] font-mono space-y-1.5 text-xs">
@@ -23750,9 +24240,7 @@ function renderMasterWishlistCatalog() {
                     
                     <div class="flex items-center gap-2 text-[10px] font-mono text-[#9CA3AF] pt-1 border-t border-[#2A2D36]/50">
                         <span class="text-[#8B5CF6] font-bold"><i class="fa-solid fa-bolt"></i> ${maBase}mA</span>
-                        <span>•</span>
-                        <span>${p.voltage || '9V'}</span>
-                        <span>•</span>
+                        ${(p.voltage && String(p.voltage).trim()) ? `<span>•</span><span>${p.voltage}</span>` : ""}<span>•</span>
                         <span>${p.io || (p.isStereo ? 'Stereo I/O' : 'Mono I/O')}</span>
                     </div>
                 </div>
