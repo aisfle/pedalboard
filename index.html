@@ -1591,6 +1591,7 @@ function normalizePedalData(p) {
 }
 
 let activeTab = 'explore';
+let activeExploreBreakdown = null;
 let currentBrandFilter = 'ALL';
 let currentCategoryFilter = 'ALL';
 let collectionSearchQuery = '';
@@ -4445,6 +4446,7 @@ function switchTab(tab) {
     }
 
     activeInspectorId = null;
+    activeExploreBreakdown = null;
     renderTabEmptyInspector(tab);
 
     const wrapper = document.getElementById('main-layout-wrapper');
@@ -4460,6 +4462,10 @@ function renderTabEmptyInspector(tabName) {
     if (!container) return;
 
     if (tabName === 'explore') {
+        if (activeExploreBreakdown && typeof renderExploreBreakdownInspector === 'function') {
+            renderExploreBreakdownInspector(activeExploreBreakdown.type, activeExploreBreakdown.value);
+            return;
+        }
         if (currentLang === 'en') {
             container.innerHTML = `
                 <div class="text-center py-8 pb-12 space-y-4 max-w-xs mx-auto">
@@ -4553,6 +4559,98 @@ function renderTabEmptyInspector(tabName) {
 }
 
 
+// --- EXPLORE BREAKDOWN LIST (RIGHT SIDEBAR READ-ONLY) ---
+function selectExploreBreakdown(type, value) {
+    if (!type || !value) return;
+    if (activeExploreBreakdown && activeExploreBreakdown.type === type && activeExploreBreakdown.value === value) {
+        clearExploreBreakdown();
+        return;
+    }
+    activeExploreBreakdown = { type, value };
+    renderDashboardStats();
+    renderExploreBreakdownInspector(type, value);
+
+    if (window.innerWidth < 1024) {
+        const inspector = document.getElementById('inspector-panel');
+        if (inspector) {
+            setTimeout(() => {
+                inspector.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        }
+    }
+}
+
+function clearExploreBreakdown() {
+    activeExploreBreakdown = null;
+    renderDashboardStats();
+    renderTabEmptyInspector('explore');
+}
+
+function renderExploreBreakdownInspector(type, value) {
+    const container = document.getElementById('inspector-content');
+    if (!container) return;
+
+    const activeCollectionPedals = (pedalDatabase || []).filter(p => !p.forSale && !p.isWishlist);
+    const matchingPedals = activeCollectionPedals.filter(p => {
+        if (type === 'effect') {
+            return getEffectCategory(p) === value;
+        }
+        const b = p.brand || (currentLang === 'en' ? 'Others' : 'Otros');
+        if (value === 'Others' || value === 'Otros') {
+            return !p.brand || p.brand === value;
+        }
+        return b === value;
+    }).sort((a, b) => (a.name || '').localeCompare(b.name || '', currentLang === 'en' ? 'en' : 'es', { sensitivity: 'base' }));
+
+    const escapeHtml = (str) => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const displayTitle = type === 'effect' && typeof getCategoryDisplayName === 'function' ? getCategoryDisplayName(value) : value;
+    const typeBadge = type === 'effect'
+        ? (currentLang === 'en' ? 'Effect Type' : 'Tipo de efecto')
+        : (currentLang === 'en' ? 'Brand' : 'Marca');
+    const closeTitle = currentLang === 'en' ? 'Close list' : 'Cerrar lista';
+    const emptyMsg = currentLang === 'en' ? 'No pedals found in this group.' : 'No se encontraron pedales en este grupo.';
+
+    const itemsHtml = matchingPedals.length === 0
+        ? `<p class="text-xs text-[#9CA3AF] italic text-center py-6">${emptyMsg}</p>`
+        : matchingPedals.map((pedal, idx) => {
+            const iconHTML = getPedalIconHTML(pedal, 'w-8 h-8');
+            const subLabel = type === 'brand'
+                ? (typeof getPedalCategoryDisplayName === 'function' ? getPedalCategoryDisplayName(pedal) : getEffectCategory(pedal))
+                : (pedal.brand || (currentLang === 'en' ? 'Others' : 'Otros'));
+            return `
+                <div class="flex items-center gap-3 bg-[#121316] border border-[#2A2D36] p-2.5 rounded-xl cursor-default">
+                    <span class="text-[11px] font-mono font-bold text-[#8B5CF6] w-5 text-right shrink-0">${idx + 1}.</span>
+                    <div class="w-10 h-10 rounded-lg bg-[#1C1E24] border border-[#2A2D36] flex items-center justify-center shrink-0 overflow-hidden">
+                        ${iconHTML}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-xs font-bold text-white leading-tight truncate" title="${escapeHtml(pedal.name)}">${escapeHtml(pedal.name)}</h4>
+                        <span class="text-[10px] font-mono text-[#9CA3AF] block truncate mt-0.5">${escapeHtml(subLabel)}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+    container.innerHTML = `
+        <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2 border-b border-[#2A2D36] pb-3">
+                <div class="min-w-0 flex-1">
+                    <span class="text-[10px] font-mono font-bold text-[#8B5CF6] uppercase tracking-wider block">${typeBadge}</span>
+                    <h3 class="text-sm font-bold text-white leading-snug mt-0.5 break-words">
+                        ${escapeHtml(displayTitle)} <span class="text-xs font-mono text-[#8B5CF6]">(${matchingPedals.length})</span>
+                    </h3>
+                </div>
+                <button type="button" onclick="clearExploreBreakdown()" title="${closeTitle}" class="text-[#9CA3AF] hover:text-white hover:bg-[#121316] border border-transparent hover:border-[#2A2D36] p-1.5 rounded-lg transition-all text-sm cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-2 max-h-[60vh] lg:max-h-[calc(100vh-250px)] overflow-y-auto pr-1">
+                ${itemsHtml}
+            </div>
+        </div>
+    `;
+}
+
 // --- DASHBOARD ANALYTICS (TAB 1) ---
 function renderDashboardStats() {
     const statCollection = document.getElementById('stat-collection-count');
@@ -4624,6 +4722,8 @@ function renderDashboardStats() {
     if (elFinSale) elFinSale.textContent = fmtSale;
     if (elFinWish) elFinWish.textContent = fmtWish;
 
+    const escapeExploreAttr = (str) => String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
     // Render sorted effect types breakdown (Descending)
     const effectsContainer = document.getElementById('chart-effects-container');
     if (effectsContainer && pedalDatabase) {
@@ -4639,7 +4739,15 @@ function renderDashboardStats() {
         effectsContainer.innerHTML = sortedCats.length === 0 ? (currentLang === 'en' ? '<span class="text-xs text-[#9CA3AF] italic">No pedals in collection.</span>' : '<span class="text-xs text-[#9CA3AF] italic">No hay pedales en la colección.</span>') : sortedCats.map(([cat, count], idx) => {
             const pct = Math.round((count / total) * 100);
             const color = barColors[idx % barColors.length];
-            return '<div class="space-y-1"><div class="flex justify-between text-xs font-mono"><span class="text-white">' + cat + '</span><span class="text-[#9CA3AF]">' + count + ' (' + pct + '%)</span></div><div class="w-full bg-[#121316] h-2 rounded-full overflow-hidden border border-[#2A2D36]"><div class="h-full rounded-full transition-all duration-500" style="width: ' + pct + '%; background-color: ' + color + '"></div></div></div>';
+            const displayCat = typeof getCategoryDisplayName === 'function' ? getCategoryDisplayName(cat) : cat;
+            const isSelected = activeExploreBreakdown && activeExploreBreakdown.type === 'effect' && activeExploreBreakdown.value === cat;
+            const rowClass = isSelected
+                ? 'w-full text-left space-y-1.5 p-2 -mx-2 rounded-xl bg-[#121316] border border-[#8B5CF6] shadow-sm transition-all cursor-pointer group'
+                : 'w-full text-left space-y-1.5 p-2 -mx-2 rounded-xl border border-transparent hover:bg-[#121316]/80 hover:border-[#8B5CF6]/40 transition-all cursor-pointer group';
+            const badgeClass = isSelected
+                ? 'text-[#8B5CF6] font-bold bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 px-2 py-0.5 rounded-md inline-flex items-center gap-1.5 transition-all'
+                : 'text-[#9CA3AF] group-hover:text-white bg-[#121316] group-hover:bg-[#8B5CF6]/15 border border-[#2A2D36] group-hover:border-[#8B5CF6]/40 px-2 py-0.5 rounded-md inline-flex items-center gap-1.5 transition-all';
+            return '<button type="button" data-explore-type="effect" data-explore-value="' + escapeExploreAttr(cat) + '" onclick="selectExploreBreakdown(this.dataset.exploreType, this.dataset.exploreValue)" class="' + rowClass + '" title="' + (currentLang === 'en' ? 'View pedals in this category' : 'Ver pedales de esta categoría') + '"><div class="flex justify-between items-center gap-2 text-xs font-mono"><span class="text-white group-hover:text-[#8B5CF6] transition-colors truncate">' + escapeExploreAttr(displayCat) + '</span><span class="' + badgeClass + ' shrink-0">' + count + ' (' + pct + '%) <i class="fa-solid fa-chevron-right text-[9px] opacity-70 group-hover:translate-x-0.5 transition-transform"></i></span></div><div class="w-full bg-[#121316] h-2 rounded-full overflow-hidden border border-[#2A2D36]"><div class="h-full rounded-full transition-all duration-500" style="width: ' + pct + '%; background-color: ' + color + '"></div></div></button>';
         }).join('');
     }
 
@@ -4658,7 +4766,14 @@ function renderDashboardStats() {
         brandsContainer.innerHTML = sortedBrands.length === 0 ? `<span class="text-xs text-[#9CA3AF] italic">${t('col_empty_brands')}</span>` : sortedBrands.map(([brand, count], idx) => {
             const pct = Math.round((count / total) * 100);
             const color = barColors[idx % barColors.length];
-            return '<div class="space-y-1"><div class="flex justify-between text-xs font-mono"><span class="text-white">' + brand + '</span><span class="text-[#9CA3AF]">' + count + ' (' + pct + '%)</span></div><div class="w-full bg-[#121316] h-2 rounded-full overflow-hidden border border-[#2A2D36]"><div class="h-full rounded-full transition-all duration-500" style="width: ' + pct + '%; background-color: ' + color + '"></div></div></div>';
+            const isSelected = activeExploreBreakdown && activeExploreBreakdown.type === 'brand' && activeExploreBreakdown.value === brand;
+            const rowClass = isSelected
+                ? 'w-full text-left space-y-1.5 p-2 -mx-2 rounded-xl bg-[#121316] border border-[#8B5CF6] shadow-sm transition-all cursor-pointer group'
+                : 'w-full text-left space-y-1.5 p-2 -mx-2 rounded-xl border border-transparent hover:bg-[#121316]/80 hover:border-[#8B5CF6]/40 transition-all cursor-pointer group';
+            const badgeClass = isSelected
+                ? 'text-[#8B5CF6] font-bold bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 px-2 py-0.5 rounded-md inline-flex items-center gap-1.5 transition-all'
+                : 'text-[#9CA3AF] group-hover:text-white bg-[#121316] group-hover:bg-[#8B5CF6]/15 border border-[#2A2D36] group-hover:border-[#8B5CF6]/40 px-2 py-0.5 rounded-md inline-flex items-center gap-1.5 transition-all';
+            return '<button type="button" data-explore-type="brand" data-explore-value="' + escapeExploreAttr(brand) + '" onclick="selectExploreBreakdown(this.dataset.exploreType, this.dataset.exploreValue)" class="' + rowClass + '" title="' + (currentLang === 'en' ? 'View pedals of this brand' : 'Ver pedales de esta marca') + '"><div class="flex justify-between items-center gap-2 text-xs font-mono"><span class="text-white group-hover:text-[#8B5CF6] transition-colors truncate">' + escapeExploreAttr(brand) + '</span><span class="' + badgeClass + ' shrink-0">' + count + ' (' + pct + '%) <i class="fa-solid fa-chevron-right text-[9px] opacity-70 group-hover:translate-x-0.5 transition-transform"></i></span></div><div class="w-full bg-[#121316] h-2 rounded-full overflow-hidden border border-[#2A2D36]"><div class="h-full rounded-full transition-all duration-500" style="width: ' + pct + '%; background-color: ' + color + '"></div></div></button>';
         }).join('');
     }
 
